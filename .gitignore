@@ -33,10 +33,10 @@ acute_leukemia_map/matched_sc_benchmark/scrna/
 *.npy
 
 # --- Large derived intermediates (rebuild via the pipeline in README) ---
-acute_leukemia_map/cordes_native_benchmark/cordes_native_pseudobulk.csv
-acute_leukemia_map/cordes_native_benchmark/reference_cordes_*.csv
-acute_leukemia_map/cordes_native_benchmark/sc_cell_assignments_*.csv.gz
-acute_leukemia_map/cordes_native_benchmark/sc_assign_merged35.csv.gz
+acute_leukemia_map/writeup_pipeline/cordes_native_pseudobulk.csv
+acute_leukemia_map/writeup_pipeline/reference_cordes_*.csv
+acute_leukemia_map/writeup_pipeline/sc_cell_assignments_*.csv.gz
+acute_leukemia_map/writeup_pipeline/sc_assign_merged35.csv.gz
 acute_leukemia_map/matched_sc_benchmark/sc_cell_assignments.csv.gz
 single_cell/results/sc_embedding.csv
 
@@ -46,7 +46,7 @@ single_cell/results/sc_embedding.csv
 !results/*.json
 !results/*.png
 !acute_leukemia_map/composition.csv
-!acute_leukemia_map/cordes_native_benchmark/comp_vs_intrinsic_*.json
+!acute_leukemia_map/writeup_pipeline/comp_vs_intrinsic_*.json
 !distill_writeup/**
 
 # Machine-specific data roots (symlinks or real copies; see src/paths.py)

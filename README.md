@@ -136,7 +136,7 @@ A missing input raises a `FileNotFoundError` naming the variable to set, rather
 than failing deep inside a loader.
 
 **Most of the write-up does not need any of this.** The three per-method θ tables the
-figures consume are vendored in `acute_leukemia_map/cordes_native_benchmark/theta_merged/`
+figures consume are vendored in `acute_leukemia_map/writeup_pipeline/theta_merged/`
 (~2 MB), and the fitted results are committed as JSON/CSV. Ten of the twelve write-up
 scripts therefore run on a clean clone with nothing but `requirements.txt`.
 
@@ -154,7 +154,7 @@ MuSiC) is only needed to regenerate `theta_merged/`.
 ### The write-up (no external data, no R)
 
 ```bash
-cd acute_leukemia_map/cordes_native_benchmark
+cd acute_leukemia_map/writeup_pipeline
 python3 comp_vs_intrinsic_merged.py           # comp_vs_intrinsic_merged.json
 python3 figure_skew_heatmap_merged.py         # the differentiation map (Part 3)
 python3 figure_comp_vs_intrinsic_final_merged.py
@@ -204,7 +204,7 @@ python3 run_sc_cellintrinsic.py                      # results/sc_cellintrinsic.
 distill_writeup/     the write-up: index.html + client-side figure data (data/*.js)
 acute_leukemia_map/  the map: references, deconvolve (NNLS, production), 3-tool benchmark
                      exports/R, comp_vs_intrinsic, make_map; composition.csv + skew_heatmap.png
-  cordes_native_benchmark/
+  writeup_pipeline/
                      the merged-35 pipeline that builds every write-up figure;
                      theta_merged/ holds the vendored per-method compositions
 src/                 annotations.py (ontology, source of truth), lesions.py (labels),

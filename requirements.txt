@@ -4,7 +4,7 @@
 #   pip install -r requirements.txt
 #
 # The R deconvolution steps (InstaPrism, MuSiC) are optional: their outputs are
-# vendored in acute_leukemia_map/cordes_native_benchmark/theta_merged/, so the
+# vendored in acute_leukemia_map/writeup_pipeline/theta_merged/, so the
 # write-up rebuilds without R. See README.md for the R toolchain if you need to
 # regenerate them.
 

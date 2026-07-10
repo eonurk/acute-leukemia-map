@@ -3,7 +3,7 @@
 This repeats run_cell_intrinsic.py but replaces the coarse van-Galen 9-score
 composition axis with the Cordes-native Global Annotations 2 (GA2) deconvolution
 from the winning method (InstaPrism/BayesPrism -- see
-acute_leukemia_map/cordes_native_benchmark/benchmark_cordes_native_allmethods.csv,
+acute_leukemia_map/writeup_pipeline/benchmark_cordes_native_allmethods.csv,
 best on the matched no-thymic AML control).
 
 For each lesion, LOCO by cohort, three detectors on held-out cohorts:
@@ -38,7 +38,7 @@ RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 NLEV, PANEL = 4, 15
 BEST_METHOD = "InstaPrism"
 GA2_COMP = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                        "acute_leukemia_map", "cordes_native_benchmark",
+                        "acute_leukemia_map", "writeup_pipeline",
                         "method_comparison", "bayesprism_composition.csv")
 # thymic states are biologically impossible in AML marrow/PB -> the AML control
 THYMIC = ["DN1", "DN2", "DN3", "ISP", "DP_CD3min", "DP_CD3plus"]

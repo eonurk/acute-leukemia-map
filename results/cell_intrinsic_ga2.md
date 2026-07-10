@@ -4,7 +4,7 @@ Repeat of the cell-intrinsic / composition analysis (`run_cell_intrinsic.py`) us
 the **winning** GA2 deconvolution as the composition axis instead of the coarse
 van-Galen 9-score composition.
 
-- **Best method = InstaPrism** (see `acute_leukemia_map/cordes_native_benchmark/`
+- **Best method = InstaPrism** (see `acute_leukemia_map/writeup_pipeline/`
   benchmark: best on the matched no-thymic AML control, coarse r=0.878 / fine r=0.663).
 - **Composition axis** = InstaPrism GA2 21 no-thymic cell-state fractions + flow blast%.
 - Everything else identical to `run_cell_intrinsic.py` (same LOCO-by-cohort folds,
