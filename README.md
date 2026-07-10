@@ -1,5 +1,19 @@
 # Disentangling differentiation state from subtype detectability in acute leukemia
 
+## → Read the article: **[eonurk.github.io/acute-leukemia-map](https://eonurk.github.io/acute-leukemia-map/)**
+
+[![the differentiation-state map](distill_writeup/figures/figure_skew_heatmap_merged.png)](https://eonurk.github.io/acute-leukemia-map/)
+
+A Distill-style write-up with interactive figures, every panel downloadable as the CSV it was drawn
+from. Source in [`distill_writeup/`](distill_writeup/); it is what GitHub Pages serves, and everything
+else in this repository exists to produce it.
+
+Built for **Built with Claude: Life Sciences** (Cerebral Valley × Gladstone).
+
+---
+
+## What it is about
+
 A bulk leukemia transcriptome reflects two things at once: the differentiation states the tumour
 occupies, and gene regulation those states do not explain. This repository separates the two across
 **1,714 AML, B-ALL and T-ALL bulk RNA-seq samples**.
@@ -9,13 +23,6 @@ occupies, and gene regulation those states do not explain. This repository separ
    single-cell data rather than visual plausibility.
 2. **Is a subtype's signature just that composition?** — for each molecular subtype, test whether
    expression adds held-out information *after* the 35 state fractions are already in the model.
-
-The write-up is a Distill-style article: **[`distill_writeup/index.html`](distill_writeup/index.html)**.
-Everything below describes the code that produces it.
-
-Built for **Built with Claude: Life Sciences** (Cerebral Valley × Gladstone).
-
-![the differentiation-state map](distill_writeup/figures/figure_skew_heatmap_merged.png)
 
 ## The headline
 
@@ -226,7 +233,8 @@ python3 export_figure_data.py                 # distill_writeup/data/{intrinsic,
 python3 export_persample_composition.py       # distill_writeup/data/persample.js
 ```
 
-Then open `distill_writeup/index.html`. The interactive figures render client-side from
+Then open `distill_writeup/index.html` — the same page GitHub Pages serves, rebuilt from your outputs.
+The interactive figures render client-side from
 `distill_writeup/data/*.js`; the PNG/PDF under `distill_writeup/figures/` are the static equivalents, drawn by
 the same scripts from the same inputs. Every figure offers its own numbers as CSV, assembled in the browser
 from the arrays the canvas reads, so a download cannot disagree with the panel above it.
