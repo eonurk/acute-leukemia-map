@@ -19,6 +19,9 @@ import pandas as pd
 import anndata as ad
 import scipy.sparse as sp
 import scipy.io as sio
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import BMM_WORK  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -26,7 +29,7 @@ from build_fine_reference import GROUPS  # noqa: E402
 from export_instaprism_merged import ETMAP, uniq_first  # noqa: E402
 from bulk_matrix import load_expanded_symbol_counts  # noqa: E402
 
-S = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm"
+S = str(BMM_WORK)
 BMM, THYRAW = S + "/bmm.h5ad", S + "/thymus.h5ad"
 TCSV = S + "/HTA08.v01.A06.Science_human_tcells.csv"
 WD = Path(os.environ.get("MERGED_NATIVE_WD", S + "/merged_native"))

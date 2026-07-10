@@ -13,6 +13,8 @@ Physical widths follow Nature: single column 89 mm (3.50 in), 1.5-col 120 mm
 """
 from __future__ import annotations
 
+import os
+
 import matplotlib as mpl
 from matplotlib.colors import LinearSegmentedColormap
 
@@ -49,6 +51,10 @@ DIVERGING = LinearSegmentedColormap.from_list(
 
 def apply() -> None:
     """Install the Nature-style rcParams globally."""
+    # Matplotlib stamps a wall-clock CreationDate into every PDF, so an unchanged
+    # figure re-exports to different bytes and shows up as a spurious git diff.
+    # SOURCE_DATE_EPOCH pins it; the PNGs are already deterministic.
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
     mpl.rcParams.update({
         "figure.dpi": 130, "savefig.dpi": 400,
         "savefig.bbox": "tight", "savefig.facecolor": "white",

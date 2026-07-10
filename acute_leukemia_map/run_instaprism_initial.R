@@ -1,6 +1,11 @@
 # Initial InstaPrism/BayesPrism-style deconvolution without malignant-update.
 suppressMessages({library(InstaPrism); library(Matrix)})
-WD <- Sys.getenv("INSTAPRISM_WD", "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/instaprism_cordes")
+# resolve data roots via src/paths.R (walks up to the repo root)
+.args <- commandArgs(FALSE); .self <- sub("^--file=", "", .args[grep("^--file=", .args)][1])
+.d <- dirname(normalizePath(.self))
+while (!file.exists(file.path(.d, "src", "paths.R")) && dirname(.d) != .d) .d <- dirname(.d)
+source(file.path(.d, "src", "paths.R"))
+WD <- Sys.getenv("INSTAPRISM_WD", file.path(BMM_WORK, "instaprism_cordes"))
 OUT_FILE <- Sys.getenv("INSTAPRISM_OUT", "instaprism_theta_initial.csv")
 setwd(WD)
 

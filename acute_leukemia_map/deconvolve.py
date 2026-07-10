@@ -15,6 +15,9 @@ Outputs acute_leukemia_map/composition.csv
 from __future__ import annotations
 import os, sys, numpy as np, pandas as pd
 from scipy.optimize import nnls
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import SCATLAS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -41,7 +44,7 @@ def main():
     # map SYMBOL references (BMM/thymus) -> Ensembl to match the bulk matrix
     if not rgenes[0].startswith("ENSG"):
         import anndata as ad
-        SC = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/8dbabb0a-d0da-41f1-bbbf-5123254173f3/scratchpad/scatlas"
+        SC = str(SCATLAS)
         ens = np.array([g.split(".")[0] for g in ad.read_h5ad(SC + "/aml_scatlas.h5ad", backed="r").var_names])
         symb = np.load(SC + "/pb_symbols.npy", allow_pickle=True).astype(str)
         sym2ens = {}

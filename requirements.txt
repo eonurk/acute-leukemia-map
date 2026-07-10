@@ -1,0 +1,24 @@
+# Python 3.13.7. Versions are those that produced the figures in distill_writeup/.
+#
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# The R deconvolution steps (InstaPrism, MuSiC) are optional: their outputs are
+# vendored in acute_leukemia_map/cordes_native_benchmark/theta_merged/, so the
+# write-up rebuilds without R. See README.md for the R toolchain if you need to
+# regenerate them.
+
+numpy==2.4.0
+pandas==2.3.3
+scipy==1.18.0
+scikit-learn==1.8.0
+matplotlib==3.10.8
+statsmodels==0.14.6
+
+# single-cell I/O
+anndata==0.13.0
+h5py==3.16.0
+pyarrow==22.0.0
+
+# embedding for the reference-atlas QC plots only
+umap-learn==0.5.12

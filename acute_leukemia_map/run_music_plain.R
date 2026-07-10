@@ -1,7 +1,12 @@
 # Plain MuSiC deconvolution.  By default this uses a marker subset, because
 # MuSiC falls back to every shared gene when markers=NULL.
 suppressMessages({library(MuSiC); library(Biobase); library(SingleCellExperiment); library(Matrix)})
-WD <- Sys.getenv("MUSIC_WD", "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/music_cordes")
+# resolve data roots via src/paths.R (walks up to the repo root)
+.args <- commandArgs(FALSE); .self <- sub("^--file=", "", .args[grep("^--file=", .args)][1])
+.d <- dirname(normalizePath(.self))
+while (!file.exists(file.path(.d, "src", "paths.R")) && dirname(.d) != .d) .d <- dirname(.d)
+source(file.path(.d, "src", "paths.R"))
+WD <- Sys.getenv("MUSIC_WD", file.path(BMM_WORK, "music_cordes"))
 OUT_FILE <- Sys.getenv("MUSIC_OUT", "music_theta_plain.csv")
 MARKER_FILE <- Sys.getenv("MUSIC_MARKERS", "fine_markers.txt")
 SAMPLE_LIMIT <- as.integer(Sys.getenv("MUSIC_SAMPLE_LIMIT", "0"))

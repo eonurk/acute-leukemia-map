@@ -9,6 +9,9 @@ import numpy as np
 import pandas as pd
 
 import matplotlib
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "src"))
+from paths import BMM_WORK  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -21,7 +24,7 @@ import lesions as L  # noqa: E402
 
 BASE = Path(os.environ.get(
     "CORDES_NATIVE_WD",
-    "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/cordes_native_ga2",
+    str(BMM_WORK / "cordes_native_ga2"),
 ))
 MUSIC = Path(os.environ.get("CORDES_NATIVE_MUSIC", BASE / "music" / "music_theta_plain.csv"))
 BAYES = Path(os.environ.get("CORDES_NATIVE_BAYES", BASE / "instaprism" / "instaprism_theta_initial.csv"))

@@ -9,8 +9,11 @@ override with the STATE_COL env var if needed.
 """
 from __future__ import annotations
 import os, sys, numpy as np, anndata as ad, scipy.sparse as sp
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import BMM_WORK  # noqa: E402
 
-BMM = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/bmm.h5ad"
+BMM = str(BMM_WORK / "bmm.h5ad")
 OUT = os.path.dirname(os.path.abspath(__file__))
 MINCELLS = 50
 

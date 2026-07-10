@@ -7,13 +7,16 @@ early-thymocyte arrest instead of collapsing onto B/CLP.
 from __future__ import annotations
 import os, sys, numpy as np, pandas as pd, anndata as ad
 import scipy.sparse as sp, scipy.io as sio
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import BMM_WORK, SCATLAS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-S = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm"
+S = str(BMM_WORK)
 BMM = S + "/bmm.h5ad"
 THYRAW = S + "/thymus.h5ad"                      # raw counts, all thymus cells
 TCSV = S + "/HTA08.v01.A06.Science_human_tcells.csv"
-SCAT = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/8dbabb0a-d0da-41f1-bbbf-5123254173f3/scratchpad/scatlas"
+SCAT = str(SCATLAS)
 WD = os.environ.get("INSTAPRISM_WD", S + "/instaprism_merged")
 os.makedirs(WD, exist_ok=True)
 PER_STATE = 400

@@ -1,11 +1,20 @@
-# Cordes-Native Benchmark
+# Cordes-Native Benchmark — and the write-up's figure pipeline
 
-This is the integration-control benchmark.  It avoids splicing BMM expression
-states to Cordes thymus states.  Instead, it uses the Cordes integrated
-BM+thymus object's own `Global Annotations 2` labels for cell identity, then
-computes expression signatures from raw RNA counts.
+Two things live here, and the directory name only names the first.
 
-## Pipeline
+1. **The integration-control benchmark.** It avoids splicing BMM expression states
+   to Cordes thymus states. Instead it uses the Cordes integrated BM+thymus object's
+   own `Global Annotations 2` labels for cell identity, then computes expression
+   signatures from raw RNA counts.
+2. **Every figure in `distill_writeup/`.** The `figure_*_merged.py`, `story_completion_*.py`
+   and `export_*.py` scripts here build the write-up. `merged35.py` is their shared
+   config. See the "Reproduce → the write-up" section of the top-level `README.md`;
+   that path needs no external data.
+
+## Pipeline (the benchmark)
+
+Needs the data roots from `src/paths.py`. `$BMM_WORK` below is whatever
+`AML_BMM_WORK` resolves to (default `data/external/bmm`).
 
 ```bash
 python3 build_cordes_native_reference.py
@@ -13,10 +22,11 @@ python3 deconvolve_cordes_native_nnls.py
 python3 sc_project_cordes_native.py
 python3 benchmark_cordes_native.py
 python3 export_cordes_native_methods.py
-MUSIC_WD=/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/cordes_native_ga2/music \
-  Rscript ../run_music_plain.R
-INSTAPRISM_WD=/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/cordes_native_ga2/instaprism \
-  Rscript ../run_instaprism_initial.R
+
+GA2="${AML_BMM_WORK:-$PWD/../../data/external/bmm}/cordes_native_ga2"
+MUSIC_WD="$GA2/music"          Rscript ../run_music_plain.R
+INSTAPRISM_WD="$GA2/instaprism" Rscript ../run_instaprism_initial.R
+
 python3 compare_cordes_native_methods.py
 ```
 

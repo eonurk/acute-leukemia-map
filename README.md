@@ -103,7 +103,78 @@ tiers: `AML entity`, `MDR mutation`, `MDS cytogenetics`, `B-ALL subtype`, `T-ALL
 `annotations.CELL_STATE_ORDER`; don't reintroduce older coarse vocabularies. Details in
 `ANNOTATIONS.md`.
 
+## Environment
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Python 3.13. The R steps (InstaPrism, MuSiC) are optional — see *Data layout*.
+
+## Data layout
+
+Raw data and the large single-cell objects are **not** in git. Every script resolves
+them through one module, `src/paths.py`, which reads environment variables and falls
+back to `<repo>/data/external/`:
+
+| variable | holds | default |
+|---|---|---|
+| `AML_DATA_ROOT` | base for all of the below | `data/external/` |
+| `AML_BMM_WORK` | `bmm.h5ad` + per-method deconvolution runs | `$AML_DATA_ROOT/bmm` |
+| `AML_SCATLAS` | `aml_scatlas.h5ad`, `ens2sym.parquet` | `$AML_DATA_ROOT/scatlas` |
+| `AML_CLONETRACER` | CloneTracer genotyped cells | `$AML_DATA_ROOT/clonetracer` |
+| `AML_RNASEQ` | bulk count matrices | `<repo>/RNA-seq` |
+
+Point them wherever the data lives:
+
+```bash
+export AML_DATA_ROOT=/Volumes/scratch/aml     # or symlink data/external/* yourself
+```
+
+A missing input raises a `FileNotFoundError` naming the variable to set, rather
+than failing deep inside a loader.
+
+**Most of the write-up does not need any of this.** The three per-method θ tables the
+figures consume are vendored in `acute_leukemia_map/cordes_native_benchmark/theta_merged/`
+(~2 MB), and the fitted results are committed as JSON/CSV. Ten of the twelve write-up
+scripts therefore run on a clean clone with nothing but `requirements.txt`.
+
+The two exceptions refit models on gene expression, so they need the bulk counts
+(`$AML_RNASEQ`) and, for the Ensembl→symbol map, `$AML_SCATLAS`:
+
+- `comp_vs_intrinsic_merged.py` → `comp_vs_intrinsic_merged.json` *(committed)*
+- `story_completion_expression.py` → `story_residual_program_*.csv` *(committed)*
+
+Skip both and the figures still build from the committed outputs. R (InstaPrism,
+MuSiC) is only needed to regenerate `theta_merged/`.
+
 ## Reproduce
+
+### The write-up (no external data, no R)
+
+```bash
+cd acute_leukemia_map/cordes_native_benchmark
+python3 comp_vs_intrinsic_merged.py           # comp_vs_intrinsic_merged.json
+python3 figure_skew_heatmap_merged.py         # the differentiation map (Part 3)
+python3 figure_comp_vs_intrinsic_final_merged.py
+python3 figure_composition_fingerprint_merged.py
+python3 figure_method_heatmap_merged.py
+python3 figure_matched_percelltype_merged.py
+python3 figure_matched_persample_coarse_merged.py
+python3 story_completion_expression.py        # residual-program figure + tables
+python3 story_completion_stats.py             # stability / uncertainty / pan-lineage
+python3 figure_part4_summary.py
+
+python3 export_figure_data.py                 # distill_writeup/data/{intrinsic,matched}.js
+python3 export_persample_composition.py       # distill_writeup/data/persample.js
+```
+
+Then open `distill_writeup/index.html`. The interactive figures render client-side
+from `distill_writeup/data/*.js`; the PNG/PDF under `distill_writeup/figures/` are
+the static equivalents.
+
+### Full pipeline (needs the data roots above)
 
 ```bash
 python3 src/lesions.py                              # data/lesion_labels.csv (AML lesion labels)
@@ -130,11 +201,22 @@ python3 run_sc_cellintrinsic.py                      # results/sc_cellintrinsic.
 ## Layout
 
 ```
+distill_writeup/     the write-up: index.html + client-side figure data (data/*.js)
 acute_leukemia_map/  the map: references, deconvolve (NNLS, production), 3-tool benchmark
                      exports/R, comp_vs_intrinsic, make_map; composition.csv + skew_heatmap.png
-src/                 annotations.py (ontology, source of truth), lesions.py (labels), + utils
-data/                lesion_labels.csv
+  cordes_native_benchmark/
+                     the merged-35 pipeline that builds every write-up figure;
+                     theta_merged/ holds the vendored per-method compositions
+src/                 annotations.py (ontology, source of truth), lesions.py (labels),
+                     paths.py (where the un-versioned data lives), + utils
+single_cell/         CloneTracer + scAtlas + GoT-Splice single-cell validation
+data/                lesion_labels.csv; external/ (git-ignored data roots)
 results/             AML cell-intrinsic figures (cell_intrinsic, sc_cellintrinsic, flow_complement)
+archive/             superseded references + deconvolution runs, with a note on what replaced each
 exploratory/         archived phase-1 WHO-classification work (the AML-MRC twist)
 ANNOTATIONS.md       the controlled vocabulary
 ```
+
+Data that is not in git: `RNA-seq/` and `external/` (raw counts and the Cordes object),
+`data/external/` (machine-specific roots), and large regenerable intermediates. All are
+re-derivable from the accessions cited above; see `.gitignore` for the exact rules.

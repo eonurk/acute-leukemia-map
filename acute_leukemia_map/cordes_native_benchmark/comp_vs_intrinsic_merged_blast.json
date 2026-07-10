@@ -1,0 +1,308 @@
+{
+  "KMT2A": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 113,
+    "auc_comp": 0.8508570410257276,
+    "auc_both": 0.9617191417176484,
+    "cell_intrinsic_frac": 0.24010722249786098,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "CBFB-MYH11": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 107,
+    "auc_comp": 0.929977024900601,
+    "auc_both": 0.9963386384712851,
+    "cell_intrinsic_frac": 0.13370229199781192,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "CEBPA": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 31,
+    "auc_comp": 0.9386716616429821,
+    "auc_both": 0.9463572274182829,
+    "cell_intrinsic_frac": 0.017218419022256848,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "NUP98": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 28,
+    "auc_comp": 0.7038940704291473,
+    "auc_both": 0.8916845557079718,
+    "cell_intrinsic_frac": 0.47944317063865904,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "PML-RARA": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 66,
+    "auc_comp": 0.9443843084991439,
+    "auc_both": 0.9851759005231516,
+    "cell_intrinsic_frac": 0.08407588254079246,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "RUNX1-RUNX1T1": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 63,
+    "auc_comp": 0.9591560201383302,
+    "auc_both": 0.9989669421487604,
+    "cell_intrinsic_frac": 0.07978669255920567,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "GATA2, MECOM": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 14,
+    "auc_comp": 0.7750401489901435,
+    "auc_both": 0.9449568403669643,
+    "cell_intrinsic_frac": 0.3818722985282961,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "NPM1": {
+    "group": "AML",
+    "tier": "AML entity",
+    "n": 311,
+    "auc_comp": 0.8361908931957167,
+    "auc_both": 0.9773764462458997,
+    "cell_intrinsic_frac": 0.2957530773888609,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "SF3B1": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 25,
+    "auc_comp": 0.6171652284249036,
+    "auc_both": 0.7861009161654818,
+    "cell_intrinsic_frac": 0.5904758712581863,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "EZH2": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 33,
+    "auc_comp": 0.5325499560851579,
+    "auc_both": 0.5558314450202455,
+    "cell_intrinsic_frac": 0.4169959944014585,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "ZRSR2": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 10,
+    "auc_comp": 0.2431345048167478,
+    "auc_both": 0.5957365151290385,
+    "cell_intrinsic_frac": 1.0,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "ASXL1": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 91,
+    "auc_comp": 0.6263594758227223,
+    "auc_both": 0.7904778884751559,
+    "cell_intrinsic_frac": 0.5649945113342778,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "BCOR": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 36,
+    "auc_comp": 0.6321040610227515,
+    "auc_both": 0.6260393182651578,
+    "cell_intrinsic_frac": 0.0,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "SRSF2": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 73,
+    "auc_comp": 0.8104200640741118,
+    "auc_both": 0.9365066380900947,
+    "cell_intrinsic_frac": 0.2888537378667737,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "STAG2": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 54,
+    "auc_comp": 0.6107351492636099,
+    "auc_both": 0.8359373083540466,
+    "cell_intrinsic_frac": 0.6703696001906837,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "U2AF1": {
+    "group": "AML",
+    "tier": "MDR mutation",
+    "n": 40,
+    "auc_comp": 0.6124619109629228,
+    "auc_both": 0.7703240614449737,
+    "cell_intrinsic_frac": 0.5839737300417291,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "del(12p)": {
+    "group": "AML",
+    "tier": "MDS cytogenetics",
+    "n": 21,
+    "auc_comp": 0.7636080137340845,
+    "auc_both": 0.7070245880140696,
+    "cell_intrinsic_frac": 0.0,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "\u22127 / del(7q)": {
+    "group": "AML",
+    "tier": "MDS cytogenetics",
+    "n": 113,
+    "auc_comp": 0.6820612718469231,
+    "auc_both": 0.8284703251512479,
+    "cell_intrinsic_frac": 0.4457299247258,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "complex karyotype": {
+    "group": "AML",
+    "tier": "MDS cytogenetics",
+    "n": 200,
+    "auc_comp": 0.6895948588932403,
+    "auc_both": 0.7954140789296089,
+    "cell_intrinsic_frac": 0.3582064213722972,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "del(13q)": {
+    "group": "AML",
+    "tier": "MDS cytogenetics",
+    "n": 19,
+    "auc_comp": 0.8119166257013737,
+    "auc_both": 0.7199182450111651,
+    "cell_intrinsic_frac": 0.0,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "del(5q)": {
+    "group": "AML",
+    "tier": "MDS cytogenetics",
+    "n": 86,
+    "auc_comp": 0.7276031950550866,
+    "auc_both": 0.8858714947039333,
+    "cell_intrinsic_frac": 0.41015804956072444,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "i(17q) / del(17p)": {
+    "group": "AML",
+    "tier": "MDS cytogenetics",
+    "n": 70,
+    "auc_comp": 0.6602600039018552,
+    "auc_both": 0.6373336774479175,
+    "cell_intrinsic_frac": 0.0,
+    "composition_features": "35 state fractions + blast%"
+  },
+  "ETV6::RUNX1": {
+    "group": "BALL",
+    "tier": "B-ALL subtype",
+    "n": 23,
+    "auc_comp": 0.8887854995303701,
+    "auc_both": 0.9365628643171016,
+    "cell_intrinsic_frac": 0.10943982801072127,
+    "composition_features": "35 state fractions"
+  },
+  "BCR::ABL1": {
+    "group": "BALL",
+    "tier": "B-ALL subtype",
+    "n": 9,
+    "auc_comp": 0.7870233050847457,
+    "auc_both": 0.9393361581920904,
+    "cell_intrinsic_frac": 0.34668863526764193,
+    "composition_features": "35 state fractions"
+  },
+  "HeH": {
+    "group": "BALL",
+    "tier": "B-ALL subtype",
+    "n": 46,
+    "auc_comp": 0.8542707292707291,
+    "auc_both": 0.9452418414918415,
+    "cell_intrinsic_frac": 0.20431842595094318,
+    "composition_features": "35 state fractions"
+  },
+  "KMT2A-r": {
+    "group": "BALL",
+    "tier": "B-ALL subtype",
+    "n": 10,
+    "auc_comp": 0.7934953834558132,
+    "auc_both": 0.8586498963632938,
+    "cell_intrinsic_frac": 0.1816660580921582,
+    "composition_features": "35 state fractions"
+  },
+  "PAX5alt": {
+    "group": "BALL",
+    "tier": "B-ALL subtype",
+    "n": 14,
+    "auc_comp": 0.8872312282752469,
+    "auc_both": 0.9635993750448594,
+    "cell_intrinsic_frac": 0.16472875262660314,
+    "composition_features": "35 state fractions"
+  },
+  "iAMP21": {
+    "group": "BALL",
+    "tier": "B-ALL subtype",
+    "n": 15,
+    "auc_comp": 0.6514362065294795,
+    "auc_both": 0.9470153852177594,
+    "cell_intrinsic_frac": 0.6612282003320562,
+    "composition_features": "35 state fractions"
+  },
+  "T-ALL TAL1": {
+    "group": "TALL",
+    "tier": "T-ALL subtype",
+    "n": 18,
+    "auc_comp": 0.7001388888888889,
+    "auc_both": 0.7157291666666666,
+    "cell_intrinsic_frac": 0.07226782552712052,
+    "composition_features": "35 state fractions"
+  },
+  "T-ALL TLX3": {
+    "group": "TALL",
+    "tier": "T-ALL subtype",
+    "n": 14,
+    "auc_comp": 0.717357910906298,
+    "auc_both": 0.9610263056835638,
+    "cell_intrinsic_frac": 0.528534688310201,
+    "composition_features": "35 state fractions"
+  },
+  "T-ALL HOXA": {
+    "group": "TALL",
+    "tier": "T-ALL subtype",
+    "n": 13,
+    "auc_comp": 0.6946206011730205,
+    "auc_both": 0.7461184715821813,
+    "cell_intrinsic_frac": 0.20924016827385972,
+    "composition_features": "35 state fractions"
+  },
+  "T-ALL LMO1/2": {
+    "group": "TALL",
+    "tier": "T-ALL subtype",
+    "n": 15,
+    "auc_comp": 0.7107104695452859,
+    "auc_both": 0.7555933781642903,
+    "cell_intrinsic_frac": 0.17560278337944468,
+    "composition_features": "35 state fractions"
+  },
+  "T-ALL NEC": {
+    "group": "TALL",
+    "tier": "T-ALL subtype",
+    "n": 26,
+    "auc_comp": 0.4690231552597145,
+    "auc_both": 0.5130212778062241,
+    "cell_intrinsic_frac": 1.0,
+    "composition_features": "35 state fractions"
+  },
+  "T-ALL NOS": {
+    "group": "TALL",
+    "tier": "T-ALL subtype",
+    "n": 46,
+    "auc_comp": 0.5604875721479919,
+    "auc_both": 0.503854817096946,
+    "cell_intrinsic_frac": 0.0,
+    "composition_features": "35 state fractions"
+  }
+}

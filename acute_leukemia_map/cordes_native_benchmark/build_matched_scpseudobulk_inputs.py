@@ -21,10 +21,14 @@ from scipy.optimize import nnls
 from sc_project_cordes_native import SCRNA, build_markers, read_features_symbols, type_cells
 
 
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "src"))
+from paths import WORK_ROOT  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REF = HERE / "reference_cordes_native.npz"
-SOURCE = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/cordes_ga2_27state_m20")
-OUT = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/leucegene_scpseudobulk_27state_m20")
+SOURCE = WORK_ROOT / "cordes_ga2_27state_m20"
+OUT = WORK_ROOT / "leucegene_scpseudobulk_27state_m20"
 
 
 def main() -> None:

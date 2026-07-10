@@ -16,9 +16,12 @@ import os
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AML = os.path.join(ROOT, "RNA-seq", "AML")
-CACHE_DIR = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/52e41a1f-5ce5-4282-972e-49e3bcf3a83a/scratchpad"
+from paths import CACHE, REPO_ROOT, RNASEQ
+
+ROOT = str(REPO_ROOT)
+AML = str(RNASEQ / "AML")
+CACHE_DIR = str(CACHE)
+os.makedirs(CACHE_DIR, exist_ok=True)
 
 # WHO_2022 values that are not diagnostic classes.
 NON_DIAGNOSTIC = {"Inconclusive", "AML, no RGA found", "AML, rare RGA"}

@@ -16,10 +16,14 @@ import scipy.sparse as sp
 from scipy.optimize import nnls
 
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from paths import WORK_ROOT  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CORDES = ROOT / "external" / "Cordes_GSE195812" / "Cordes_integrated_plain.rds"
-OUT = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/cordes_heldout_synthetic_27")
+OUT = WORK_ROOT / "cordes_heldout_synthetic_27"
 N_REF, N_MIX, CELLS_PER_MIX, MARKERS_PER_STATE = 150, 48, 1000, 20
 
 R_SCRIPT = r"""
