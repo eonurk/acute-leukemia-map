@@ -22,7 +22,7 @@
     d-title h1 { font-weight:700; }
     .lead { font-size:1.05rem; color:#4a4a4a; }
     /* Section headers borrow the figures' vocabulary: a hairline rule carrying a short accent
-       bar (as on .source-card / .ref-src) under an uppercase accent eyebrow (as on .study-step .n). */
+       bar (as on .ref-src) under an uppercase accent eyebrow (as on .study-step .n). */
     h2.act { position:relative; border-top:1px solid var(--rule); padding-top:.75rem; margin-top:2.6rem;
              scroll-margin-top:1.4rem; }
     h2.act::before { content:""; position:absolute; top:-1px; left:0; width:34px; height:2px;
@@ -66,6 +66,13 @@
     /* interactive figures: the canvas replaces the <img>, the caption is unchanged */
     .data-figure figure { font-family:var(--figfont); color:var(--ink); }
     .data-figure figcaption { font-family:initial; }
+    /* every figure offers its own numbers as CSV, built in the browser from the same arrays it draws */
+    .fig-dl { font-family:initial; font-size:.74rem; color:var(--muted); margin-top:.55em;
+              display:flex; flex-wrap:wrap; align-items:baseline; gap:.5em; }
+    .fig-dl b { font-weight:600; color:var(--muted); }
+    .fig-dl button { font:inherit; color:var(--accent); background:none; border:none; padding:0;
+                     cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+    .fig-dl button:hover { text-decoration:none; }
     .map-figure .ps-plot { overflow-x:auto; }
     .ps-controls { display:flex; align-items:center; gap:10px; margin-bottom:.9em; font-size:.82rem; }
     .ps-controls label { color:var(--muted); }
@@ -123,37 +130,35 @@
     a.study-step:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
     .model-box { border:1px solid #dfe3e7; border-radius:6px; padding:14px 16px; background:#fafbfc; margin:1em 0; }
     .model-box p { margin:.25em 0; font-size:.9rem; }
-    /* Worked AUC decomposition expressed as expected correct rankings among 1,000
-       carrier/non-carrier comparisons, so the abstract AUC ratio becomes a count. */
-    .auc-example { border-bottom:1px solid var(--rule); border-top:1px solid var(--rule);
-                   font-family:var(--figfont); margin:1.25em 0 1.45em; padding:13px 0 14px; }
-    .auc-example h4 { font-size:.84rem; margin:0 0 3px; }
-    .auc-example .sub { color:var(--muted); font-size:.7rem; margin-bottom:12px; }
-    .pair-steps { align-items:stretch; display:grid; gap:8px; grid-template-columns:1fr 18px 1fr 18px 1fr; }
-    .pair-step { border-top:2px solid var(--c); padding-top:7px; }
-    .pair-step .name { color:var(--muted); display:block; font-size:.64rem; font-weight:700;
-                       letter-spacing:.025em; text-transform:uppercase; }
-    .pair-step .count { color:var(--ink); display:block; font-size:1.38rem; font-weight:700;
-                        letter-spacing:-.02em; line-height:1.05; margin:5px 0 2px; }
-    .pair-step .of { color:var(--muted); display:block; font-size:.62rem; }
-    .pair-step .gain { color:var(--ink); display:block; font-size:.68rem; line-height:1.35; margin-top:7px; }
-    .pair-arrow { align-self:center; color:var(--muted); font-size:1rem; text-align:center; }
-    .pair-split-label { color:var(--ink); font-size:.7rem; font-weight:700; margin:14px 0 5px; }
-    .pair-split { display:flex; height:23px; width:100%; }
-    .pair-split span { align-items:center; color:var(--ink); display:flex; font-size:.64rem;
-                       font-weight:700; justify-content:center; overflow:hidden; white-space:nowrap; }
-    .pair-split .comp { background:var(--grey); width:36.5%; }
-    .pair-split .expr { background:rgba(213,94,0,.52); width:63.5%; }
-    .pair-equation { color:#555; font-family:initial; font-size:.8rem; line-height:1.5; margin-top:7px; }
-    .pair-equation code { font-size:.77rem; }
+    .model-marker { display:inline-block; height:10px; margin:0 6px 0 1px; vertical-align:-1px; width:10px; }
+    .model-marker.comp { background:#666; }
+    .model-marker.genes { background:#D55E00; border-radius:50%; }
+    .auc-note { border-left:3px solid var(--accent); background:#f5f9fc; color:#444; font-size:.82rem;
+                line-height:1.5; margin:1em 0; padding:9px 12px; }
+    .share-equation { overflow-x:auto; overflow-y:hidden; }
+    .result-question { font-size:1rem; margin:1.15em 0 .55em; }
+    .result-example { border-top:2px solid var(--mut); border-bottom:1px solid var(--rule);
+                      font-family:var(--figfont); margin:1.15em 0; padding:11px 0 12px; }
+    .result-example h4 { font-size:.82rem; margin:0 0 10px; }
+    .result-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .result-metric { border-top:1px solid var(--rule); padding-top:7px; }
+    .result-metric span { color:var(--muted); display:block; font-size:.63rem; font-weight:700;
+                          letter-spacing:.025em; text-transform:uppercase; }
+    .result-metric b { display:block; font-size:1.45rem; line-height:1.1; margin-top:4px; }
+    .result-example p { color:#555; font-family:initial; font-size:.8rem; line-height:1.45; margin:10px 0 0; }
+    .result-details { border-top:1px solid var(--rule); margin:0; padding:9px 0; }
+    .result-details:last-of-type { border-bottom:1px solid var(--rule); }
+    .result-details summary { color:var(--accent); cursor:pointer; font-family:var(--figfont);
+                              font-size:.76rem; font-weight:700; }
+    .result-details .detail-body { color:#555; font-size:.8rem; line-height:1.5; padding:4px 0 2px; }
+    .result-details .detail-body p { margin:.65em 0; }
+    .result-details .detail-body ul { margin:.55em 0; padding-left:1.2em; }
+    .result-details .detail-body li { margin:.35em 0; }
     @media (max-width:520px) {
-      .pair-steps { grid-template-columns:1fr; }
-      .pair-arrow { transform:rotate(90deg); }
+      .share-equation { font-size:.78rem; }
+      .result-metrics { gap:10px; }
+      .result-metric b { font-size:1.2rem; }
     }
-    .source-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:1.1em 0 1.35em; }
-    .source-card { border-top:2px solid var(--accent); background:#fafbfc; padding:10px 12px; }
-    .source-card b { display:block; font-size:.84rem; margin-bottom:3px; }
-    .source-card span { display:block; color:#666; font-size:.76rem; line-height:1.38; }
     .cite { font-size:.72em; vertical-align:super; text-decoration:none; margin-left:1px; font-weight:700; }
     .method-note { border-left:3px solid #8abbd8; background:#f5f9fc; padding:11px 14px; margin:1.1em 0;
                    font-size:.88rem; line-height:1.5; }
@@ -243,17 +248,14 @@
     /* Data-dense figures leave the text column, but stop short of a screen-wide poster. */
     d-figure.data-figure { grid-column:page; width:min(920px, calc(100vw - 48px)); margin:1.8rem auto; }
     d-figure.states-figure { width:min(720px, calc(100vw - 48px)); }
-    @media (max-width:850px) { .study-flow, .source-grid { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:700px) {
-      .source-grid { grid-template-columns:1fr; }
-    }
+    @media (max-width:850px) { .study-flow { grid-template-columns:repeat(2,1fr); } }
   </style>
 </head>
 <body>
 <d-front-matter>
   <script type="text/json">{
     "title": "Disentangling differentiation state from subtype detectability in acute leukemia",
-    "description": "An analysis of 1,714 acute-leukemia bulk transcriptomes that estimates differentiation-state composition with a deconvolution method selected against matched single-cell data, and quantifies lesion-associated expression beyond that composition.",
+    "description": "An analysis of 1,714 acute-leukemia bulk transcriptomes that estimates differentiation-state composition with a deconvolution method selected against matched single-cell data, and quantifies subtype-associated expression beyond that composition.",
     "authors": [{ "author": "Onur Karakaslar", "authorURL": "https://github.com/eonurk", "affiliation": "Built with Claude · Life Sciences" }],
     "katex": { "delimiters": [{"left": "$", "right": "$", "display": false}] }
   }</script>
@@ -261,11 +263,17 @@
 
 <d-title>
   <h1>Disentangling differentiation state from subtype detectability in acute leukemia</h1>
-  <p class="lead">We analyse 1,714 AML, B-ALL and T-ALL bulk RNA-seq samples in two stages. First, we
-  estimate which normal haematopoietic differentiation states each sample resembles, using a deconvolution
-  method selected against 16 matched single-cell specimens. Second, we test whether gene expression adds
-  held-out information about each genetic lesion after differentiation-state composition has been included
-  in the model.</p>
+  <p class="lead">A bulk leukemia transcriptome reflects both the differentiation states a tumour occupies and
+  gene regulation that those states do not explain. We separate the two across 1,714 AML, B-ALL and T-ALL bulk
+  RNA-seq samples. First, we estimate which normal haematopoietic differentiation states each sample resembles,
+  using a deconvolution method selected against 16 matched single-cell specimens. Second, we test whether gene
+  expression adds held-out information about each genetic subtype after differentiation-state composition has
+  been included in the model. Fusion- and aneuploidy-defined entities are detected largely from composition
+  alone: PML-RARA and CBFB-MYH11 reach held-out AUC 0.93–0.96 from the 35 state fractions, and median expression
+  shares are 19% for the AML entities and 18% for the B-ALL subtypes. Myelodysplasia-related point mutations,
+  including SF3B1 and STAG2, start near
+  chance under composition (median AUC 0.615) and take most of their detectability from expression (median
+  share 54%).</p>
 </d-title>
 <d-byline></d-byline>
 
@@ -305,7 +313,7 @@
       <div class="n">Part 4</div><b>Split the signal</b>
       <div class="metric"><span class="split" aria-hidden="true"><i class="c"></i><i class="i"></i></span>
       <span class="u">composition vs added expression</span></div>
-      <span class="d">Once we know where a lesion sits, does its expression still identify it? The grey and
+      <span class="d">Once we know where a subtype sits, does its expression still identify it? The grey and
       colour above carry that split through every figure below.</span>
     </a>
   </nav>
@@ -320,17 +328,17 @@
   subject, from St&nbsp;Jude Cloud feature-count files.<a class="cite" href="#ref-stjude">3</a> All samples
   were placed in a common gene-symbol matrix.</p>
 
-  <p><b>The normal-cell reference.</b> Deconvolution can only recognise the cell states we give it, so the
-  reference determines what the rest of the article can see. We built ours around
+  <p><b>The normal-cell reference.</b> Deconvolution can only recognise the cell states supplied to it, so the
+  reference bounds which states the analysis can detect. We built ours around
   BoneMarrowMap,<a class="cite" href="#ref-bmm">4</a> because it resolves the marrow hierarchy at the
   granularity this analysis needs and was itself constructed for AML differentiation-state mapping. It
   supplies 32 marrow states — stem and progenitor, myeloid, erythroid, megakaryocytic, B-cell, and mature
   T/NK — but, being a marrow atlas, it stops before the thymus, where T-ALL arises. To it we added the
   three earliest stages of intrathymic T-cell development — ETP-T, DN-T and DP-T — from the Park human
   thymus single-cell atlas,<a class="cite" href="#ref-park">5</a> giving one 35-state reference. Without
-  them a T-ALL sample has nowhere to land, and its weight is forced onto whichever marrow state happens to
-  resemble it most.</p>
-  <d-figure class="data-figure states-figure">
+  them, no thymic state is available to a T-ALL sample, and its weight is assigned instead to the marrow
+  states that resemble it most closely.</p>
+  <d-figure class="data-figure states-figure" id="fig-reference">
     <figure>
       <div id="refStates"></div>
       <figcaption><b>The merged 35-state reference.</b> Two single-cell atlases combine into one coordinate
@@ -419,18 +427,18 @@
   non-thymic states. Thymic states were excluded because these matched specimens are AML and therefore
   provide a negative control for thymic assignment.</p>
 
-  <p><b>That negative control does not pass, and it is worth saying so plainly.</b> An AML sample should
-  place no weight at all on ETP-T, DN-T or DP-T. Across the 1,058 AML samples carrying an annotated lesion,
+  <p><b>The negative control does not pass.</b> An AML sample should
+  place no weight on ETP-T, DN-T or DP-T. Across the 1,058 AML samples with an annotated subtype,
   InstaPrism puts a mean of 16.0% of their composition on those three states (median 15.6%). This is bleed
   between the two atlases
   that make up the reference — the thymic profiles are close enough to cycling and peripheral marrow
   programs to absorb weight from them — and not a property of the tumours. It is the reason the benchmark
   below is scored on non-thymic states only, the reason the map's second panel z-scores each state across
-  lesions, and the reason we read the T-ALL thymic enrichment as a contrast between rows rather than as an
-  absolute fraction in any one sample. Every method we tested leaks here; InstaPrism leaks more than
-  NNLS or MuSiC while being more accurate on the states that can actually be present.</p>
+  subtypes, and the reason we read the T-ALL thymic enrichment as a contrast between rows rather than as an
+  absolute fraction in any one sample. All three methods assign thymic weight to these samples; InstaPrism
+  assigns more than NNLS or MuSiC while being more accurate on the states that can be present.</p>
 
-  <d-figure class="data-figure">
+  <d-figure class="data-figure" id="fig-benchmark">
     <figure>
       <div class="ps-controls">
         <label for="mrRes">Resolution</label>
@@ -454,15 +462,15 @@
     </figure>
   </d-figure>
 
-  <p>A mean correlation is a summary, and it hides two things a reader should see. It does not show whether a
-  method is accurate on every specimen or merely on average, and it does not show <i>how</i> a method is wrong
-  when it is wrong. Correlation is insensitive to scale: a method that systematically pulls every fraction
-  toward the middle, never calling a lineage dominant or absent, can still correlate well with the truth. To
-  separate those failures we plot each specimen on its own, and fit a line through its five lineages. The
-  correlation says whether the method ranks the lineages correctly; the slope of that line says whether it
-  reproduces their magnitudes. A method can score well on the first and still fail the second.</p>
+  <p>A mean correlation does not distinguish a method that is accurate on every specimen from one that is
+  accurate only on average, and it does not characterise the errors. Correlation is also insensitive to scale:
+  a method that systematically pulls every fraction toward the middle, never calling a lineage dominant or
+  absent, can still correlate well with the reference. To separate these failure modes we plot each specimen
+  separately and fit a line through its five lineages. The correlation measures whether the method ranks the
+  lineages correctly; the slope of that line measures whether it reproduces their magnitudes. The two
+  measures can disagree.</p>
 
-  <d-figure class="data-figure">
+  <d-figure class="data-figure" id="fig-matched-specimens">
     <figure>
       <div class="ps-controls">
         <label for="msRes">Resolution</label>
@@ -495,9 +503,9 @@
 
   <h2 class="act" id="part-3"><span class="actnum">Part 3</span>Differentiation-state map of 1,714 samples</h2>
   <p>We applied InstaPrism to all 1,714 bulk samples and summarized the estimated state composition for
-  each molecular lesion. Absolute fractions describe the dominant reference states. State-wise
-  standardized values describe which states are relatively enriched or depleted for a lesion compared
-  with the other lesions.</p>
+  each molecular subtype. Absolute fractions describe the dominant reference states. State-wise
+  standardized values describe which states are relatively enriched or depleted for a subtype compared
+  with the other subtypes.</p>
   <h3>How to read the map</h3>
   <p>Each row is a molecular subtype, not an individual patient. Each column is one of the 35 normal
   reference states; the colour strip above the heatmaps identifies its broad lineage. Thus, a dark cell
@@ -508,9 +516,9 @@
   from the others?”</b> Each column is z-scored across the displayed rows, so it suppresses shared background
   and exposes relative enrichment. A strong panel b signal can therefore arise from a modest absolute weight;
   it is a contrast, not a cell fraction or effect size. Thick black rules separate AML, B-ALL and T-ALL;
-  the thinner white rules separate molecular lesion classes within each disease.</div>
+  the thinner white rules separate molecular subtype classes within each disease.</div>
 
-  <d-figure class="data-figure map-figure">
+  <d-figure class="data-figure map-figure" id="fig-map">
     <figure>
       <div class="ps-controls">
         <label for="psSel">Rows</label>
@@ -521,13 +529,13 @@
         <canvas id="psCanvas"></canvas>
         <div class="ps-tip" id="psTip"></div>
       </div>
-      <figcaption><b>Differentiation-state map.</b> Rows are molecular lesions, shared by both panels. Panel a
-      shows mean absolute estimated composition. AML lesions are dominated by primitive and myeloid states;
-      B-ALL lesions by Pro-B and Pre-B states; and T-ALL lesions by early thymic states. Panel b standardizes
-      each state across lesions, reducing shared reference background and highlighting lesion-specific relative
-      enrichment. Selecting a single lesion, or all 1,714 samples at once, replaces the lesion means with one
-      row per sample, ordered by hierarchical clustering of their estimated compositions; in the single-lesion
-      view the top row of panel a repeats that lesion's mean, which is zero by construction in panel b. The
+      <figcaption><b>Differentiation-state map.</b> Rows are molecular subtypes, shared by both panels. Panel a
+      shows mean absolute estimated composition. AML subtypes are dominated by primitive and myeloid states;
+      B-ALL subtypes by Pro-B and Pre-B states; and T-ALL subtypes by early thymic states. Panel b standardizes
+      each state across subtypes, reducing shared reference background and highlighting subtype-specific relative
+      enrichment. Selecting a single subtype, or all 1,714 samples at once, replaces the subtype means with one
+      row per sample, ordered by hierarchical clustering of their estimated compositions; in the single-subtype
+      view the top row of panel a repeats that subtype's mean, which is zero by construction in panel b. The
       z-score is always taken across the rows currently displayed. The colour strip above each panel identifies
       each reference state's broad lineage. Hover any cell for the row identifier and its value.</figcaption>
     </figure>
@@ -536,17 +544,17 @@
   <h3>Biological coherence and the contribution of the map</h3>
   <p><b>AML.</b> The PML-RARA row is concentrated in the myeloid/GMP–neutrophil region of the reference,
   which is compatible with the defining promyelocytic differentiation arrest of acute promyelocytic
-  leukemia.<a class="cite" href="#ref-apl">11</a> The two core-binding-factor lesions,
+  leukemia.<a class="cite" href="#ref-apl">11</a> The two core-binding-factor subtypes,
   RUNX1-RUNX1T1 and CBFB-MYH11, also occupy the primitive-to-myeloid continuum, but with visibly different
   within-lineage profiles. That is biologically plausible: both fusions disrupt a complex required for
   myeloid differentiation, yet they have distinct cooperating-mutation spectra and clinical phenotypes.<a class="cite" href="#ref-cbf">12</a>
   This agreement is a useful compatibility check; it is not an independent validation of the inferred
   proportions.</p>
-  <p><b>B-ALL.</b> The B-ALL lesions concentrate around the Pro-B and Pre-B columns. This is consistent with
+  <p><b>B-ALL.</b> The B-ALL subtypes concentrate around the Pro-B and Pre-B columns. This is consistent with
   the developmental nature of B-cell precursor ALL. In particular, single-cell profiling of ETV6-RUNX1
   leukemia found that its transcriptional state most closely resembles pro-B cells, with an arrested
   B-lineage program.<a class="cite" href="#ref-etv6">13</a> The map adds a common coordinate system in which
-  this pattern can be compared directly with other B-ALL lesions and with AML, while retaining the
+  this pattern can be compared directly with other B-ALL subtypes and with AML, while retaining the
   important caveat that a normal-state match is not a literal developmental timestamp.</p>
   <p><b>T-ALL.</b> T-ALL rows are enriched for ETP, DN and DP thymic programs rather than marrow B-cell or
   myeloid states. This agrees with the established view that T-ALL molecular subgroups reflect arrest at
@@ -555,110 +563,53 @@
   separate reference dataset, we interpret the <i>relative</i> T-ALL enrichment and the ordering of T-ALL
   rows more strongly than any absolute thymic weight in an individual sample.</p>
   <p>The new result is therefore not the rediscovery that PML-RARA is promyelocytic or that T-ALL is thymic.
-  It is the lesion-level comparison across AML, B-ALL and T-ALL on one normal differentiation axis. Panel B
+  It is the subtype-level comparison across AML, B-ALL and T-ALL on one normal differentiation axis. Panel B
   makes the finer distinctions explicit—for example, differences among AML entities, myelodysplasia-related
-  mutations and cytogenetic lesions that would be obscured by their shared primitive/myeloid background.
+  mutations and cytogenetic subtypes that would be obscured by their shared primitive/myeloid background.
   These finer associations are hypothesis-generating until tested with genotype-resolved single-cell or
   orthogonal immunophenotyping data.</p>
 
-  <p>Individual samples vary considerably around the lesion means. The fusion subtypes are the tightest:
+  <p>Individual samples vary considerably around the subtype means. The fusion subtypes are the tightest:
   the summed myeloid fraction of PML-RARA samples is 0.53 with a standard deviation of 0.11, and
-  CBFB-MYH11 is 0.54 ± 0.14. Mutation-defined lesions are broader — NPM1 is 0.46 ± 0.22 and the
+  CBFB-MYH11 is 0.54 ± 0.14. Mutation-defined subtypes are broader — NPM1 is 0.46 ± 0.22 and the
   myelodysplasia-related mutations SRSF2 and ASXL1 are 0.41 ± 0.22 and 0.43 ± 0.20 — with individual
-  samples ranging from almost entirely primitive to almost entirely monocytic. Selecting a single lesion in
-  the map above shows this directly: the lesion means summarise a distribution rather than a stereotyped
+  samples ranging from almost entirely primitive to almost entirely monocytic. Selecting a single subtype in
+  the map above shows this directly: the subtype means summarise a distribution rather than a stereotyped
   differentiation state.</p>
 
   <h2 class="act" id="part-4"><span class="actnum">Part 4</span>Composition versus expression beyond composition</h2>
-  <p>We next quantified whether differentiation-state composition was sufficient to identify each lesion.
-  Each lesion was evaluated against other samples from the same disease group (AML, B-ALL or T-ALL). We
-  compared two held-out binary classification models:</p>
+  <p>For each subtype, we compared two held-out models:</p>
   <div class="model-box">
-    <p><b>Composition model:</b> lesion status ~ 35 estimated state fractions.</p>
-    <p><b>Composition + expression model:</b> lesion status ~ 35 state fractions + 15 selected genes.</p>
+    <p><span class="model-marker comp" aria-hidden="true"></span><b>Composition only:</b> predict whether a sample is subtype-positive (1) or subtype-negative (0)
+    using 35 estimated differentiation-state fractions.</p>
+    <p><span class="model-marker genes" aria-hidden="true"></span><b>Composition + genes:</b> predict the same 0/1 outcome using the 35 fractions plus 15
+    subtype-specific genes.</p>
   </div>
-  <p><b>How the 15 genes are chosen.</b> This is a separate, outcome-specific panel for each aberration—not
-  one shared 15-gene signature. Within every training fold, we compare carriers of that aberration with
-  non-carriers from the same disease group (AML, B-ALL or T-ALL). We retain the 8,000 most variable genes
-  in that training set, discretise each into four training-set-derived expression levels, and select 15
-  genes greedily by conditional mutual information (CMIM). The first gene is the one most informative about
-  aberration status; each later gene must retain information about the aberration conditional on the genes
-  already selected. This favours complementary signals over correlated duplicates. The held-out samples are
-  not used for filtering, discretisation, or gene selection. Thus, the 15-gene cap is a common, deliberately
-  small RNA-measurement budget used to compare aberrations fairly; it is not a biologically curated gene list.
-  AML was evaluated by leaving out one cohort at a time; ALL was evaluated with five-fold cross-validation.
-  We call the signal captured by the first model <b>compositional</b>. The gain from adding genes is more
-  precisely an <b>expression-beyond-composition component</b>. We abbreviate it as “cell-intrinsic” in the
-  figure, but this is an operational prediction label: it does not prove that the signal arose within a
-  particular malignant cell type. We divide the combined model's above-chance AUC into the part already
-  reached by composition and the remaining increment reached after expression is added. Here AUC has a
-  concrete interpretation: if we randomly choose one carrier and one non-carrier, it is the probability
-  that the model gives the carrier the higher score. An AUC of 0.50 is chance; 0.80 means the carrier ranks
-  higher in 80% of such pairs.</p>
-  <d-math display>
-    \text{expression-beyond-composition share} \;=\; 1 - \frac{\mathrm{AUC}_{\text{comp}} - 0.5}{\mathrm{AUC}_{\text{comp+expr}} - 0.5}.
-  </d-math>
+  <p class="result-question">The difference between the two models quantifies how much subtype detection
+  improves when expression is added beyond composition. We report that improvement as the
+  <b>expression share</b>: 0% means composition accounts for nearly all above-chance detection, and 100% means
+  genes account for nearly all of it.</p>
 
-  <div class="auc-example" role="img" aria-label="Concrete SF3B1 example. Imagine 1,000 comparisons, each containing one carrier and one non-carrier. Chance ranks the carrier higher 500 times. The composition model does so 605 times, gaining 105 correct rankings above chance. Adding expression raises this to 788, adding another 183. Of the total 288 rankings gained above chance, 183 or 64 percent appear after expression is added.">
-    <h4>SF3B1 example: imagine 1,000 carrier–non-carrier comparisons</h4>
-    <div class="sub">For each comparison, the model succeeds if it assigns the higher SF3B1 score to the actual carrier. The counts below are the AUCs translated into expected counts out of 1,000—not 1,000 additional observed patients.</div>
-    <div class="pair-steps">
-      <div class="pair-step" style="--c:var(--muted)">
-        <span class="name">Random guessing</span><span class="count">500</span><span class="of">correct rankings out of 1,000</span>
-        <span class="gain">The chance baseline.</span>
-      </div>
-      <div class="pair-arrow" aria-hidden="true">→</div>
-      <div class="pair-step" style="--c:var(--grey)">
-        <span class="name">Composition only</span><span class="count">605</span><span class="of">correct rankings out of 1,000</span>
-        <span class="gain"><b>105 more</b> than chance.</span>
-      </div>
-      <div class="pair-arrow" aria-hidden="true">→</div>
-      <div class="pair-step" style="--c:var(--mut)">
-        <span class="name">Composition + genes</span><span class="count">788</span><span class="of">correct rankings out of 1,000</span>
-        <span class="gain"><b>183 more</b> after genes are added.</span>
-      </div>
-    </div>
-    <div class="pair-split-label">The combined model gains 288 correct rankings above chance:</div>
-    <div class="pair-split" aria-hidden="true"><span class="comp">105 from composition</span><span class="expr">183 added with genes</span></div>
-    <div class="pair-equation"><code>105 + 183 = 288</code> total rankings above chance. The expression share is
-      <code>183 / 288 = 64%</code>. For comparison, only 5% of PML-RARA's above-chance rankings are added by
-      genes because composition already identifies it very well.</div>
-  </div>
-
-  <p><b>What is actually true?</b> The 64% statement means only that expression supplied 64% of SF3B1's
-  above-chance held-out AUC under these two models. It does <i>not</i> mean that 64% of SF3B1 biology,
-  transcriptional variance, malignant cells, or causal effect is cell-intrinsic. A value near 0 therefore
-  means composition already achieves almost all of the combined model's discrimination; a value near 1 means
-  composition achieves little of it. This is a predictive comparison, not a biological variance
-  decomposition or direct single-cell measurement.</p>
-  <p><b>Read the ratio with its denominator in view.</b> Composition's above-chance signal sits in the
-  numerator, so a lesion that composition simply fails to detect receives a high expression share even when
-  expression adds only a modest absolute gain. Across the interpretable lesions the expression share
-  correlates −0.74 with the composition AUC. It is not merely an inverted restatement of that AUC — it
-  tracks the absolute gain contributed by expression at +0.85 — but the two readings come apart, and panel B
-  below is what tells them apart, because it prints both AUCs rather than their ratio.</p>
-
-  <d-figure class="data-figure ci-figure">
+  <d-figure class="data-figure ci-figure" id="fig-expression-share">
     <figure>
       <div class="ci-controls">
         <label for="ciSort">Order</label>
         <select id="ciSort">
-          <option value="intr">expression-beyond-composition share</option>
-          <option value="comp">composition AUC</option>
-          <option value="both">composition + expression AUC</option>
+          <option value="intr">gene contribution</option>
+          <option value="comp">composition performance</option>
+          <option value="both">composition + genes performance</option>
           <option value="n">carriers (n)</option>
         </select>
         <label for="ciTier">Class</label>
         <select id="ciTier">
-          <option value="">all lesions</option>
+          <option value="">all subtypes</option>
           <option>AML entity</option>
           <option>MDR mutation</option>
           <option>MDS cytogenetics</option>
           <option>B-ALL subtype</option>
           <option>T-ALL subtype</option>
         </select>
-        <label class="ci-check"><input type="checkbox" id="ciFlag"> show
-          non-interpretable estimates (†)</label>
+        <label class="ci-check"><input type="checkbox" id="ciFlag"> include unreliable estimates (†)</label>
       </div>
       <div class="ps-plot">
         <canvas id="ciCanvas"></canvas>
@@ -666,70 +617,142 @@
       </div>
       <div class="lgd" id="ciLegend"></div>
       <div class="readout" id="ciReadout"></div>
-      <figcaption><b>Composition versus expression beyond composition across lesions.</b> Every lesion,
-      ordered by the expression-beyond-composition share. Panel A is the mean estimated differentiation-state composition,
-      collapsed to six lineage groups. Panel B gives the held-out AUC of the composition model (open
-      circle) and of the composition + expression model (filled circle); the segment between them is the
-      gain contributed by expression. Panel C splits the above-chance detectability (AUC − 0.5) into its
-      compositional (grey) and added-expression (color) shares. Label color denotes lesion class. Hover a row
-      for its estimates; click to pin it. Seven lesions are hidden by default and revealed by the checkbox:
-      for these the AUC ratio is a clamp rather than an estimate, either because expression did not improve
-      the held-out AUC, because composition alone was already at chance, or because fewer than ten samples
-      carry the lesion. They are marked † and drawn faded, and their 0% and 100% values should not be read
-      as measurements. The fusion-defined entities RUNX1-RUNX1T1, PML-RARA and CBFB-MYH11 sit at the
-      compositional end and are already detected with high AUC from composition alone, whereas SF3B1,
-      U2AF1 and STAG2 start close to chance under composition and take most of their detectability from
-      expression.</figcaption>
+      <figcaption><b>How composition and genes predict each subtype.</b> Panel A compares prediction using
+      35 state fractions (grey square) with prediction after adding 15 genes (orange circle). Panel B divides
+      performance above chance into the part supplied by composition (grey) and the part added by genes
+      (orange). All scores come from samples not used to fit the models. Hover a row for exact values; click
+      to pin it. Unreliable estimates are hidden by default.</figcaption>
     </figure>
   </d-figure>
+
+  <details class="result-details">
+    <summary>How the models and 15 genes are defined</summary>
+    <div class="detail-body">
+      <p>Each subtype is tested separately. Samples positive for the subtype are coded 1; other samples from
+      the same disease group are coded 0. The outcome is binary, while the classifiers use multiple predictors.</p>
+      <ul>
+        <li>Within each training fold, retain the 8,000 most variable genes.</li>
+        <li>Group each gene's expression into four training-derived levels.</li>
+        <li>Use CMIM to select 15 genes that add complementary rather than redundant information.</li>
+      </ul>
+      <p>Held-out samples never influence filtering, expression cutoffs or gene selection. The 15-gene cap is
+      a common measurement budget, not a curated signature. AML uses leave-one-cohort-out evaluation; ALL uses
+      five-fold cross-validation.</p>
+    </div>
+  </details>
+
+  <details class="result-details">
+    <summary>How the expression share is calculated</summary>
+    <div class="detail-body">
+      <p>AUC is a ranking score: 0.50 is chance, while 0.80 means a random subtype-positive sample is ranked
+      above a random subtype-negative sample 80% of the time.</p>
+      <d-math display class="share-equation">
+        \text{expression share} \;=\;
+        \frac{\mathrm{AUC}_{\text{comp+expr}}-\mathrm{AUC}_{\text{comp}}}
+             {\mathrm{AUC}_{\text{comp+expr}}-0.5}.
+      </d-math>
+      <p>For SF3B1, imagine 1,000 comparisons: chance gives 500 correct rankings, composition gives 605, and
+      composition plus genes gives 788. Composition adds 105 rankings above chance and genes add another 183,
+      so the expression share is <code>183 / (105 + 183) = 64%</code>.</p>
+      <div class="result-example">
+        <h4>SF3B1</h4>
+        <div class="result-metrics">
+          <div class="result-metric"><span>Composition AUC</span><b>0.605</b></div>
+          <div class="result-metric"><span>With genes</span><b>0.788</b></div>
+          <div class="result-metric"><span>Expression share</span><b>64%</b></div>
+        </div>
+        <p>Most of SF3B1's above-chance detection appears after genes are added. For PML-RARA, the expression
+        share is only 5% because composition already identifies the subtype well.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="result-details">
+    <summary>Ratio caveat and AML blast-percentage sensitivity check</summary>
+    <div class="detail-body">
+      <p>A high expression share can occur when composition starts near chance, even if the absolute gene gain
+      is modest. Across interpretable subtypes, the share correlates −0.74 with composition AUC and +0.85 with
+      the absolute gain from genes. The figure above therefore shows both model scores alongside the ratio.</p>
+      <p>Adding clinical blast percentage to the AML composition model made little difference across 22
+      subtypes: the mean absolute AUC change was 0.006 for composition and 0.004 for the joint model. For SF3B1,
+      the AUCs changed from 0.605 to 0.617 and from 0.788 to 0.786; for STAG2, from 0.615 to 0.611 and from
+      0.847 to 0.836. Blast burden therefore did not explain the expression gain.</p>
+    </div>
+  </details>
 
   <p>RUNX1-RUNX1T1, PML-RARA and CEBPA were predominantly detected from composition. SF3B1, STAG2 and
   U2AF1 showed larger expression contributions. This pattern was not uniform across mutation classes:
   SRSF2, a splicing factor, sits at 30% and therefore nearer the compositional end than several cytogenetic
-  lesions. Splicing- and chromatin-associated lesions are not, as a class, expression-dominated.</p>
+  subtypes. Splicing- and chromatin-associated subtypes are not, as a class, expression-dominated.</p>
+
+  <p>The clearest structure in the panel is not at the level of individual subtypes but at the level of the
+  subtype classes. Across the 27 subtypes with an interpretable share, the fusion- and aneuploidy-defined
+  entities of AML and B-ALL sit low (median share 19% and 18%), while the myelodysplasia-related point
+  mutations sit high (median 54%). The two groups differ mainly in where composition starts: the median
+  composition-only AUC is 0.889 for AML entities and 0.854 for B-ALL subtypes, against 0.615 for the MDR
+  mutations. A translocation that arrests the blast population at a particular point of the hierarchy is
+  therefore detectable from the fractions alone. A splicing or cohesin mutation does not appear to fix a
+  differentiation stage in the same way, and the fractions leave most of the subtype undetected.</p>
+
+  <p>Four subtypes fall off the axis entirely, because adding genes made held-out prediction <i>worse</i>:
+  del(12p), del(13q), i(17q)/del(17p) and T-ALL NOS. In each, composition alone already predicted at
+  0.56–0.82, and the 15 selected genes did not generalise across held-out cohorts or folds. We read these as
+  subtypes with no expression signal that survives a 15-gene budget and a cohort shift, rather than as
+  evidence that composition is a complete description of them. They are hidden by default in the figure and
+  excluded from every summary statistic above.</p>
+
+  <p>A high share also does not imply that a subtype is well detected. EZH2 has a 52% share, but its joint
+  AUC is 0.561: genes supply most of what little separation exists, and there is very little. The same
+  applies to BCOR (joint AUC 0.647, share 10%). The share indicates where a subtype's signal originates, and
+  the two AUCs indicate whether that signal is large enough to interpret; panel A reports both. Among the
+  mutations, only SRSF2 (0.939) and STAG2 (0.847) combine a substantial expression contribution with a joint
+  model that classifies well.</p>
 
   <p>Each fraction is a ratio of two estimated AUCs, and neither is measured without error. We therefore
-  read a lesion's <i>position along the axis</i> as the result, and not the particular percentage attached
-  to it. The separation between the fusion-defined entities and the splicing and cohesin lesions is wide
-  enough to survive that reading; a distinction of a few percentage points between adjacent lesions is not,
-  and we draw no conclusion from one.</p>
+  interpret a subtype's <i>position along the axis</i> rather than the particular percentage attached
+  to it. The separation between the fusion-defined entities and the splicing and cohesin subtypes exceeds
+  this uncertainty; a difference of a few percentage points between adjacent subtypes does not,
+  and we draw no conclusion from one. The ordering is at least not an artefact of subtype prevalence: the
+  share is uncorrelated with the number of carriers (r = 0.02, n = 27), so the mutations do not sit high
+  merely because they are rarer than the fusions.</p>
 
   <h2>Conclusions</h2>
-  <p><b>Question 1, answered.</b> Every lesion in all three diseases takes a position on one normal
+  <p><b>Question 1, answered.</b> Every subtype in all three diseases takes a position on one normal
   differentiation axis: AML entities on the primitive-to-myeloid continuum, B-ALL on Pro-B and Pre-B,
   T-ALL on the early thymic states. None of that is new on its own. That PML-RARA arrests at the
   promyelocyte and that T-ALL is thymic were known before this article, and their reappearance here is a
   compatibility check on the method rather than a discovery. What the map adds is the common coordinate
   system: a CBFB-MYH11 AML, an ETV6-RUNX1 B-ALL and a TLX3 T-ALL can be read against the same 35 columns,
   and the finer distinctions <i>within</i> a shared background — the AML entities against each other, the
-  myelodysplasia-related mutations against the cytogenetic lesions — become visible where a
+  myelodysplasia-related mutations against the cytogenetic subtypes — become visible where a
   disease-by-disease analysis would leave them obscured.</p>
 
-  <p><b>Question 2, answered.</b> Across the 27 lesions whose estimates are interpretable, composition and
+  <p><b>Question 2, answered.</b> Across the 27 subtypes whose estimates are interpretable, composition and
   expression divide the work unevenly, and the division is orderly. At one end, the fusion-defined entities
   are almost entirely compositional: CEBPA 2%, PML-RARA 5%, RUNX1-RUNX1T1 8% and CBFB-MYH11 13%
   expression-beyond-composition, each already identified with held-out AUC 0.93–0.96 from the 35 state fractions alone.
-  Knowing where these tumours sit on the normal hierarchy is very nearly knowing which lesion they carry.
   At the other end, STAG2 (67%), SF3B1 (64%) and U2AF1 (59%) begin near chance under composition and take
   most of their detectability from expression. This pattern is consistent with, but does not prove, a
   within-state transcriptional effect. The same split appears inside the lymphoid diseases, with ETV6-RUNX1 at 11%
   and iAMP21 at 66%.</p>
 
-  <p><b>What is robust, and what is not.</b> The ordering is the result; the percentages are not. Each
-  fraction divides one estimated AUC by another, both carry error, and neither is accompanied by an
-  uncertainty interval here. The gap between the fusion entities and the splicing and cohesin lesions is
-  wide enough to bear weight; a few percentage points between neighbouring lesions is not, and no claim in
-  this article rests on one. The ordering also refuses the tidy summary that mechanism class predicts
+  <p><b>What is robust, and what is not.</b> We interpret the ordering of the subtypes rather than the
+  individual percentages. Each fraction divides one estimated AUC by another, both carry error, and neither is
+  accompanied by an uncertainty interval here. The gap between the fusion entities and the splicing and
+  cohesin subtypes exceeds that uncertainty; a difference of a few percentage points between neighbouring
+  subtypes does not, and no claim in this article rests on one. Mechanism class does not predict
   position: SRSF2, a splicing factor, sits at 30% and therefore nearer the compositional end than several
-  cytogenetic lesions. Splicing and chromatin lesions are not, as a class, expression-dominated.</p>
+  cytogenetic subtypes. Splicing and chromatin subtypes are not, as a class, expression-dominated.</p>
 
   <p><b>What would settle it.</b> The expression-beyond-composition share defined here is a statement about held-out
   predictability, not about single cells. Three measurements would convert it into one: genotype-resolved
-  single-cell data, in which a lesion's carriers and non-carriers can be compared within a cell type rather
+  single-cell data, in which mutant and wild-type cells can be compared within a cell type rather
   than across a bulk cohort; deconvolution scored against pseudobulk mixed at known proportions rather than
   against a projected single-cell census; and the measured blast percentage already recorded for much of this
-  cohort, used as an external anchor on the composition axis. Until then, the result is an ordering of
-  lesions by held-out predictive contribution, not a measured biological fraction.</p>
+  cohort, used alongside a stronger external anchor on the composition axis. We have already included blast
+  percentage as an AML sensitivity feature; it tests clinical burden, but it cannot validate the individual
+  state fractions. Until then, the result is an ordering of
+  subtypes by held-out predictive contribution, not a measured biological fraction.</p>
 
   <h3>Scope and limitations</h3>
   <p><b>The thymic negative control does not pass.</b> The 16 matched specimens are AML, so any weight they
@@ -737,8 +760,8 @@
   a mean of 16.0% of their composition to ETP-T, DN-T and DP-T (median 15.6%), which is biologically
   impossible in marrow or blood. This is bleed between the two atlases, not a property of the tumours. It is
   why the benchmark in Part 2 is scored on non-thymic states, why panel b of the map z-scores each state
-  across lesions, and why we read T-ALL's thymic enrichment as a contrast against the other rows rather than
-  as an absolute fraction. It does not propagate into Part 4, where every lesion is compared against
+  across subtypes, and why we read T-ALL's thymic enrichment as a contrast against the other rows rather than
+  as an absolute fraction. It does not propagate into Part 4, where every subtype is compared against
   same-disease controls that carry the same bleed — but the absolute thymic weight of any individual AML
   sample is not interpretable.</p>
   <p><b>The matched benchmark selects a method; it does not validate the compositions.</b> Two limits
@@ -749,56 +772,55 @@
   from its protocol that the libraries were whole viable cells rather than enriched, and an enriched input
   would bias the census we score against. The benchmark also contains only AML, and therefore says nothing
   directly about B-ALL or T-ALL composition accuracy.</p>
-  <p><b>The intrinsic fraction is a ratio, and ratios have denominators.</b> Because composition's
-  above-chance signal sits in the numerator, a lesion that composition simply cannot detect will receive a
-  high expression share even when expression adds a modest absolute gain. Across the interpretable lesions the
-  expression share correlates −0.74 with the composition AUC, and the lesions at the expression-dominated end are
-  also the least detectable overall (total AUC 0.77–0.85, against 0.95–1.00 for the fusions). It is not
-  merely an artefact — the fraction tracks the absolute expression gain at +0.85 — but panel B, which prints
-  both AUCs, is what separates "expression is powerful here" from "composition is useless here." Estimates
-  near 0 or 1, and those resting on few carriers, are correspondingly less stable, and no uncertainty
-  interval is attached to any individual fraction.</p>
+  <p><b>The expression share is a ratio, and its denominator depends on composition performance.</b> Because
+  composition's above-chance signal sits in the denominator, a subtype that composition cannot detect will
+  receive a high expression share even when expression adds a modest absolute gain. Across the interpretable
+  subtypes the expression share correlates −0.74 with the composition AUC, and the subtypes at the
+  expression-dominated end are also the least detectable overall (total AUC 0.77–0.85, against 0.95–1.00 for
+  the fusions). The share is not solely an artefact of the denominator, since it also tracks the absolute
+  expression gain (r = +0.85); panel B prints both AUCs, which separates a large expression contribution from
+  a failure of composition. Estimates near 0 or 1, and those resting on few carriers, are correspondingly less
+  stable, and no uncertainty interval is attached to any individual fraction.</p>
   <p>Finally, the deconvolution output measures similarity to normal reference states. It is not tumour
   purity, not a histological cell fraction, and not a developmental timestamp.</p>
 
   <h2>Methods</h2>
 
-  <h3>Data sources and analysis protocol</h3>
-  <div class="source-grid" aria-label="Data and reference sources">
-    <div class="source-card"><b>Bulk discovery set</b><span>AMLmap contributes five AML cohorts; the Nordic
-    ALLIUM study contributes the GSE227832 molecularly annotated ALL RNA-seq subset.</span></div>
-    <div class="source-card"><b>Normal-cell reference</b><span>We retained 32 marrow states from the
-    BoneMarrowMap single-cell atlas and appended three early thymic states from the Park single-cell thymus
-    atlas.</span></div>
-    <div class="source-card"><b>Matched evaluation</b><span>Sixteen Leucegene AML bulk samples were paired by
-    patient identifier to single-cell profiles from GSE241989.</span></div>
-  </div>
-  <div class="method-note"><b>How the reference was built.</b> The two atlases were merged at the level of
-  cells, not of published signatures. From the Park thymus atlas we kept only the pre-selection stages that
-  BoneMarrowMap lacks and mapped its labels onto three states: <code>DN(early)</code> became ETP-T,
-  <code>DN(P)</code> and <code>DN(Q)</code> were merged into DN-T, and <code>DP(P)</code> and
-  <code>DP(Q)</code> were merged into DP-T. The <code>(P)</code> and <code>(Q)</code> suffixes denote
-  proliferating and quiescent cells at the same developmental stage, so merging them removes a cell-cycle
-  distinction rather than a developmental one. We excluded <code>&alpha;&beta;T(entry)</code>, a broad
-  transitional state that otherwise absorbs weight from its neighbours, and we did not import thymic
-  single-positive CD4 or CD8 cells, because BoneMarrowMap already contributes mature T and NK states and two
-  near-identical sets of columns would let the fit divide weight between them arbitrarily. Every state was
-  then subsampled to 150 cells and summarised as a counts-per-10,000 signature. Ribosomal, mitochondrial and
-  sex-linked genes were removed; cell-cycle genes were deliberately retained, since proliferation is part of
-  what distinguishes progenitor states. InstaPrism and NNLS use all genes shared with the bulk matrix; MuSiC
-  uses a panel of the 20 most specific genes per state.<d-footnote>Reference file
+  <h3>Data sources</h3>
+  <p>The bulk discovery set draws on two studies. AMLmap contributes five AML cohorts, and the Nordic ALLIUM
+  study contributes the molecularly annotated ALL RNA-seq subset deposited as GSE227832. The normal-cell
+  reference combines two single-cell atlases: we retained 32 marrow states from BoneMarrowMap and appended
+  three early thymic states from the Park thymus atlas. For the matched evaluation in Part 2, sixteen
+  Leucegene AML bulk samples were paired by patient identifier to single-cell profiles from GSE241989.</p>
+
+  <h3>How the reference was built</h3>
+  <p>The two atlases were merged at the level of cells, not of published signatures. From the Park thymus
+  atlas we kept only the pre-selection stages that BoneMarrowMap lacks and mapped its labels onto three
+  states: <code>DN(early)</code> became ETP-T, <code>DN(P)</code> and <code>DN(Q)</code> were merged into
+  DN-T, and <code>DP(P)</code> and <code>DP(Q)</code> were merged into DP-T. The <code>(P)</code> and
+  <code>(Q)</code> suffixes denote proliferating and quiescent cells at the same developmental stage, so
+  merging them removes a cell-cycle distinction rather than a developmental one. We excluded
+  <code>&alpha;&beta;T(entry)</code>, a broad transitional state that otherwise absorbs weight from its
+  neighbours, and we did not import thymic single-positive CD4 or CD8 cells, because BoneMarrowMap already
+  contributes mature T and NK states and two near-identical sets of columns would let the fit divide weight
+  between them arbitrarily.</p>
+  <p>Every state was then subsampled to 150 cells and summarised as a counts-per-10,000 signature. Ribosomal,
+  mitochondrial and sex-linked genes were removed; cell-cycle genes were deliberately retained, since
+  proliferation is part of what distinguishes progenitor states. InstaPrism and NNLS use all genes shared with
+  the bulk matrix; MuSiC uses a panel of the 20 most specific genes per state.<d-footnote>Reference file
   <code>reference_merged_fine.npz</code>; built by <code>export_merged_native.py</code>. The separate
   27-state Cordes-native reference in the same directory is an alternative benchmark and is not used by any
-  figure in this article.</d-footnote></div>
+  figure in this article.</d-footnote></p>
 
-  <div class="method-note"><b>What the deconvolution estimates mean.</b> For each bulk sample, we fit its
-  linear counts-per-10,000 expression profile to a matrix of state-specific reference profiles, using the
-  union of the 200 most specific genes per state. We down-weighted highly expressed genes, constrained all
-  coefficients to be non-negative, and rescaled the fitted coefficients to sum to one. These are therefore
-  <i>normal-state resemblance weights</i>, rather than directly observed cell fractions. NNLS is the standard
-  constrained least-squares estimator;<a class="cite" href="#ref-nnls">6</a> MuSiC uses multi-subject
-  single-cell weighting;<a class="cite" href="#ref-music">7</a> and InstaPrism is a fast fixed-point
-  implementation of the BayesPrism model.<a class="cite" href="#ref-instaprism">8</a><a class="cite" href="#ref-bayesprism">9</a></div>
+  <h3>What the deconvolution estimates mean</h3>
+  <p>For each bulk sample, we fit its linear counts-per-10,000 expression profile to a matrix of
+  state-specific reference profiles, using the union of the 200 most specific genes per state. We
+  down-weighted highly expressed genes, constrained all coefficients to be non-negative, and rescaled the
+  fitted coefficients to sum to one. These are therefore <i>normal-state resemblance weights</i>, rather than
+  directly observed cell fractions. NNLS is the standard constrained least-squares
+  estimator;<a class="cite" href="#ref-nnls">6</a> MuSiC uses multi-subject single-cell
+  weighting;<a class="cite" href="#ref-music">7</a> and InstaPrism is a fast fixed-point implementation of the
+  BayesPrism model.<a class="cite" href="#ref-instaprism">8</a><a class="cite" href="#ref-bayesprism">9</a></p>
 
   <h2>References</h2>
   <div class="ref-list">
@@ -833,18 +855,136 @@
   <p>Every figure in this article is drawn in the browser from the same inputs as the corresponding
   matplotlib figure in the pipeline, which remains the archival version.
   <code>export_figure_data.py</code> writes
-  <code>data/matched.js</code> (the 16-specimen benchmark) and <code>data/intrinsic.js</code> (every lesion
+  <code>data/matched.js</code> (the 16-specimen benchmark) and <code>data/intrinsic.js</code> (every subtype
   in <code>comp_vs_intrinsic_merged.json</code>); <code>export_persample_composition.py</code> writes
   <code>data/persample.js</code>. Drawing is shared through <code>lib/figlib.js</code>, which mirrors the
-  palette and colormaps of <code>src/natfig.py</code>. In Section 4, lesions whose composition AUC does not
+  palette and colormaps of <code>src/natfig.py</code>. In Section 4, subtypes whose composition AUC does not
   exceed chance, or for which expression did not improve held-out AUC, are marked † and drawn faded: the
   intrinsic fraction printed for them is a clamp, not an estimate.</p>
+  <p>Every figure carries a <b>Data</b> line beneath its caption offering the numbers it draws as CSV: the 35
+  reference states and their lineages; the benchmark's method summary, per-specimen correlations and
+  paired-bootstrap contrasts; the 16 matched specimens' single-cell and predicted compositions at both
+  resolutions; the 35-state composition of all 1,714 samples together with subtype membership; and the two
+  AUCs, expression share and mean lineage composition of every subtype. The files are assembled in the
+  browser from the same arrays the canvases read, so a download cannot disagree with the panel above it.
+  Compositions are written as fractions summing to one, and the † caveat applies to the
+  <code>expression_share</code> column exactly as it does to the figure — the reason is carried in that
+  file's <code>reliability_note</code> column.</p>
 </d-appendix>
 
 <script src="lib/figlib.js"></script>
 <script src="data/persample.js"></script>
 <script src="data/matched.js"></script>
 <script src="data/intrinsic.js"></script>
+<script type="text/javascript">
+  // ---- Figure data downloads -------------------------------------------------
+  // Each figure exports the arrays it draws, not a re-derived copy, so a CSV can
+  // never disagree with the panel above it. Everything is built client-side, so
+  // the page keeps working from a file:// path with no server.
+  (function(){
+    const esc = v => {
+      const s = v==null ? "" : String(v);
+      return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+    };
+    const csv = (header, rows) =>
+      [header, ...rows].map(r=>r.map(esc).join(",")).join("\n")+"\n";
+
+    function save(name, text){
+      const url = URL.createObjectURL(new Blob([text], {type:"text/csv;charset=utf-8"}));
+      const a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 0);
+    }
+
+    // Appends a "Data:" line under the figure's caption, one button per file.
+    function attach(figureId, files){
+      const fig = document.getElementById(figureId);
+      const cap = fig && fig.querySelector("figcaption");
+      if(!cap) return;
+      const bar = document.createElement("div");
+      bar.className = "fig-dl";
+      bar.appendChild(Object.assign(document.createElement("b"), {textContent:"Data:"}));
+      files.forEach((f,i)=>{
+        if(i) bar.appendChild(document.createTextNode("·"));
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = f.label;
+        b.title = "Download "+f.name;
+        b.addEventListener("click", ()=>save(f.name, f.build()));
+        bar.appendChild(b);
+      });
+      cap.after(bar);
+    }
+
+    const P = window.PERSAMPLE, M = window.MATCHED, I = window.INTRINSIC;
+
+    if(P) attach("fig-reference", [{
+      label:"35 reference states (CSV)", name:"reference_states.csv",
+      build:()=>csv(["column","state","lineage"],
+                    P.states.map((s,j)=>[j+1, s, P.lineages[j]]))
+    }]);
+
+    if(M){
+      const resolutions = Object.keys(M.axes);
+      attach("fig-benchmark", [
+        { label:"method summary (CSV)", name:"benchmark_summary.csv",
+          build:()=>csv(["resolution","method","mean_pearson_r","ci_lo","ci_hi"],
+            resolutions.flatMap(res => M.methods.map(m => {
+              const s = M.summary[res][m];
+              return [res, m, s.mean, s.lo, s.hi];
+            })))
+        },
+        { label:"per-specimen r (CSV)", name:"benchmark_per_specimen_r.csv",
+          build:()=>csv(["resolution","specimen","method","pearson_r"],
+            resolutions.flatMap(res => M.methods.flatMap(m =>
+              M.samples.map((id,i) => [res, id, m, M.r[res][m][i]]))))
+        },
+        { label:"paired bootstrap (CSV)", name:"benchmark_paired_bootstrap.csv",
+          build:()=>csv(["resolution","contrast","mean_difference","ci_lo","ci_hi","wins","n"],
+            Object.entries(M.diffs).map(([k,d])=>{
+              const [res, contrast] = k.split("|");
+              return [res, contrast, d.mean, d.lo, d.hi, d.wins, d.n];
+            }))
+        }
+      ]);
+
+      // Long format: one row per specimen × state, single-cell truth beside each method.
+      attach("fig-matched-specimens", [{
+        label:"matched compositions (CSV)", name:"matched_compositions.csv",
+        build:()=>csv(["resolution","specimen","state","single_cell_fraction",...M.methods],
+          Object.keys(M.axes).flatMap(res =>
+            M.samples.flatMap((id,i) =>
+              M.axes[res].map((state,j) =>
+                [res, id, state, M.truth[res][i][j],
+                 ...M.methods.map(m => M.pred[res][m][i][j])]))))
+      }]);
+    }
+
+    if(P) attach("fig-map", [
+      // Stored per mille to keep the payload small; written out as fractions.
+      { label:"per-sample composition (CSV)", name:"per_sample_composition.csv",
+        build:()=>csv(["sample_id", ...P.states],
+          P.all_ids.map(id => [id, ...P.samples[id].map(v => (v/1000).toFixed(4))]))
+      },
+      { label:"subtype membership (CSV)", name:"subtype_membership.csv",
+        build:()=>csv(["subtype","tier","disease","n_carriers","sample_id"],
+          P.lesions.flatMap(l => l.ids.map(id => [l.name, l.tier, l.group, l.n, id])))
+      }
+    ]);
+
+    if(I) attach("fig-expression-share", [{
+      label:"AUCs and expression share (CSV)", name:"expression_share.csv",
+      build:()=>csv(
+        ["subtype","tier","disease","n_carriers","auc_composition",
+         "auc_composition_plus_genes","expression_share",
+         ...I.lineages.map(l=>"mean_composition_"+l.replace(/[\/ ]/g,"_")),
+         "reliability_note"],
+        I.lesions.map(x => [x.name, x.tier, x.group, x.n, x.auc_comp, x.auc_both,
+                            x.intrinsic, ...x.comp, x.note]))
+    }]);
+  })();
+</script>
 <script type="text/javascript">
   // ---- Section 1: the reference-state key -----------------------------------
   // Built from the exported state list rather than typed out, so the key cannot
@@ -920,84 +1060,81 @@
     } else play(false);
   })();
 
-  // ---- Section 4: composition vs cell-intrinsic, every lesion on one canvas ---
-  // Three columns per row: mean lineage composition, the AUC dumbbell, and the split
-  // of above-chance detectability. Same source as the static figure.
+  // ---- Section 4: subtype prediction and its sources --------------------------
+  // Two columns per row: prediction before/after genes, and the split of
+  // above-chance performance. The composition bars already appear in Part 3.
   (function(){
     const D=window.INTRINSIC; if(!D) return;
-    const LINN=D.lineages, LINC=LINN.map(g=>FIG.LINEAGE[g]), GREY="#B8B8B8";
+    const GREY="#B8B8B8", COMP="#666666", ADDED="#D55E00";
     const cv=document.getElementById("ciCanvas"), tip=document.getElementById("ciTip"),
           lgd=document.getElementById("ciLegend"), read=document.getElementById("ciReadout"),
           selSort=document.getElementById("ciSort"), selTier=document.getElementById("ciTier"),
           cbFlag=document.getElementById("ciFlag");
+    // Do not let browser form-state restoration reveal unreliable rows on reload.
+    cbFlag.checked=false;
     const KEY={intr:l=>l.intrinsic, comp:l=>l.auc_comp, both:l=>l.auc_both, n:l=>l.n};
     let pinned="SF3B1", bands=[];
 
     const view = () => D.lesions
       .filter(l => (cbFlag.checked || !l.note) && (!selTier.value || l.tier===selTier.value))
       .slice().sort((a,b) => KEY[selSort.value](a) - KEY[selSort.value](b));
-    const dominant = l => l.comp.indexOf(Math.max(...l.comp));
     const verdict = i => i<.2 ? "Composition supplies almost all of the combined model's above-chance AUC."
       : i<.45 ? "Composition supplies most of the above-chance AUC, with a measurable expression increment."
       : "Added expression supplies most of the combined model's above-chance AUC.";
 
     function draw(){
-      const rows=view(), rowH=19, padT=42, padB=46;
-      const {ctx,w}=FIG.fit(cv, padT+rows.length*rowH+padB, 620);
-      const padL=142, compW=86, decW=120, valW=38;
-      const cx0=padL, cx1=cx0+compW;
-      const dx1=w-valW, dx0=dx1-decW, ax0=cx1+34, ax1=dx0-38;
+      const rows=view(), rowH=28, padT=58, padB=56;
+      const {ctx,w}=FIG.fit(cv, padT+rows.length*rowH+padB, 760);
+      const padL=170, decW=180, valW=44;
+      const dx1=w-valW, dx0=dx1-decW, ax0=padL, ax1=dx0-52;
       // the AUC axis is rescaled to whatever is on screen, so a hidden outlier cannot squash it
       const lo=Math.min(0.5, ...rows.map(l=>Math.min(l.auc_comp,l.auc_both)))-0.03;
       const xs=v=>ax0+(v-lo)/(1.02-lo)*(ax1-ax0);
       const yTop=padT-5, yBot=padT+rows.length*rowH;
       bands=[];
 
-      ["a  COMPOSITION","b  HELD-OUT AUC","c  DECOMPOSITION"].forEach((t,i)=>
-        FIG.text(ctx,t,[cx0,ax0,dx0][i],padT-26,{size:7.6,bold:true}));
-      [["mean lineage fraction",cx0],["composition → + expression",ax0],
-       ["grey composition, color added expression",dx0]].forEach(([t,x])=>
-        FIG.text(ctx,t,x,padT-14,{size:6.6,color:FIG.MUTED}));
+      [["a  HOW WELL IS THE SUBTYPE PREDICTED?",ax0],
+       ["b  COMPOSITION OR GENES?",dx0]].forEach(([t,x])=>
+        FIG.text(ctx,t,x,padT-36,{size:10.5,bold:true}));
+      FIG.marker(ctx,"s",ax0+5,padT-18,4.5,COMP);
+      FIG.text(ctx,"35 states",ax0+16,padT-18,{size:9,color:FIG.MUTED});
+      FIG.marker(ctx,"o",ax0+104,padT-18,4.5,ADDED);
+      FIG.text(ctx,"35 states + 15 genes",ax0+115,padT-18,{size:9,color:FIG.MUTED});
+      FIG.text(ctx,"grey: composition     orange: genes",dx0,padT-18,{size:9,color:FIG.MUTED});
 
       // AUC gridlines, with chance marked
       [0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0].filter(v=>v>=lo).forEach(v=>{
         ctx.strokeStyle=v===0.5?FIG.INK:FIG.GRID; ctx.lineWidth=v===0.5?0.6:0.5;
         if(v===0.5) ctx.setLineDash([3,2]);
         ctx.beginPath(); ctx.moveTo(xs(v),yTop); ctx.lineTo(xs(v),yBot); ctx.stroke(); ctx.setLineDash([]);
-        FIG.text(ctx,v.toFixed(1),xs(v),yBot+13,{align:"center",color:FIG.MUTED,size:7});
+        FIG.text(ctx,v.toFixed(1),xs(v),yBot+17,{align:"center",color:FIG.MUTED,size:9});
       });
-      FIG.text(ctx,"chance",xs(0.5)+3,yTop+1,{size:6.4,color:FIG.MUTED,base:"top"});
-      FIG.text(ctx,"held-out AUC",(ax0+ax1)/2,yBot+30,{align:"center",size:8});
+      FIG.text(ctx,"chance",xs(0.5)+4,yTop+1,{size:8.5,color:FIG.MUTED,base:"top"});
+      FIG.text(ctx,"prediction performance",(ax0+ax1)/2,yBot+40,{align:"center",size:10.5});
       [0,0.5,1].forEach(v=>FIG.text(ctx,v===1?"100%":String(v*100),dx0+v*decW,yBot+13,
-        {align:"center",color:FIG.MUTED,size:7}));
-      FIG.text(ctx,"share of AUC − 0.5",(dx0+dx1)/2,yBot+30,{align:"center",size:8});
+        {align:"center",color:FIG.MUTED,size:9}));
+      FIG.text(ctx,"share of performance above chance",(dx0+dx1)/2,yBot+40,{align:"center",size:10.5});
 
       rows.forEach((l,i)=>{
-        const y=padT+i*rowH+rowH/2, col=FIG.TIER[l.tier], on=l.name===pinned;
+        const y=padT+i*rowH+rowH/2, col=ADDED, on=l.name===pinned;
         if(on){ ctx.fillStyle="#f2f4f6"; ctx.fillRect(0,y-rowH/2,w,rowH); }
         ctx.globalAlpha = l.note ? 0.42 : 1;   // clamped ratios are shown, but recede
 
-        FIG.text(ctx,(l.note?"† ":"")+l.name,padL-34,y,{align:"right",color:col,size:7.6,bold:on});
-        FIG.text(ctx,"n="+l.n,padL-8,y,{align:"right",color:FIG.MUTED,size:6.6});
+        FIG.text(ctx,(l.note?"† ":"")+l.name,padL-44,y,{align:"right",color:FIG.INK,size:10.2,bold:on});
+        FIG.text(ctx,"n="+l.n,padL-10,y,{align:"right",color:FIG.MUTED,size:8.5});
 
-        // a — mean composition, stacked over the six lineage groups
-        let x=cx0;
-        l.comp.forEach((v,k)=>{ ctx.fillStyle=LINC[k]; ctx.fillRect(x,y-5.5,v*compW,11); x+=v*compW; });
-        ctx.strokeStyle="#fff"; ctx.lineWidth=0.5; ctx.strokeRect(cx0,y-5.5,compW,11);
-
-        // b — dumbbell from the composition AUC (open) to the +expression AUC (filled)
-        ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.globalAlpha*=0.5;
+        // a — dumbbell from composition (grey square) to composition + genes (orange circle)
+        ctx.strokeStyle=col; ctx.lineWidth=2; ctx.globalAlpha*=0.45;
         ctx.beginPath(); ctx.moveTo(xs(l.auc_comp),y); ctx.lineTo(xs(l.auc_both),y); ctx.stroke();
         ctx.globalAlpha = l.note ? 0.42 : 1;
-        FIG.marker(ctx,"o",xs(l.auc_both),y,3.6,col);
-        ctx.beginPath(); ctx.arc(xs(l.auc_comp),y,3.2,0,2*Math.PI);
-        ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=GREY; ctx.lineWidth=1.2; ctx.stroke();
+        FIG.marker(ctx,"o",xs(l.auc_both),y,5,col);
+        FIG.marker(ctx,"s",xs(l.auc_comp),y,4.5,COMP);
 
         // c — split of the above-chance signal
         const g=(1-l.intrinsic)*decW;
-        ctx.fillStyle=GREY; ctx.fillRect(dx0,y-5.5,g,11);
-        ctx.fillStyle=col; ctx.fillRect(dx0+g,y-5.5,decW-g,11);
-        FIG.text(ctx,Math.round(l.intrinsic*100)+"%",dx1+5,y,{color:col,size:7,bold:true});
+        ctx.fillStyle=GREY; ctx.fillRect(dx0,y-7,g,14);
+        ctx.fillStyle=col; ctx.fillRect(dx0+g,y-7,decW-g,14);
+        FIG.text(ctx,Math.round(l.intrinsic*100)+"%",dx1+6,y,{color:col,size:10,bold:true});
 
         ctx.globalAlpha=1;
         bands.push({y0:y-rowH/2, y1:y+rowH/2, l});
@@ -1005,23 +1142,21 @@
     }
 
     function label(l){
-      const col=FIG.TIER[l.tier];
-      return "<b style='color:"+col+"'>"+l.name+"</b> (n="+l.n+") &nbsp;·&nbsp; dominant lineage <b>"
-        +LINN[dominant(l)]+"</b> &nbsp;·&nbsp; <b>"+Math.round(l.intrinsic*100)+"% expression share</b>"
-        +" &nbsp;·&nbsp; composition AUC "+l.auc_comp.toFixed(2)+" → +expression "+l.auc_both.toFixed(2)
+      return "<b>"+l.name+"</b> (n="+l.n+") &nbsp;·&nbsp; <b>"+Math.round(l.intrinsic*100)+"% gene contribution</b>"
+        +" &nbsp;·&nbsp; composition "+l.auc_comp.toFixed(2)+" → +15 genes "+l.auc_both.toFixed(2)
         +"<br><span style='color:#555'>"+(l.note ? "† Not interpretable here: "+l.note+"." : verdict(l.intrinsic))+"</span>";
     }
     const at = y => (bands.find(b=>y>=b.y0 && y<b.y1)||{}).l;
     FIG.tooltip(cv, tip, (x,y)=>{ const l=at(y);
-      return l ? "<b>"+l.name+"</b> · "+Math.round(l.intrinsic*100)+"% expression-beyond-composition share" : null; });
+      return l ? "<b>"+l.name+"</b> · "+Math.round(l.intrinsic*100)+"% gene contribution" : null; });
     cv.addEventListener("click", e=>{
       const l=at(e.clientY - cv.getBoundingClientRect().top);
       if(l){ pinned=l.name; read.innerHTML=label(l); draw(); }
     });
     [selSort,selTier,cbFlag].forEach(el=>el.addEventListener("change",draw));
 
-    lgd.innerHTML = LINN.map((n,i)=>"<i style='background:"+LINC[i]+"'></i>"+n).join("")
-      + "<i style='background:"+GREY+"'></i>compositional";
+    lgd.innerHTML = "<i style='background:"+GREY+"'></i>composition"
+      + "<i style='background:"+ADDED+"'></i>added genes";
     read.innerHTML = label(D.lesions.find(l=>l.name===pinned));
     draw(); FIG.observe(cv.parentNode, draw);
   })();
@@ -1285,8 +1420,8 @@
       if(V.kind==="means"){
         // a sample can carry several lesions, so count distinct identifiers
         const carriers=new Set(); D.lesions.forEach(l=>l.ids.forEach(id=>carriers.add(id)));
-        meta.innerHTML=n+" lesions · means over "+carriers.size.toLocaleString()
-          +" lesion-carrying samples";
+        meta.innerHTML=n+" subtypes · means over "+carriers.size.toLocaleString()
+          +" subtype-annotated samples";
       } else if(V.kind==="all"){
         meta.innerHTML=n.toLocaleString()+" samples · every bulk transcriptome, clustered";
       } else {
@@ -1309,7 +1444,7 @@
     });
     // dropdown: the two overview rows first, then every lesion, grouped by disease
     const overview=document.createElement("optgroup"); overview.label="Overview";
-    [[MEANS,"Lesion means (34 lesions)"],[ALL,"All samples (n="+D.all_ids.length.toLocaleString()+")"]]
+    [[MEANS,"Subtype means (34 subtypes)"],[ALL,"All samples (n="+D.all_ids.length.toLocaleString()+")"]]
       .forEach(([v,t])=>{ const o=document.createElement("option"); o.value=v; o.textContent=t; overview.appendChild(o); });
     sel.appendChild(overview);
     const GROUPS={"AML":"AML","ALL":"B-ALL / T-ALL"};

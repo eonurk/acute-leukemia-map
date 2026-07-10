@@ -1,0 +1,34 @@
+name: Deploy write-up to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["distill_writeup/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish; queue at most one more.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # The article is static and every asset path inside it is relative,
+      # so the directory is served as-is at the root of the Pages site.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: distill_writeup
+      - id: deployment
+        uses: actions/deploy-pages@v4
