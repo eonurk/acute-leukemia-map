@@ -1,0 +1,206 @@
+{
+  "b": 2,
+  "n": 25,
+  "panel": [
+    {
+      "rank": 1,
+      "ensembl": "ENSG00000253293.5",
+      "ensembl_base": "ENSG00000253293",
+      "relevance_bits": 0.7348309722079736,
+      "symbol": "HOXA10",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 2,
+      "ensembl": "ENSG00000249297.2",
+      "ensembl_base": "ENSG00000249297",
+      "relevance_bits": 0.5472213336739127,
+      "symbol": "LINC02174",
+      "category": "not an established marker"
+    },
+    {
+      "rank": 3,
+      "ensembl": "ENSG00000120093.11",
+      "ensembl_base": "ENSG00000120093",
+      "relevance_bits": 0.7004453318350375,
+      "symbol": "HOXB3",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 4,
+      "ensembl": "ENSG00000102854.16",
+      "ensembl_base": "ENSG00000102854",
+      "relevance_bits": 0.3640721720046917,
+      "symbol": "MSLN",
+      "category": "other known AML marker"
+    },
+    {
+      "rank": 5,
+      "ensembl": "ENSG00000254369.6",
+      "ensembl_base": "ENSG00000254369",
+      "relevance_bits": 0.7255106648087084,
+      "symbol": "HOXA-AS3",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 6,
+      "ensembl": "ENSG00000188626.6",
+      "ensembl_base": "ENSG00000188626",
+      "relevance_bits": 0.37302026717512354,
+      "symbol": "GOLGA8M",
+      "category": "not an established marker"
+    },
+    {
+      "rank": 7,
+      "ensembl": "ENSG00000170893.4",
+      "ensembl_base": "ENSG00000170893",
+      "relevance_bits": 0.5188475191878658,
+      "symbol": "TRH",
+      "category": "other known AML marker"
+    },
+    {
+      "rank": 8,
+      "ensembl": "ENSG00000173917.10",
+      "ensembl_base": "ENSG00000173917",
+      "relevance_bits": 0.583500237065351,
+      "symbol": "HOXB2",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 9,
+      "ensembl": "ENSG00000139117.14",
+      "ensembl_base": "ENSG00000139117",
+      "relevance_bits": 0.5884948782651709,
+      "symbol": "CPNE8",
+      "category": "other known AML marker"
+    },
+    {
+      "rank": 10,
+      "ensembl": "ENSG00000266392.1",
+      "ensembl_base": "ENSG00000266392",
+      "relevance_bits": 0.5219477191983425,
+      "symbol": "MIR4740",
+      "category": "not an established marker"
+    },
+    {
+      "rank": 11,
+      "ensembl": "ENSG00000236939.2",
+      "ensembl_base": "ENSG00000236939",
+      "relevance_bits": 0.4707326628294905,
+      "symbol": "BAALC-AS2",
+      "category": "other known AML marker"
+    },
+    {
+      "rank": 12,
+      "ensembl": "ENSG00000122592.8",
+      "ensembl_base": "ENSG00000122592",
+      "relevance_bits": 0.7229341844407012,
+      "symbol": "HOXA7",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 13,
+      "ensembl": "ENSG00000113140.11",
+      "ensembl_base": "ENSG00000113140",
+      "relevance_bits": 0.4650605186751089,
+      "symbol": "SPARC",
+      "category": "other known AML marker"
+    },
+    {
+      "rank": 14,
+      "ensembl": "ENSG00000143995.20",
+      "ensembl_base": "ENSG00000143995",
+      "relevance_bits": 0.5665268856830066,
+      "symbol": "MEIS1",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 15,
+      "ensembl": "ENSG00000172482.5",
+      "ensembl_base": "ENSG00000172482",
+      "relevance_bits": 0.3464832268479564,
+      "symbol": "AGXT",
+      "category": "not an established marker"
+    },
+    {
+      "rank": 16,
+      "ensembl": "ENSG00000105997.22",
+      "ensembl_base": "ENSG00000105997",
+      "relevance_bits": 0.7244114809031699,
+      "symbol": "HOXA3",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 17,
+      "ensembl": "ENSG00000070018.9",
+      "ensembl_base": "ENSG00000070018",
+      "relevance_bits": 0.4719444401906249,
+      "symbol": "LRP6",
+      "category": "not an established marker"
+    },
+    {
+      "rank": 18,
+      "ensembl": "ENSG00000182742.6",
+      "ensembl_base": "ENSG00000182742",
+      "relevance_bits": 0.6165704368973468,
+      "symbol": "HOXB4",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 19,
+      "ensembl": "ENSG00000169184.6",
+      "ensembl_base": "ENSG00000169184",
+      "relevance_bits": 0.4674876940126304,
+      "symbol": "MN1",
+      "category": "other known AML marker"
+    },
+    {
+      "rank": 20,
+      "ensembl": "ENSG00000188064.10",
+      "ensembl_base": "ENSG00000188064",
+      "relevance_bits": 0.49813883767367917,
+      "symbol": "WNT7B",
+      "category": "not an established marker"
+    },
+    {
+      "rank": 21,
+      "ensembl": "ENSG00000078399.19",
+      "ensembl_base": "ENSG00000078399",
+      "relevance_bits": 0.705959687806881,
+      "symbol": "HOXA9",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 22,
+      "ensembl": "ENSG00000138080.14",
+      "ensembl_base": "ENSG00000138080",
+      "relevance_bits": 0.3538488284353293,
+      "symbol": "EMILIN1",
+      "category": "not an established marker"
+    },
+    {
+      "rank": 23,
+      "ensembl": "ENSG00000167081.18",
+      "ensembl_base": "ENSG00000167081",
+      "relevance_bits": 0.5839068721711269,
+      "symbol": "PBX3",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 24,
+      "ensembl": "ENSG00000120075.5",
+      "ensembl_base": "ENSG00000120075",
+      "relevance_bits": 0.560095407072072,
+      "symbol": "HOXB5",
+      "category": "HOX / MEIS1 / PBX3 axis"
+    },
+    {
+      "rank": 25,
+      "ensembl": "ENSG00000122378.14",
+      "ensembl_base": "ENSG00000122378",
+      "relevance_bits": 0.3520183614151505,
+      "symbol": "PRXL2A",
+      "category": "not an established marker"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+disease,cell_type,fine,n_cells
+myeloid leukemia,hematopoietic stem cell,B,8949
+myeloid leukemia,hematopoietic stem cell,CTL,16
+myeloid leukemia,hematopoietic stem cell,GMP,5659
+myeloid leukemia,hematopoietic stem cell,GMP-like,16692
+myeloid leukemia,hematopoietic stem cell,HSC,19645
+myeloid leukemia,hematopoietic stem cell,HSC-like,13180
+myeloid leukemia,hematopoietic stem cell,HSC_coarse,553
+myeloid leukemia,hematopoietic stem cell,LSC,27510
+myeloid leukemia,hematopoietic stem cell,Mono,36
+myeloid leukemia,hematopoietic stem cell,Mono-like,360
+myeloid leukemia,hematopoietic stem cell,NK,85
+myeloid leukemia,hematopoietic stem cell,Plasma,6341
+myeloid leukemia,hematopoietic stem cell,ProB,23389
+myeloid leukemia,hematopoietic stem cell,ProMono,160
+myeloid leukemia,hematopoietic stem cell,ProMono-like,1642
+myeloid leukemia,hematopoietic stem cell,Prog,6718
+myeloid leukemia,hematopoietic stem cell,Prog-like,35639
+myeloid leukemia,hematopoietic stem cell,T,43
+myeloid leukemia,hematopoietic stem cell,cDC,53
+myeloid leukemia,hematopoietic stem cell,cDC-like,7120
+myeloid leukemia,hematopoietic stem cell,earlyEry,9411
+myeloid leukemia,hematopoietic stem cell,lateEry,2843
+myeloid leukemia,hematopoietic stem cell,pDC,1581
+myeloid leukemia,common myeloid progenitor,CMP,52106
+myeloid leukemia,megakaryocyte-erythroid progenitor cell,MEP,23015
+myeloid leukemia,T cell,T,69980
+myeloid leukemia,B cell,B,13557
+myeloid leukemia,granulocyte monocyte progenitor cell,GMP,54724
+myeloid leukemia,promonocyte,ProMono,33060
+myeloid leukemia,monocyte,Mono,94664
+myeloid leukemia,natural killer cell,NK,9521
+myeloid leukemia,erythroid lineage cell,Ery,15798
+myeloid leukemia,plasmacytoid dendritic cell,pDC,3192
+myeloid leukemia,plasma cell,Plasma,2034
+myeloid leukemia,pro-B cell,proB,2723
+myeloid leukemia,conventional dendritic cell,cDC,19915
+normal,hematopoietic stem cell,B,312
+normal,hematopoietic stem cell,CTL,10
+normal,hematopoietic stem cell,GMP,785
+normal,hematopoietic stem cell,GMP-like,58
+normal,hematopoietic stem cell,HSC,4330
+normal,hematopoietic stem cell,HSC_coarse,90
+normal,hematopoietic stem cell,Mono,4
+normal,hematopoietic stem cell,NK,16
+normal,hematopoietic stem cell,Plasma,1044
+normal,hematopoietic stem cell,ProB,4340
+normal,hematopoietic stem cell,ProMono,2
+normal,hematopoietic stem cell,ProMono-like,1
+normal,hematopoietic stem cell,Prog,2827
+normal,hematopoietic stem cell,Prog-like,20
+normal,hematopoietic stem cell,T,8
+normal,hematopoietic stem cell,cDC,2
+normal,hematopoietic stem cell,earlyEry,950
+normal,hematopoietic stem cell,lateEry,1013
+normal,hematopoietic stem cell,pDC,305
+normal,common myeloid progenitor,CMP,348
+normal,megakaryocyte-erythroid progenitor cell,MEP,2317
+normal,T cell,T,57585
+normal,B cell,B,12114
+normal,granulocyte monocyte progenitor cell,GMP,3856
+normal,promonocyte,ProMono,6077
+normal,monocyte,Mono,21915
+normal,natural killer cell,NK,6746
+normal,erythroid lineage cell,Ery,23478
+normal,plasmacytoid dendritic cell,pDC,2201
+normal,plasma cell,Plasma,915
+normal,pro-B cell,proB,11049
+normal,conventional dendritic cell,cDC,2047

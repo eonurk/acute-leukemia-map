@@ -1,0 +1,1243 @@
+<!doctype html>
+<!-- Distill-style write-up. Edit the authors block below. Serve locally:
+       cd distill_writeup && python3 -m http.server 8123   →   http://localhost:8123/
+     (template.v2.js loads from distill.pub, so you need internet the first load.) -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disentangling differentiation state from subtype detectability in acute leukemia</title>
+  <script src="https://distill.pub/template.v2.js"></script>
+  <style>
+    html, body { background:#ffffff; }
+    :root {
+      /* Okabe-Ito, identical to src/natfig.py so the widget and the figures share one palette. */
+      --aml:#0072B2; --mut:#D55E00; --cyto:#009E73; --ball:#CC79A7; --tall:#7D5BA6;
+      --grey:#B8B8B8;   /* NF.GREY_FILL — the "explained by composition" fill */
+      --ink:#222222; --muted:#8A8A8A; --rule:#E6E6E6;
+      --figfont:Arial, Helvetica, "DejaVu Sans", sans-serif;
+      --l-prim:#0072B2; --l-mye:#E69F00; --l-ery:#D55E00; --l-B:#009E73; --l-TNK:#CC79A7; --l-thy:#B49FD8;
+    }
+    d-article { --accent:#0072B2; }
+    d-title h1 { font-weight:700; }
+    .lead { font-size:1.05rem; color:#4a4a4a; }
+    /* Section headers borrow the figures' vocabulary: a hairline rule carrying a short accent
+       bar (as on .source-card / .ref-src) under an uppercase accent eyebrow (as on .study-step .n). */
+    h2.act { position:relative; border-top:1px solid var(--rule); padding-top:.75rem; margin-top:2.6rem;
+             scroll-margin-top:1.4rem; }
+    h2.act::before { content:""; position:absolute; top:-1px; left:0; width:34px; height:2px;
+                     background:var(--accent); }
+    .actnum { display:block; color:var(--accent); font-weight:700; font-size:.72rem;
+              text-transform:uppercase; letter-spacing:.04em; margin-bottom:.3rem; }
+    .readout { margin-top:.4em; font-size:.86rem; color:var(--ink); }
+    .lgd { font-size:.7rem; color:var(--muted); margin-top:.8em; line-height:1.9; }
+    .lgd i { font-style:normal; display:inline-block; width:9px; height:9px; margin:0 4px 0 13px; vertical-align:middle; }
+    .lgd i:first-child { margin-left:0; }
+    /* the reference-state key: six coarse lineages, each holding its fine states */
+    .states-figure figure { font-family:var(--figfont); color:var(--ink); }
+    .states-figure figcaption { font-family:initial; }
+    #refStates { display:grid; grid-template-columns:repeat(6,1fr); column-gap:14px; }
+    /* row 1: which atlas contributed the columns beneath it */
+    .ref-src { grid-row:1; padding-bottom:6px; margin-bottom:10px; border-bottom:1px solid var(--rule);
+               position:relative; }
+    .ref-src::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px;
+                      background:var(--c); }
+    .ref-src b { display:block; font-size:.82rem; }
+    .ref-src span { color:var(--muted); font-size:.72rem; }
+    .ref-src.marrow { grid-column:1 / 6; --c:var(--ink); }
+    .ref-src.thymus { grid-column:6 / 7; --c:var(--l-thy); }
+    /* row 2: the coarse lineages, each listing its fine states */
+    .lin-col { grid-row:2; }
+    .lin-col h5 { margin:0 0 1px; font-size:.75rem; color:var(--c); font-weight:700; }
+    .lin-col .lin-n { display:block; color:var(--muted); font-size:.66rem; margin-bottom:5px; }
+    .lin-col ul { list-style:none; margin:0; padding:0; }
+    .lin-col li { font-size:.71rem; line-height:1.5; color:var(--ink); white-space:nowrap; }
+    .lin-col li::before { content:""; display:inline-block; width:6px; height:6px; margin-right:5px;
+                          background:var(--c); vertical-align:middle; }
+    .src-thy { color:var(--muted); font-weight:700; }
+    /* narrow: the brackets cannot span the right columns, so the caption and the
+       dagger carry provenance instead */
+    @media (max-width:820px) {
+      #refStates { grid-template-columns:repeat(3,1fr); row-gap:14px; }
+      .ref-src { display:none; }
+      .lin-col { grid-row:auto; border-top:2px solid var(--c); padding-top:6px; }
+    }
+    @media (max-width:520px) { #refStates { grid-template-columns:repeat(2,1fr); } }
+    /* interactive figures: the canvas replaces the <img>, the caption is unchanged */
+    .data-figure figure { font-family:var(--figfont); color:var(--ink); }
+    .data-figure figcaption { font-family:initial; }
+    .map-figure .ps-plot { overflow-x:auto; }
+    .ps-controls { display:flex; align-items:center; gap:10px; margin-bottom:.9em; font-size:.82rem; }
+    .ps-controls label { color:var(--muted); }
+    .ps-controls select { font-family:var(--figfont); font-size:.82rem; padding:4px 6px; border:1px solid #cfd6dc;
+                          border-radius:3px; background:#fff; color:var(--ink); }
+    .ps-controls .psmeta { color:var(--muted); font-size:.78rem; }
+    .ps-plot { position:relative; }
+    .ps-plot canvas { width:100%; display:block; }
+    .ps-tip { position:absolute; pointer-events:none; opacity:0; transition:opacity .1s; background:#222; color:#fff;
+              font-size:.72rem; padding:4px 7px; border-radius:3px; white-space:nowrap; transform:translate(-50%,-130%); }
+    /* composition-vs-cell-intrinsic figure — canvas companion to the static panel */
+    .ci-figure figure { font-family:var(--figfont); color:var(--ink); }
+    .ci-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:.9em; font-size:.82rem; }
+    .ci-controls label { color:var(--muted); }
+    .ci-controls select { font-family:var(--figfont); font-size:.82rem; padding:4px 6px; border:1px solid #cfd6dc;
+                          border-radius:3px; background:#fff; color:var(--ink); }
+    .ci-controls .ci-check { display:flex; align-items:center; gap:5px; margin-left:auto; font-size:.78rem; }
+    .ci-figure .ps-plot { overflow-x:auto; }
+    .ci-figure .ps-plot canvas { cursor:pointer; }
+    .ci-figure .lgd { margin-top:.6em; }
+    .ci-figure .readout { margin:.7em 0 0; font-size:.84rem; border-top:0.6px solid var(--rule); padding-top:.7em; }
+    /* The overview is an axis, not a card grid: each stage is a segment of rule carrying the
+       quantity that stage produces. Stages 1-3 are the pipeline (ink); stage 4 is the question
+       the article asks, so it takes the accent and shows the grey/colour split the figures use. */
+    .study-flow { display:grid; grid-template-columns:repeat(4,1fr); column-gap:22px; row-gap:20px;
+                  margin:1.6em 0 2em; }
+    .study-step { display:block; position:relative; padding-top:.7rem; border-top:1px solid var(--rule);
+                  color:inherit; text-decoration:none; }
+    .study-step::before { content:""; position:absolute; top:-1px; left:0; width:26px; height:2px;
+                          background:var(--ink); }
+    .study-step.ask::before { background:var(--accent); }
+    .study-step .n { font-family:var(--figfont); color:var(--muted); font-size:.68rem; font-weight:700;
+                     text-transform:uppercase; letter-spacing:.04em; }
+    .study-step b { display:block; font-size:.92rem; margin:.15em 0 .5em; }
+    /* the quantity each stage yields, set in the figure font so the overview reads as a figure.
+       Bottom-aligned so stage 4's bar rests on the numerals' baseline and all four
+       descriptions begin on the same line. */
+    .study-step .metric { font-family:var(--figfont); display:flex; flex-direction:column;
+                          justify-content:flex-end; min-height:3.1rem; margin-bottom:.55em; }
+    .study-step .metric .v { display:block; font-size:1.55rem; font-weight:700; line-height:1;
+                             letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+    /* explicit line-height: the label must not inherit the article's prose leading, or the
+       numeral stages outgrow the min-height and stop agreeing with the bar stage */
+    .study-step .metric .u { display:block; color:var(--muted); font-size:.68rem; line-height:1.3;
+                             margin-top:.35em; }
+    .study-step.ask .metric .v { color:var(--accent); }
+    /* stage 4's quantity is the article's answer, so it is a bar, not a number */
+    .split { display:flex; height:12px; width:100%; max-width:150px; }
+    .split i { display:block; height:100%; }
+    .split .c { width:64%; background:var(--grey); }
+    .split .i { width:36%; background:var(--accent); }
+    .study-step span.d { display:block; color:#666; font-size:.76rem; line-height:1.4; }
+    a.study-step:hover b { color:var(--accent); }
+    a.study-step:hover::before { background:var(--accent); }
+    a.study-step:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    .model-box { border:1px solid #dfe3e7; border-radius:6px; padding:14px 16px; background:#fafbfc; margin:1em 0; }
+    .model-box p { margin:.25em 0; font-size:.9rem; }
+    .source-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:1.1em 0 1.35em; }
+    .source-card { border-top:2px solid var(--accent); background:#fafbfc; padding:10px 12px; }
+    .source-card b { display:block; font-size:.84rem; margin-bottom:3px; }
+    .source-card span { display:block; color:#666; font-size:.76rem; line-height:1.38; }
+    .cite { font-size:.72em; vertical-align:super; text-decoration:none; margin-left:1px; font-weight:700; }
+    .method-note { border-left:3px solid #8abbd8; background:#f5f9fc; padding:11px 14px; margin:1.1em 0;
+                   font-size:.88rem; line-height:1.5; }
+    /* Deconvolution explainer: the infographic is always legible; motion only demonstrates the flow. */
+    .deconv-note { border-left-color:var(--accent); padding:14px 16px 13px; }
+    .deconv-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+    .deconv-head b { font-size:.92rem; }
+    .deconv-head button { appearance:none; border:0; background:transparent; color:var(--muted); cursor:pointer;
+                          font-family:var(--figfont); font-size:.72rem; padding:2px 0; }
+    .deconv-head button:hover { color:var(--accent); }
+    .deconv-head button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .deconv-flow { display:grid; grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr; align-items:stretch; }
+    .deconv-stage { min-width:0; border-top:1px solid var(--rule); padding-top:8px; }
+    .deconv-stage .k { color:var(--muted); display:block; font-family:var(--figfont); font-size:.64rem;
+                       font-weight:700; letter-spacing:.035em; text-transform:uppercase; }
+    .deconv-stage strong { display:block; font-size:.78rem; margin:2px 0 8px; }
+    .deconv-viz { height:88px; position:relative; }
+    .deconv-stage small { color:#666; display:block; font-size:.68rem; line-height:1.35; margin-top:6px; }
+    .deconv-arrow { align-self:center; color:var(--muted); font-family:var(--figfont); font-size:1.05rem;
+                    text-align:center; transform:translateY(-4px); }
+    .cell-field { height:78px; position:relative; }
+    .d-cell { border:1px solid rgba(255,255,255,.8); border-radius:50%; height:11px; position:absolute;
+              width:11px; transform:translate(0,0); }
+    .d-cell.p { background:var(--l-prim); }
+    .d-cell.m { background:var(--l-mye); }
+    .d-cell:nth-child(1) { left:8%; top:12%; --tx:22px; --ty:15px; }
+    .d-cell:nth-child(2) { left:24%; top:31%; --tx:10px; --ty:4px; }
+    .d-cell:nth-child(3) { left:12%; top:58%; --tx:19px; --ty:-10px; }
+    .d-cell:nth-child(4) { left:37%; top:12%; --tx:0px; --ty:15px; }
+    .d-cell:nth-child(5) { left:48%; top:49%; --tx:-8px; --ty:-4px; }
+    .d-cell:nth-child(6) { left:67%; top:20%; --tx:-23px; --ty:11px; }
+    .d-cell:nth-child(7) { left:79%; top:47%; --tx:-32px; --ty:-3px; }
+    .d-cell:nth-child(8) { left:62%; top:68%; --tx:-20px; --ty:-17px; }
+    .cell-key { bottom:0; color:var(--muted); display:flex; font-family:var(--figfont); font-size:.6rem;
+                gap:8px; left:0; position:absolute; }
+    .cell-key i { display:inline-block; height:6px; margin-right:3px; width:6px; }
+    .bulk-profile { align-items:end; border-bottom:1px solid var(--ink); display:flex; gap:5px; height:62px;
+                    justify-content:center; padding:0 9px; }
+    .bulk-profile i { background:var(--accent); display:block; height:var(--h); opacity:.82; transform-origin:bottom;
+                      width:10px; }
+    .bulk-label { color:var(--muted); display:block; font-family:var(--figfont); font-size:.6rem;
+                  margin-top:4px; text-align:center; }
+    .ref-library { display:grid; gap:3px; grid-template-columns:repeat(7,1fr); padding:5px 3px; position:relative; }
+    .ref-library i { background:#dfe5e9; display:block; height:10px; }
+    .ref-library i.gmp { background:var(--l-mye); }
+    .ref-library i.hsc { background:var(--l-prim); }
+    .ref-scan { background:rgba(0,114,178,.22); bottom:1px; left:2px; position:absolute; top:1px; width:13px; }
+    .ref-key { color:var(--muted); display:flex; font-family:var(--figfont); font-size:.58rem; gap:7px;
+               justify-content:center; margin-top:4px; }
+    .ref-key i { display:inline-block; height:6px; margin-right:3px; width:6px; }
+    .weight-row { display:grid; grid-template-columns:42px 1fr 24px; gap:4px; align-items:center;
+                  font-family:var(--figfont); font-size:.58rem; margin:7px 0; }
+    .weight-track { background:#e2e5e8; height:8px; }
+    .weight-fill { background:var(--c); display:block; height:100%; transform-origin:left; width:var(--w); }
+    .weight-row em { color:var(--ink); font-style:normal; text-align:right; }
+    .deconv-sum { color:var(--muted); font-family:var(--figfont); font-size:.6rem; text-align:right; }
+    .deconv-takeaway { border-top:1px solid var(--rule); color:#555; font-size:.76rem; line-height:1.42;
+                       margin-top:12px; padding-top:9px; }
+    .deconv-infographic.is-playing .d-cell { animation:cell-pool .75s ease-in-out .1s 2 alternate; }
+    .deconv-infographic.is-playing .bulk-profile i { animation:bar-rise .55s ease-out .9s both; }
+    .deconv-infographic.is-playing .ref-scan { animation:scan-reference 1.05s ease-in-out 1.55s both; }
+    .deconv-infographic.is-playing .weight-fill { animation:weight-resolve .65s ease-out 2.55s both; }
+    .deconv-infographic.is-playing .deconv-arrow { animation:arrow-pulse .45s ease-out both; }
+    .deconv-infographic.is-playing .deconv-arrow.a2 { animation-delay:1.2s; }
+    .deconv-infographic.is-playing .deconv-arrow.a3 { animation-delay:2.25s; }
+    @keyframes cell-pool { to { transform:translate(var(--tx),var(--ty)); } }
+    @keyframes bar-rise { from { transform:scaleY(.08); opacity:.25; } to { transform:scaleY(1); opacity:.82; } }
+    @keyframes scan-reference { from { transform:translateX(0); } to { transform:translateX(82px); } }
+    @keyframes weight-resolve { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @keyframes arrow-pulse { 50% { color:var(--accent); transform:translate(3px,-4px); } }
+    @media (max-width:700px) {
+      .deconv-flow { grid-template-columns:1fr 18px 1fr; row-gap:14px; }
+      .deconv-arrow:nth-of-type(4) { display:none; }
+    }
+    @media (max-width:440px) {
+      .deconv-flow { grid-template-columns:1fr; }
+      .deconv-arrow { display:none; }
+      .deconv-viz { height:80px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .deconv-infographic * { animation:none !important; }
+    }
+    .ref-list { font-size:.79rem; line-height:1.45; color:#555; margin-top:1.1em; }
+    .ref-list ol { padding-left:1.5em; } .ref-list li { margin:.45em 0; }
+    /* Data-dense figures leave the text column, but stop short of a screen-wide poster. */
+    d-figure.data-figure { grid-column:page; width:min(920px, calc(100vw - 48px)); margin:1.8rem auto; }
+    d-figure.states-figure { width:min(720px, calc(100vw - 48px)); }
+    @media (max-width:850px) { .study-flow, .source-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:700px) {
+      .source-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<d-front-matter>
+  <script type="text/json">{
+    "title": "Disentangling differentiation state from subtype detectability in acute leukemia",
+    "description": "An analysis of 1,714 acute-leukemia bulk transcriptomes that estimates differentiation-state composition with a deconvolution method selected against matched single-cell data, and quantifies lesion-associated expression beyond that composition.",
+    "authors": [{ "author": "Onur Karakaslar", "authorURL": "https://github.com/eonurk", "affiliation": "Built with Claude · Life Sciences" }],
+    "katex": { "delimiters": [{"left": "$", "right": "$", "display": false}] }
+  }</script>
+</d-front-matter>
+
+<d-title>
+  <h1>Disentangling differentiation state from subtype detectability in acute leukemia</h1>
+  <p class="lead">We analyse 1,714 AML, B-ALL and T-ALL bulk RNA-seq samples in two stages. First, we
+  estimate which normal haematopoietic differentiation states each sample resembles, using a deconvolution
+  method selected against 16 matched single-cell specimens. Second, we test whether gene expression adds
+  held-out information about each genetic lesion after differentiation-state composition has been included
+  in the model.</p>
+</d-title>
+<d-byline></d-byline>
+
+<d-article>
+
+  <h2>Analysis overview</h2>
+  <p>A bulk RNA-seq sample contains the combined expression of malignant cells and non-malignant cells.
+  Its expression profile therefore reflects both <b>cell-state composition</b> and gene regulation that is
+  not explained by composition. We address two separate questions:</p>
+  <p><b>Question 1.</b> Which normal haematopoietic differentiation states does each acute-leukaemia sample
+  resemble?</p>
+  <p><b>Question 2.</b> Is the transcriptomic signal of each molecular subtype primarily explained by its
+  differentiation-state composition, or does expression retain subtype information after composition is
+  accounted for?</p>
+  <p>We use the remaining expression signal as an operational measure of a cell-intrinsic component. This
+  distinction is based on held-out prediction and is interpreted at the subtype level.</p>
+
+  <nav class="study-flow" aria-label="Analysis overview">
+    <a class="study-step" href="#part-1">
+      <div class="n">Part 1</div><b>Build the reference</b>
+      <div class="metric"><span class="v">35</span><span class="u">normal reference states</span></div>
+      <span class="d">Two single-cell atlases: 32 marrow states, plus the three early thymic states the
+      marrow lacks and T-ALL needs.</span>
+    </a>
+    <a class="study-step" href="#part-2">
+      <div class="n">Part 2</div><b>Choose the method</b>
+      <div class="metric"><span class="v">16</span><span class="u">matched specimens</span></div>
+      <span class="d">NNLS, MuSiC and InstaPrism disagree, so we score them against bulk and single-cell
+      read from the same patients.</span>
+    </a>
+    <a class="study-step" href="#part-3">
+      <div class="n">Part 3</div><b>Map the cohort</b>
+      <div class="metric"><span class="v">1,714</span><span class="u">bulk samples</span></div>
+      <span class="d">Every AML, B-ALL and T-ALL sample takes a position on the 35 normal states.</span>
+    </a>
+    <a class="study-step ask" href="#part-4">
+      <div class="n">Part 4</div><b>Split the signal</b>
+      <div class="metric"><span class="split" aria-hidden="true"><i class="c"></i><i class="i"></i></span>
+      <span class="u">composition vs cell-intrinsic</span></div>
+      <span class="d">Once we know where a lesion sits, does its expression still identify it? The grey and
+      colour above carry that split through every figure below.</span>
+    </a>
+  </nav>
+
+  <h2 class="act" id="part-1"><span class="actnum">Part 1</span>Data and normal-cell reference</h2>
+  <p>The analysis needs two things: a set of bulk tumour transcriptomes to explain, and a reference
+  describing what normal blood-forming cells look like. This section assembles both.</p>
+
+  <p><b>The bulk samples.</b> We collected 1,714 transcriptomes spanning the three acute leukemias: 1,236 AML
+  profiles from the AMLmap multi-cohort study,<a class="cite" href="#ref-amlmap">1</a> 328 B-ALL and T-ALL
+  profiles from GSE227832,<a class="cite" href="#ref-allium">2</a> and 150 diagnosis T-ALL profiles, one per
+  subject, from St&nbsp;Jude Cloud feature-count files.<a class="cite" href="#ref-stjude">3</a> All samples
+  were placed in a common gene-symbol matrix.</p>
+
+  <p><b>The normal-cell reference.</b> Deconvolution can only recognise the cell states we give it, so the
+  reference determines what the rest of the article can see. We built ours around
+  BoneMarrowMap,<a class="cite" href="#ref-bmm">4</a> because it resolves the marrow hierarchy at the
+  granularity this analysis needs and was itself constructed for AML differentiation-state mapping. It
+  supplies 32 marrow states — stem and progenitor, myeloid, erythroid, megakaryocytic, B-cell, and mature
+  T/NK — but, being a marrow atlas, it stops before the thymus, where T-ALL arises. To it we added the
+  three earliest stages of intrathymic T-cell development — ETP-T, DN-T and DP-T — from the Park human
+  thymus single-cell atlas,<a class="cite" href="#ref-park">5</a> giving one 35-state reference. Without
+  them a T-ALL sample has nowhere to land, and its weight is forced onto whichever marrow state happens to
+  resemble it most.</p>
+  <d-figure class="data-figure states-figure">
+    <figure>
+      <div id="refStates"></div>
+      <figcaption><b>The merged 35-state reference.</b> Two single-cell atlases combine into one coordinate
+      system spanning AML, B-ALL and T-ALL. The rules along the top mark which atlas contributed which states:
+      BoneMarrowMap supplies 32 marrow states, from HSPC to mature T/NK, and the Park human thymus atlas
+      supplies the three early T states <span class="src-thy">†</span> that the marrow lacks and that T-ALL
+      needs. Beneath them, each state is one column of the deconvolution output, listed in the order used by
+      every heatmap in this article and grouped into the six coarse lineages that supply each map's colour
+      strip.</figcaption>
+    </figure>
+  </d-figure>
+
+  <h2 class="act" id="part-2"><span class="actnum">Part 2</span>Selection of the deconvolution method</h2>
+  <div class="method-note deconv-note">
+    <div class="deconv-infographic" id="deconvInfographic" role="img"
+         aria-label="Deconvolution infographic: mixed cells become one bulk expression profile, which is compared with 35 normal reference states to estimate 35 mixture weights that add to one.">
+      <div class="deconv-head"><b>What deconvolution does</b>
+        <button type="button" id="deconvReplay" aria-label="Replay the motion within the deconvolution infographic">↻ Replay</button>
+      </div>
+      <div class="deconv-flow">
+        <div class="deconv-stage">
+          <span class="k">Input</span><strong>A mixture of cells</strong>
+          <div class="deconv-viz cell-field" aria-hidden="true">
+            <i class="d-cell p"></i><i class="d-cell p"></i><i class="d-cell p"></i><i class="d-cell p"></i>
+            <i class="d-cell m"></i><i class="d-cell m"></i><i class="d-cell m"></i><i class="d-cell m"></i>
+            <span class="cell-key"><span><i style="background:var(--l-prim)"></i>progenitor</span><span><i style="background:var(--l-mye)"></i>myeloid</span></span>
+          </div>
+          <small>Different cell states are still distinct.</small>
+        </div>
+        <div class="deconv-arrow a1" aria-hidden="true">→</div>
+        <div class="deconv-stage">
+          <span class="k">Measurement</span><strong>One bulk average</strong>
+          <div class="deconv-viz" aria-hidden="true">
+            <div class="bulk-profile">
+              <i style="--h:24%"></i><i style="--h:65%"></i><i style="--h:37%"></i>
+              <i style="--h:82%"></i><i style="--h:48%"></i><i style="--h:71%"></i>
+            </div>
+            <span class="bulk-label">expression across genes</span>
+          </div>
+          <small>Cell identity has been averaged away.</small>
+        </div>
+        <div class="deconv-arrow a2" aria-hidden="true">→</div>
+        <div class="deconv-stage">
+          <span class="k">Reference</span><strong>Search 35 states</strong>
+          <div class="deconv-viz" aria-hidden="true">
+            <div class="ref-library">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i class="gmp"></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i class="hsc"></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <span class="ref-scan"></span>
+            </div>
+            <span class="ref-key"><span><i style="background:var(--l-mye)"></i>GMP</span><span><i style="background:var(--l-prim)"></i>HSC</span></span>
+          </div>
+          <small>Find the mixture that best reconstructs the bulk profile.</small>
+        </div>
+        <div class="deconv-arrow a3" aria-hidden="true">→</div>
+        <div class="deconv-stage">
+          <span class="k">Output</span><strong>35 mixture weights</strong>
+          <div class="deconv-viz" aria-hidden="true">
+            <div class="weight-row"><span>GMP</span><i class="weight-track"><b class="weight-fill" style="--w:68%;--c:var(--l-mye)"></b></i><em>68%</em></div>
+            <div class="weight-row"><span>HSC</span><i class="weight-track"><b class="weight-fill" style="--w:18%;--c:var(--l-prim)"></b></i><em>18%</em></div>
+            <div class="weight-row"><span>other 33</span><i class="weight-track"><b class="weight-fill" style="--w:14%;--c:var(--muted)"></b></i><em>14%</em></div>
+            <div class="deconv-sum">sum = 1</div>
+          </div>
+          <small>These weights become the heatmap columns below.</small>
+        </div>
+      </div>
+      <div class="deconv-takeaway">Bulk RNA-seq preserves the average expression profile but loses which
+      cells produced it. Deconvolution uses the reference to estimate that hidden composition. The values
+      shown here are illustrative.</div>
+    </div>
+  </div>
+
+  <p>We compared NNLS, MuSiC and InstaPrism using the same bulk matrix, reference cells, gene filters and
+  35-state labels. The methods produced visibly different composition estimates, so the downstream method
+  could not be selected from visual plausibility alone.</p>
+  <h3>Validation using matched bulk and single-cell data</h3>
+  <p>Sixteen Leucegene AML specimens have both bulk RNA-seq and single-cell RNA-seq from the Leucegene
+  surfaceome study (GSE241989).<a class="cite" href="#ref-leucegene">10</a> We assigned each
+  single cell to the same reference states and calculated a single-cell composition for each specimen.
+  We then compared that composition with the estimate obtained from its matched bulk sample.</p>
+  <p>The primary evaluation used five broad non-thymic lineages. A second evaluation used 32 individual
+  non-thymic states. Thymic states were excluded because these matched specimens are AML and therefore
+  provide a negative control for thymic assignment.</p>
+
+  <p><b>That negative control does not pass, and it is worth saying so plainly.</b> An AML sample should
+  place no weight at all on ETP-T, DN-T or DP-T. Across the 1,058 AML samples carrying an annotated lesion,
+  InstaPrism puts a mean of 16.0% of their composition on those three states (median 15.6%). This is bleed
+  between the two atlases
+  that make up the reference — the thymic profiles are close enough to cycling and peripheral marrow
+  programs to absorb weight from them — and not a property of the tumours. It is the reason the benchmark
+  below is scored on non-thymic states only, the reason the map's second panel z-scores each state across
+  lesions, and the reason we read the T-ALL thymic enrichment as a contrast between rows rather than as an
+  absolute fraction in any one sample. Every method we tested leaks here; InstaPrism leaks more than
+  NNLS or MuSiC while being more accurate on the states that can actually be present.</p>
+
+  <d-figure class="data-figure">
+    <figure>
+      <div class="ps-controls">
+        <label for="mrRes">Resolution</label>
+        <select id="mrRes">
+          <option value="coarse">Five broad lineages</option>
+          <option value="fine">32 non-thymic states</option>
+        </select>
+        <span class="psmeta" id="mrMeta"></span>
+      </div>
+      <div class="ps-plot">
+        <canvas id="mrCanvas"></canvas>
+        <div class="ps-tip" id="mrTip"></div>
+      </div>
+      <figcaption><b>Matched-sample benchmark.</b> At broad-lineage resolution, mean per-specimen Pearson
+      correlation was 0.855 for InstaPrism, 0.704 for MuSiC and 0.513 for NNLS. The paired-bootstrap
+      difference between InstaPrism and MuSiC was +0.15 (95% interval 0.04–0.28). At fine-state
+      resolution the means were 0.541, 0.438 and 0.200; the InstaPrism–MuSiC difference was not resolved
+      by 16 samples. Each faint point is one of the 16 specimens, and the marker and bar beneath them are the
+      mean and its 95% bootstrap interval. Hover a point for its specimen and correlation; switch resolution
+      to see why the fine-state advantage over MuSiC is not resolved.</figcaption>
+    </figure>
+  </d-figure>
+
+  <p>A mean correlation is a summary, and it hides two things a reader should see. It does not show whether a
+  method is accurate on every specimen or merely on average, and it does not show <i>how</i> a method is wrong
+  when it is wrong. Correlation is insensitive to scale: a method that systematically pulls every fraction
+  toward the middle, never calling a lineage dominant or absent, can still correlate well with the truth. To
+  separate those failures we plot each specimen on its own, and fit a line through its five lineages. The
+  correlation says whether the method ranks the lineages correctly; the slope of that line says whether it
+  reproduces their magnitudes. A method can score well on the first and still fail the second.</p>
+
+  <d-figure class="data-figure">
+    <figure>
+      <div class="ps-controls">
+        <label for="msRes">Resolution</label>
+        <select id="msRes">
+          <option value="coarse">Five broad lineages</option>
+          <option value="fine">32 non-thymic states</option>
+        </select>
+        <span class="psmeta" id="msMeta"></span>
+      </div>
+      <div class="ps-plot">
+        <canvas id="msCanvas"></canvas>
+        <div class="ps-tip" id="msTip"></div>
+      </div>
+      <figcaption><b>Per-specimen coarse agreement.</b> All 16 matched AML specimens, one panel each; marker
+      shape identifies the five broad lineages and color identifies the deconvolution method. The horizontal
+      axis is the fraction measured in that specimen's single cells, the vertical axis the fraction estimated
+      from its bulk RNA-seq, and the dashed line indicates equality. Each solid line is the least-squares fit of
+      one method within that specimen: a fit lying on the diagonal means the method recovers the single-cell
+      fractions, a shallower fit means it compresses them toward the mean, and a steeper one means it
+      exaggerates them. InstaPrism is consistently close to the equality line across specimens, whereas NNLS
+      shows frequent inversions and MuSiC is intermediate. Each panel prints, per method, the correlation and
+      the slope of that fit. The correlations average to 0.855, 0.704 and 0.513 for InstaPrism, MuSiC and NNLS,
+      respectively. At fine resolution the same specimens are shown across 32 states.</figcaption>
+    </figure>
+  </d-figure>
+
+  <p>We selected InstaPrism for the remaining analyses because it had the highest mean accuracy at both
+  resolutions and a statistically supported advantage at broad-lineage resolution. We do not interpret
+  the fine-state advantage over MuSiC as conclusive.</p>
+
+  <h2 class="act" id="part-3"><span class="actnum">Part 3</span>Differentiation-state map of 1,714 samples</h2>
+  <p>We applied InstaPrism to all 1,714 bulk samples and summarized the estimated state composition for
+  each molecular lesion. Absolute fractions describe the dominant reference states. State-wise
+  standardized values describe which states are relatively enriched or depleted for a lesion compared
+  with the other lesions.</p>
+  <h3>How to read the map</h3>
+  <p>Each row is a molecular subtype, not an individual patient. Each column is one of the 35 normal
+  reference states; the colour strip above the heatmaps identifies its broad lineage. Thus, a dark cell
+  means that the <i>average bulk transcriptome</i> of that subtype resembles that normal-state program.
+  It does not establish that the subtype contains that normal cell type, nor that it arose from it.</p>
+  <div class="method-note"><b>Panel a answers “where does this subtype sit on the normal map?”</b> It shows
+  absolute, within-row normalized resemblance weights. <b>Panel b answers “what distinguishes this subtype
+  from the others?”</b> Each column is z-scored across the displayed rows, so it suppresses shared background
+  and exposes relative enrichment. A strong panel b signal can therefore arise from a modest absolute weight;
+  it is a contrast, not a cell fraction or effect size. Thick black rules separate AML, B-ALL and T-ALL;
+  the thinner white rules separate molecular lesion classes within each disease.</div>
+
+  <d-figure class="data-figure map-figure">
+    <figure>
+      <div class="ps-controls">
+        <label for="psSel">Rows</label>
+        <select id="psSel"></select>
+        <span class="psmeta" id="psMeta"></span>
+      </div>
+      <div class="ps-plot">
+        <canvas id="psCanvas"></canvas>
+        <div class="ps-tip" id="psTip"></div>
+      </div>
+      <figcaption><b>Differentiation-state map.</b> Rows are molecular lesions, shared by both panels. Panel a
+      shows mean absolute estimated composition. AML lesions are dominated by primitive and myeloid states;
+      B-ALL lesions by Pro-B and Pre-B states; and T-ALL lesions by early thymic states. Panel b standardizes
+      each state across lesions, reducing shared reference background and highlighting lesion-specific relative
+      enrichment. Selecting a single lesion, or all 1,714 samples at once, replaces the lesion means with one
+      row per sample, ordered by hierarchical clustering of their estimated compositions; in the single-lesion
+      view the top row of panel a repeats that lesion's mean, which is zero by construction in panel b. The
+      z-score is always taken across the rows currently displayed. The colour strip above each panel identifies
+      each reference state's broad lineage. Hover any cell for the row identifier and its value.</figcaption>
+    </figure>
+  </d-figure>
+
+  <h3>Biological coherence and the contribution of the map</h3>
+  <p><b>AML.</b> The PML-RARA row is concentrated in the myeloid/GMP–neutrophil region of the reference,
+  which is compatible with the defining promyelocytic differentiation arrest of acute promyelocytic
+  leukemia.<a class="cite" href="#ref-apl">11</a> The two core-binding-factor lesions,
+  RUNX1-RUNX1T1 and CBFB-MYH11, also occupy the primitive-to-myeloid continuum, but with visibly different
+  within-lineage profiles. That is biologically plausible: both fusions disrupt a complex required for
+  myeloid differentiation, yet they have distinct cooperating-mutation spectra and clinical phenotypes.<a class="cite" href="#ref-cbf">12</a>
+  This agreement is a useful compatibility check; it is not an independent validation of the inferred
+  proportions.</p>
+  <p><b>B-ALL.</b> The B-ALL lesions concentrate around the Pro-B and Pre-B columns. This is consistent with
+  the developmental nature of B-cell precursor ALL. In particular, single-cell profiling of ETV6-RUNX1
+  leukemia found that its transcriptional state most closely resembles pro-B cells, with an arrested
+  B-lineage program.<a class="cite" href="#ref-etv6">13</a> The map adds a common coordinate system in which
+  this pattern can be compared directly with other B-ALL lesions and with AML, while retaining the
+  important caveat that a normal-state match is not a literal developmental timestamp.</p>
+  <p><b>T-ALL.</b> T-ALL rows are enriched for ETP, DN and DP thymic programs rather than marrow B-cell or
+  myeloid states. This agrees with the established view that T-ALL molecular subgroups reflect arrest at
+  different stages of thymocyte development; for example, TLX-class and TAL/LMO-class cases have distinct
+  cortical-stage associations.<a class="cite" href="#ref-tall">14</a> Because the thymic cells come from a
+  separate reference dataset, we interpret the <i>relative</i> T-ALL enrichment and the ordering of T-ALL
+  rows more strongly than any absolute thymic weight in an individual sample.</p>
+  <p>The new result is therefore not the rediscovery that PML-RARA is promyelocytic or that T-ALL is thymic.
+  It is the lesion-level comparison across AML, B-ALL and T-ALL on one normal differentiation axis. Panel B
+  makes the finer distinctions explicit—for example, differences among AML entities, myelodysplasia-related
+  mutations and cytogenetic lesions that would be obscured by their shared primitive/myeloid background.
+  These finer associations are hypothesis-generating until tested with genotype-resolved single-cell or
+  orthogonal immunophenotyping data.</p>
+
+  <p>Individual samples vary considerably around the lesion means. The fusion subtypes are the tightest:
+  the summed myeloid fraction of PML-RARA samples is 0.53 with a standard deviation of 0.11, and
+  CBFB-MYH11 is 0.54 ± 0.14. Mutation-defined lesions are broader — NPM1 is 0.46 ± 0.22 and the
+  myelodysplasia-related mutations SRSF2 and ASXL1 are 0.41 ± 0.22 and 0.43 ± 0.20 — with individual
+  samples ranging from almost entirely primitive to almost entirely monocytic. Selecting a single lesion in
+  the map above shows this directly: the lesion means summarise a distribution rather than a stereotyped
+  differentiation state.</p>
+
+  <h2 class="act" id="part-4"><span class="actnum">Part 4</span>Compositional versus cell-intrinsic subtype signal</h2>
+  <p>We next quantified whether differentiation-state composition was sufficient to identify each lesion.
+  Each lesion was evaluated against other samples from the same disease group (AML, B-ALL or T-ALL). We
+  compared two held-out binary classification models:</p>
+  <div class="model-box">
+    <p><b>Composition model:</b> lesion status ~ 35 estimated state fractions.</p>
+    <p><b>Composition + expression model:</b> lesion status ~ 35 state fractions + 15 selected genes.</p>
+  </div>
+  <p><b>How the 15 genes are chosen.</b> This is a separate, outcome-specific panel for each aberration—not
+  one shared 15-gene signature. Within every training fold, we compare carriers of that aberration with
+  non-carriers from the same disease group (AML, B-ALL or T-ALL). We retain the 8,000 most variable genes
+  in that training set, discretise each into four training-set-derived expression levels, and select 15
+  genes greedily by conditional mutual information (CMIM). The first gene is the one most informative about
+  aberration status; each later gene must retain information about the aberration conditional on the genes
+  already selected. This favours complementary signals over correlated duplicates. The held-out samples are
+  not used for filtering, discretisation, or gene selection. Thus, the 15-gene cap is a common, deliberately
+  small RNA-measurement budget used to compare aberrations fairly; it is not a biologically curated gene list.
+  AML was evaluated by leaving out one cohort at a time; ALL was evaluated with five-fold cross-validation.
+  We refer to the signal captured by the first model
+  as <b>compositional</b>. We refer to the additional
+  signal contributed by expression in the second model as the <b>cell-intrinsic component</b>, because it
+  remains after conditioning on the estimated state composition. Operationally,</p>
+  <d-math display>
+    \text{cell-intrinsic fraction} \;=\; 1 - \frac{\mathrm{AUC}_{\text{comp}} - 0.5}{\mathrm{AUC}_{\text{comp+expr}} - 0.5}.
+  </d-math>
+  <p>A value near 0 indicates a predominantly compositional subtype signal; a value near 1 indicates that
+  expression beyond composition contributes most of the held-out detectability. This is an AUC-based
+  operational definition, not a biological variance decomposition or direct single-cell measurement.</p>
+  <p><b>Read the ratio with its denominator in view.</b> Composition's above-chance signal sits in the
+  numerator, so a lesion that composition simply fails to detect scores as cell-intrinsic even when
+  expression adds only a modest absolute gain. Across the interpretable lesions the intrinsic fraction
+  correlates −0.74 with the composition AUC. It is not merely an inverted restatement of that AUC — it
+  tracks the absolute gain contributed by expression at +0.85 — but the two readings come apart, and panel B
+  below is what tells them apart, because it prints both AUCs rather than their ratio.</p>
+
+  <d-figure class="data-figure ci-figure">
+    <figure>
+      <div class="ci-controls">
+        <label for="ciSort">Order</label>
+        <select id="ciSort">
+          <option value="intr">cell-intrinsic fraction</option>
+          <option value="comp">composition AUC</option>
+          <option value="both">composition + expression AUC</option>
+          <option value="n">carriers (n)</option>
+        </select>
+        <label for="ciTier">Class</label>
+        <select id="ciTier">
+          <option value="">all lesions</option>
+          <option>AML entity</option>
+          <option>MDR mutation</option>
+          <option>MDS cytogenetics</option>
+          <option>B-ALL subtype</option>
+          <option>T-ALL subtype</option>
+        </select>
+        <label class="ci-check"><input type="checkbox" id="ciFlag"> show
+          non-interpretable estimates (†)</label>
+      </div>
+      <div class="ps-plot">
+        <canvas id="ciCanvas"></canvas>
+        <div class="ps-tip" id="ciTip"></div>
+      </div>
+      <div class="lgd" id="ciLegend"></div>
+      <div class="readout" id="ciReadout"></div>
+      <figcaption><b>Compositional versus cell-intrinsic signal across lesions.</b> Every lesion, ordered
+      by cell-intrinsic fraction. Panel A is the mean estimated differentiation-state composition,
+      collapsed to six lineage groups. Panel B gives the held-out AUC of the composition model (open
+      circle) and of the composition + expression model (filled circle); the segment between them is the
+      gain contributed by expression. Panel C splits the above-chance detectability (AUC − 0.5) into its
+      compositional (grey) and cell-intrinsic (color) shares. Label color denotes lesion class. Hover a row
+      for its estimates; click to pin it. Seven lesions are hidden by default and revealed by the checkbox:
+      for these the AUC ratio is a clamp rather than an estimate, either because expression did not improve
+      the held-out AUC, because composition alone was already at chance, or because fewer than ten samples
+      carry the lesion. They are marked † and drawn faded, and their 0% and 100% values should not be read
+      as measurements. The fusion-defined entities RUNX1-RUNX1T1, PML-RARA and CBFB-MYH11 sit at the
+      compositional end and are already detected with high AUC from composition alone, whereas SF3B1,
+      U2AF1 and STAG2 start close to chance under composition and take most of their detectability from
+      expression.</figcaption>
+    </figure>
+  </d-figure>
+
+  <p>RUNX1-RUNX1T1, PML-RARA and CEBPA were predominantly detected from composition. SF3B1, STAG2 and
+  U2AF1 showed larger expression contributions. This pattern was not uniform across mutation classes:
+  SRSF2, a splicing factor, sits at 30% and therefore nearer the compositional end than several cytogenetic
+  lesions. Splicing- and chromatin-associated lesions are not, as a class, expression-dominated.</p>
+
+  <p>Each fraction is a ratio of two estimated AUCs, and neither is measured without error. We therefore
+  read a lesion's <i>position along the axis</i> as the result, and not the particular percentage attached
+  to it. The separation between the fusion-defined entities and the splicing and cohesin lesions is wide
+  enough to survive that reading; a distinction of a few percentage points between adjacent lesions is not,
+  and we draw no conclusion from one.</p>
+
+  <h2>Conclusions</h2>
+  <p><b>Question 1, answered.</b> Every lesion in all three diseases takes a position on one normal
+  differentiation axis: AML entities on the primitive-to-myeloid continuum, B-ALL on Pro-B and Pre-B,
+  T-ALL on the early thymic states. None of that is new on its own. That PML-RARA arrests at the
+  promyelocyte and that T-ALL is thymic were known before this article, and their reappearance here is a
+  compatibility check on the method rather than a discovery. What the map adds is the common coordinate
+  system: a CBFB-MYH11 AML, an ETV6-RUNX1 B-ALL and a TLX3 T-ALL can be read against the same 35 columns,
+  and the finer distinctions <i>within</i> a shared background — the AML entities against each other, the
+  myelodysplasia-related mutations against the cytogenetic lesions — become visible where a
+  disease-by-disease analysis would leave them obscured.</p>
+
+  <p><b>Question 2, answered.</b> Across the 27 lesions whose estimates are interpretable, composition and
+  expression divide the work unevenly, and the division is orderly. At one end, the fusion-defined entities
+  are almost entirely compositional: CEBPA 2%, PML-RARA 5%, RUNX1-RUNX1T1 8% and CBFB-MYH11 13%
+  cell-intrinsic, each already identified with held-out AUC 0.93–0.96 from the 35 state fractions alone.
+  Knowing where these tumours sit on the normal hierarchy is very nearly knowing which lesion they carry.
+  At the other end, STAG2 (67%), SF3B1 (64%) and U2AF1 (59%) begin near chance under composition and take
+  most of their detectability from expression: these lesions reprogram cells in place rather than relocate
+  them along the hierarchy. The same split appears inside the lymphoid diseases, with ETV6-RUNX1 at 11%
+  and iAMP21 at 66%.</p>
+
+  <p><b>What is robust, and what is not.</b> The ordering is the result; the percentages are not. Each
+  fraction divides one estimated AUC by another, both carry error, and neither is accompanied by an
+  uncertainty interval here. The gap between the fusion entities and the splicing and cohesin lesions is
+  wide enough to bear weight; a few percentage points between neighbouring lesions is not, and no claim in
+  this article rests on one. The ordering also refuses the tidy summary that mechanism class predicts
+  position: SRSF2, a splicing factor, sits at 30% and therefore nearer the compositional end than several
+  cytogenetic lesions. Splicing and chromatin lesions are not, as a class, expression-dominated.</p>
+
+  <p><b>What would settle it.</b> The cell-intrinsic fraction defined here is a statement about held-out
+  predictability, not about single cells. Three measurements would convert it into one: genotype-resolved
+  single-cell data, in which a lesion's carriers and non-carriers can be compared within a cell type rather
+  than across a bulk cohort; deconvolution scored against pseudobulk mixed at known proportions rather than
+  against a projected single-cell census; and the measured blast percentage already recorded for much of this
+  cohort, used as an external anchor on the composition axis. Until then, this article establishes that the
+  compositional–intrinsic distinction is a real and reproducible ordering of lesions, and that it is not yet
+  a quantity.</p>
+
+  <h3>Scope and limitations</h3>
+  <p><b>The thymic negative control does not pass.</b> The 16 matched specimens are AML, so any weight they
+  place on the three thymic states is error. On the merged 35-state reference, InstaPrism assigns AML samples
+  a mean of 16.0% of their composition to ETP-T, DN-T and DP-T (median 15.6%), which is biologically
+  impossible in marrow or blood. This is bleed between the two atlases, not a property of the tumours. It is
+  why the benchmark in Part 2 is scored on non-thymic states, why panel b of the map z-scores each state
+  across lesions, and why we read T-ALL's thymic enrichment as a contrast against the other rows rather than
+  as an absolute fraction. It does not propagate into Part 4, where every lesion is compared against
+  same-disease controls that carry the same bleed — but the absolute thymic weight of any individual AML
+  sample is not interpretable.</p>
+  <p><b>The matched benchmark selects a method; it does not validate the compositions.</b> Two limits
+  compound. The single-cell "truth" is itself a projection of each cell onto the same 35-state reference
+  using the same marker genes as the bulk deconvolution, so the two sides share their errors: this supports
+  the <i>ranking</i> of NNLS, MuSiC and InstaPrism, but inflates the absolute correlations. And the
+  single-cell specimens come from a surfaceome study centred on primitive populations; we have not confirmed
+  from its protocol that the libraries were whole viable cells rather than enriched, and an enriched input
+  would bias the census we score against. The benchmark also contains only AML, and therefore says nothing
+  directly about B-ALL or T-ALL composition accuracy.</p>
+  <p><b>The intrinsic fraction is a ratio, and ratios have denominators.</b> Because composition's
+  above-chance signal sits in the numerator, a lesion that composition simply cannot detect will score as
+  cell-intrinsic even when expression adds a modest absolute gain. Across the interpretable lesions the
+  intrinsic fraction correlates −0.74 with the composition AUC, and the lesions at the cell-intrinsic end are
+  also the least detectable overall (total AUC 0.77–0.85, against 0.95–1.00 for the fusions). It is not
+  merely an artefact — the fraction tracks the absolute expression gain at +0.85 — but panel B, which prints
+  both AUCs, is what separates "expression is powerful here" from "composition is useless here." Estimates
+  near 0 or 1, and those resting on few carriers, are correspondingly less stable, and no uncertainty
+  interval is attached to any individual fraction.</p>
+  <p>Finally, the deconvolution output measures similarity to normal reference states. It is not tumour
+  purity, not a histological cell fraction, and not a developmental timestamp.</p>
+
+  <h2>Methods</h2>
+
+  <h3>Data sources and analysis protocol</h3>
+  <div class="source-grid" aria-label="Data and reference sources">
+    <div class="source-card"><b>Bulk discovery set</b><span>AMLmap contributes five AML cohorts; the Nordic
+    ALLIUM study contributes the GSE227832 molecularly annotated ALL RNA-seq subset.</span></div>
+    <div class="source-card"><b>Normal-cell reference</b><span>We retained 32 marrow states from the
+    BoneMarrowMap single-cell atlas and appended three early thymic states from the Park single-cell thymus
+    atlas.</span></div>
+    <div class="source-card"><b>Matched evaluation</b><span>Sixteen Leucegene AML bulk samples were paired by
+    patient identifier to single-cell profiles from GSE241989.</span></div>
+  </div>
+  <div class="method-note"><b>How the reference was built.</b> The two atlases were merged at the level of
+  cells, not of published signatures. From the Park thymus atlas we kept only the pre-selection stages that
+  BoneMarrowMap lacks and mapped its labels onto three states: <code>DN(early)</code> became ETP-T,
+  <code>DN(P)</code> and <code>DN(Q)</code> were merged into DN-T, and <code>DP(P)</code> and
+  <code>DP(Q)</code> were merged into DP-T. The <code>(P)</code> and <code>(Q)</code> suffixes denote
+  proliferating and quiescent cells at the same developmental stage, so merging them removes a cell-cycle
+  distinction rather than a developmental one. We excluded <code>&alpha;&beta;T(entry)</code>, a broad
+  transitional state that otherwise absorbs weight from its neighbours, and we did not import thymic
+  single-positive CD4 or CD8 cells, because BoneMarrowMap already contributes mature T and NK states and two
+  near-identical sets of columns would let the fit divide weight between them arbitrarily. Every state was
+  then subsampled to 150 cells and summarised as a counts-per-10,000 signature. Ribosomal, mitochondrial and
+  sex-linked genes were removed; cell-cycle genes were deliberately retained, since proliferation is part of
+  what distinguishes progenitor states. InstaPrism and NNLS use all genes shared with the bulk matrix; MuSiC
+  uses a panel of the 20 most specific genes per state.<d-footnote>Reference file
+  <code>reference_merged_fine.npz</code>; built by <code>export_merged_native.py</code>. The separate
+  27-state Cordes-native reference in the same directory is an alternative benchmark and is not used by any
+  figure in this article.</d-footnote></div>
+
+  <div class="method-note"><b>What the deconvolution estimates mean.</b> For each bulk sample, we fit its
+  linear counts-per-10,000 expression profile to a matrix of state-specific reference profiles, using the
+  union of the 200 most specific genes per state. We down-weighted highly expressed genes, constrained all
+  coefficients to be non-negative, and rescaled the fitted coefficients to sum to one. These are therefore
+  <i>normal-state resemblance weights</i>, rather than directly observed cell fractions. NNLS is the standard
+  constrained least-squares estimator;<a class="cite" href="#ref-nnls">6</a> MuSiC uses multi-subject
+  single-cell weighting;<a class="cite" href="#ref-music">7</a> and InstaPrism is a fast fixed-point
+  implementation of the BayesPrism model.<a class="cite" href="#ref-instaprism">8</a><a class="cite" href="#ref-bayesprism">9</a></div>
+
+  <h2>References</h2>
+  <div class="ref-list">
+    <ol>
+      <li id="ref-amlmap">Severens JF <i>et al.</i> <a href="https://doi.org/10.1038/s41375-024-02137-6">Mapping AML heterogeneity: multi-cohort transcriptomic analysis identifies novel clusters and divergent ex-vivo drug responses</a>. <i>Leukemia</i> 38, 751–761 (2024).</li>
+      <li id="ref-allium">Krali O <i>et al.</i> <a href="https://doi.org/10.1038/s41698-023-00479-5">Multimodal classification of molecular subtypes in pediatric acute lymphoblastic leukemia</a>. <i>npj Precision Oncology</i> 7, 131 (2023). Dataset: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227832">GSE227832</a>.</li>
+      <li id="ref-stjude">McLeod C <i>et al.</i> <a href="https://doi.org/10.1158/2159-8290.CD-20-1230">St. Jude Cloud: a pediatric cancer genomic data-sharing ecosystem</a>. <i>Cancer Discovery</i> 11, 1082–1099 (2021).</li>
+      <li id="ref-bmm">Zeng AGX <i>et al.</i> <a href="https://aacrjournals.org/bloodcancerdiscov/article-abstract/6/4/307/763153">Single-cell transcriptional atlas of human hematopoiesis reveals genetic and hierarchy-based determinants of aberrant AML differentiation</a>. <i>Blood Cancer Discovery</i> 6, 307–324 (2025).</li>
+      <li id="ref-park">Park J-E <i>et al.</i> <a href="https://doi.org/10.1126/science.aay3224">A cell atlas of human thymic development defines T cell repertoire formation</a>. <i>Science</i> 367, eaay3224 (2020). Dataset: Human Thymus Atlas, <a href="https://zenodo.org/records/3572422">HTA08.v01.A06.Science_human_tcells</a>.</li>
+      <li id="ref-nnls">Lawson CL &amp; Hanson RJ. <a href="https://doi.org/10.1137/1.9781611971217"><i>Solving Least Squares Problems</i></a>. SIAM (1974).</li>
+      <li id="ref-music">Wang X <i>et al.</i> <a href="https://doi.org/10.1038/s41467-018-08023-x">Bulk tissue cell type deconvolution with multi-subject single-cell expression reference</a>. <i>Nature Communications</i> 10, 380 (2019).</li>
+      <li id="ref-instaprism">Hu M &amp; Chikina M. <a href="https://doi.org/10.1093/bioinformatics/btae440">InstaPrism: an R package for fast implementation of BayesPrism</a>. <i>Bioinformatics</i> 40, btae440 (2024).</li>
+      <li id="ref-bayesprism">Chu T <i>et al.</i> <a href="https://doi.org/10.1038/s43018-022-00356-3">Cell type and gene expression deconvolution with BayesPrism enables Bayesian integrative analysis across bulk and single-cell RNA sequencing in oncology</a>. <i>Nature Cancer</i> 3, 505–517 (2022).</li>
+      <li id="ref-leucegene">Bordeleau M-È <i>et al.</i> <a href="https://doi.org/10.1016/j.celrep.2024.114260">Immunotherapeutic targeting of surfaceome heterogeneity in AML</a>. <i>Cell Reports</i> 43, 114260 (2024). Dataset: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241989">GSE241989</a>.</li>
+      <li id="ref-apl">Jimenez JJ, Chale RS, Abad AC &amp; Schally AV. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7082115/">Acute promyelocytic leukemia (APL): a review of the literature</a>. <i>Oncotarget</i> (2020).</li>
+      <li id="ref-cbf">Metzeler KH <i>et al.</i> <a href="https://doi.org/10.1038/s41375-019-0697-0">The clinical mutatome of core binding factor leukemia</a>. <i>Leukemia</i> 34, 1553–1562 (2020).</li>
+      <li id="ref-etv6">Mehtonen J <i>et al.</i> <a href="https://doi.org/10.1186/s13073-020-00799-2">Single-cell characterization of B-lymphoid differentiation and leukemic cell states during chemotherapy in ETV6-RUNX1-positive pediatric leukemia</a>. <i>Genome Medicine</i> 12, 99 (2020).</li>
+      <li id="ref-tall">Cordo V, van der Zwet JCG, Canté-Barrett K, Pieters R &amp; Meijerink JPP. <a href="https://doi.org/10.1158/2643-3230.BCD-20-0093">T-cell acute lymphoblastic leukemia: a roadmap to targeted therapies</a>. <i>Blood Cancer Discovery</i> 2, 19–31 (2021).</li>
+    </ol>
+  </div>
+
+</d-article>
+
+<d-appendix>
+  <h3>Reproducibility</h3>
+  <p>Pipeline in <code>acute_leukemia_map/cordes_native_benchmark/</code>. The standardised merged-35
+  analysis is driven by a shared config module (<code>merged35.py</code>). The matched-method benchmark is
+  generated by <code>story_completion_stats.py</code>; the subtype composition/intrinsic model is generated
+  by <code>comp_vs_intrinsic_merged.py</code>. Method estimates:
+  <code>instaprism_theta_merged.csv</code>, <code>music_theta_merged.csv</code>,
+  <code>nnls_theta_merged.csv</code>.</p>
+  <p>Every figure in this article is drawn in the browser from the same inputs as the corresponding
+  matplotlib figure in the pipeline, which remains the archival version.
+  <code>export_figure_data.py</code> writes
+  <code>data/matched.js</code> (the 16-specimen benchmark) and <code>data/intrinsic.js</code> (every lesion
+  in <code>comp_vs_intrinsic_merged.json</code>); <code>export_persample_composition.py</code> writes
+  <code>data/persample.js</code>. Drawing is shared through <code>lib/figlib.js</code>, which mirrors the
+  palette and colormaps of <code>src/natfig.py</code>. In Section 4, lesions whose composition AUC does not
+  exceed chance, or for which expression did not improve held-out AUC, are marked † and drawn faded: the
+  intrinsic fraction printed for them is a clamp, not an estimate.</p>
+</d-appendix>
+
+<script src="lib/figlib.js"></script>
+<script src="data/persample.js"></script>
+<script src="data/matched.js"></script>
+<script src="data/intrinsic.js"></script>
+<script type="text/javascript">
+  // ---- Section 1: the reference-state key -----------------------------------
+  // Built from the exported state list rather than typed out, so the key cannot
+  // disagree with the columns the heatmaps actually draw.
+  (function(){
+    const D=window.PERSAMPLE, host=document.getElementById("refStates");
+    if(!D || !host) return;
+    const groups=[];   // coarse lineages, in reference-state order
+    D.states.forEach((s,j)=>{
+      const g=D.lineages[j];
+      if(!groups.length || groups[groups.length-1].name!==g) groups.push({name:g, states:[]});
+      groups[groups.length-1].states.push(s);
+    });
+    // Row 1 brackets each atlas over the columns it contributed; the caption carries the details.
+    const marrow=document.createElement("div");
+    marrow.className="ref-src marrow";
+    marrow.innerHTML="<b>Bone Marrow Atlas</b>";
+    const thymus=document.createElement("div");
+    thymus.className="ref-src thymus";
+    thymus.innerHTML="<b>Thymus Atlas <span class='src-thy'>†</span></b>";
+    host.append(marrow, thymus);
+
+    groups.forEach(g=>{
+      const col=document.createElement("div");
+      col.className="lin-col";
+      col.style.setProperty("--c", FIG.LINEAGE[g.name]);
+      col.innerHTML="<h5>"+g.name+"</h5><span class='lin-n'>"+g.states.length
+        +(g.states.length===1?" state":" states")+"</span><ul>"
+        + g.states.map(s=>"<li>"+s+"</li>").join("") + "</ul>";
+      host.appendChild(col);
+    });
+  })();
+
+  // ---- Section 2: motion occurs inside the persistent deconvolution infographic ---
+  (function(){
+    const graphic=document.getElementById("deconvInfographic"), replay=document.getElementById("deconvReplay");
+    if(!graphic || !replay) return;
+    const play=()=>{
+      graphic.classList.remove("is-playing");
+      void graphic.offsetWidth;
+      graphic.classList.add("is-playing");
+    };
+    replay.addEventListener("click",play);
+    if("IntersectionObserver" in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(e=>e.isIntersecting)){ play(); observer.disconnect(); }
+      },{threshold:.35});
+      observer.observe(graphic);
+    } else play();
+  })();
+
+  // ---- Section 4: composition vs cell-intrinsic, every lesion on one canvas ---
+  // Three columns per row: mean lineage composition, the AUC dumbbell, and the split
+  // of above-chance detectability. Same source as the static figure.
+  (function(){
+    const D=window.INTRINSIC; if(!D) return;
+    const LINN=D.lineages, LINC=LINN.map(g=>FIG.LINEAGE[g]), GREY="#B8B8B8";
+    const cv=document.getElementById("ciCanvas"), tip=document.getElementById("ciTip"),
+          lgd=document.getElementById("ciLegend"), read=document.getElementById("ciReadout"),
+          selSort=document.getElementById("ciSort"), selTier=document.getElementById("ciTier"),
+          cbFlag=document.getElementById("ciFlag");
+    const KEY={intr:l=>l.intrinsic, comp:l=>l.auc_comp, both:l=>l.auc_both, n:l=>l.n};
+    let pinned="SF3B1", bands=[];
+
+    const view = () => D.lesions
+      .filter(l => (cbFlag.checked || !l.note) && (!selTier.value || l.tier===selTier.value))
+      .slice().sort((a,b) => KEY[selSort.value](a) - KEY[selSort.value](b));
+    const dominant = l => l.comp.indexOf(Math.max(...l.comp));
+    const verdict = i => i<.2 ? "predominantly <b>compositional</b> in held-out subtype detection."
+      : i<.45 ? "mostly compositional, with a measurable cell-intrinsic component."
+      : "substantially <b>cell-intrinsic</b> by the operational AUC definition.";
+
+    function draw(){
+      const rows=view(), rowH=19, padT=42, padB=46;
+      const {ctx,w}=FIG.fit(cv, padT+rows.length*rowH+padB, 620);
+      const padL=142, compW=86, decW=120, valW=38;
+      const cx0=padL, cx1=cx0+compW;
+      const dx1=w-valW, dx0=dx1-decW, ax0=cx1+34, ax1=dx0-38;
+      // the AUC axis is rescaled to whatever is on screen, so a hidden outlier cannot squash it
+      const lo=Math.min(0.5, ...rows.map(l=>Math.min(l.auc_comp,l.auc_both)))-0.03;
+      const xs=v=>ax0+(v-lo)/(1.02-lo)*(ax1-ax0);
+      const yTop=padT-5, yBot=padT+rows.length*rowH;
+      bands=[];
+
+      ["a  COMPOSITION","b  HELD-OUT AUC","c  DECOMPOSITION"].forEach((t,i)=>
+        FIG.text(ctx,t,[cx0,ax0,dx0][i],padT-26,{size:7.6,bold:true}));
+      [["mean lineage fraction",cx0],["composition → + expression",ax0],
+       ["grey composition, color cell-intrinsic",dx0]].forEach(([t,x])=>
+        FIG.text(ctx,t,x,padT-14,{size:6.6,color:FIG.MUTED}));
+
+      // AUC gridlines, with chance marked
+      [0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0].filter(v=>v>=lo).forEach(v=>{
+        ctx.strokeStyle=v===0.5?FIG.INK:FIG.GRID; ctx.lineWidth=v===0.5?0.6:0.5;
+        if(v===0.5) ctx.setLineDash([3,2]);
+        ctx.beginPath(); ctx.moveTo(xs(v),yTop); ctx.lineTo(xs(v),yBot); ctx.stroke(); ctx.setLineDash([]);
+        FIG.text(ctx,v.toFixed(1),xs(v),yBot+13,{align:"center",color:FIG.MUTED,size:7});
+      });
+      FIG.text(ctx,"chance",xs(0.5)+3,yTop+1,{size:6.4,color:FIG.MUTED,base:"top"});
+      FIG.text(ctx,"held-out AUC",(ax0+ax1)/2,yBot+30,{align:"center",size:8});
+      [0,0.5,1].forEach(v=>FIG.text(ctx,v===1?"100%":String(v*100),dx0+v*decW,yBot+13,
+        {align:"center",color:FIG.MUTED,size:7}));
+      FIG.text(ctx,"share of AUC − 0.5",(dx0+dx1)/2,yBot+30,{align:"center",size:8});
+
+      rows.forEach((l,i)=>{
+        const y=padT+i*rowH+rowH/2, col=FIG.TIER[l.tier], on=l.name===pinned;
+        if(on){ ctx.fillStyle="#f2f4f6"; ctx.fillRect(0,y-rowH/2,w,rowH); }
+        ctx.globalAlpha = l.note ? 0.42 : 1;   // clamped ratios are shown, but recede
+
+        FIG.text(ctx,(l.note?"† ":"")+l.name,padL-34,y,{align:"right",color:col,size:7.6,bold:on});
+        FIG.text(ctx,"n="+l.n,padL-8,y,{align:"right",color:FIG.MUTED,size:6.6});
+
+        // a — mean composition, stacked over the six lineage groups
+        let x=cx0;
+        l.comp.forEach((v,k)=>{ ctx.fillStyle=LINC[k]; ctx.fillRect(x,y-5.5,v*compW,11); x+=v*compW; });
+        ctx.strokeStyle="#fff"; ctx.lineWidth=0.5; ctx.strokeRect(cx0,y-5.5,compW,11);
+
+        // b — dumbbell from the composition AUC (open) to the +expression AUC (filled)
+        ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.globalAlpha*=0.5;
+        ctx.beginPath(); ctx.moveTo(xs(l.auc_comp),y); ctx.lineTo(xs(l.auc_both),y); ctx.stroke();
+        ctx.globalAlpha = l.note ? 0.42 : 1;
+        FIG.marker(ctx,"o",xs(l.auc_both),y,3.6,col);
+        ctx.beginPath(); ctx.arc(xs(l.auc_comp),y,3.2,0,2*Math.PI);
+        ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=GREY; ctx.lineWidth=1.2; ctx.stroke();
+
+        // c — split of the above-chance signal
+        const g=(1-l.intrinsic)*decW;
+        ctx.fillStyle=GREY; ctx.fillRect(dx0,y-5.5,g,11);
+        ctx.fillStyle=col; ctx.fillRect(dx0+g,y-5.5,decW-g,11);
+        FIG.text(ctx,Math.round(l.intrinsic*100)+"%",dx1+5,y,{color:col,size:7,bold:true});
+
+        ctx.globalAlpha=1;
+        bands.push({y0:y-rowH/2, y1:y+rowH/2, l});
+      });
+    }
+
+    function label(l){
+      const col=FIG.TIER[l.tier];
+      return "<b style='color:"+col+"'>"+l.name+"</b> (n="+l.n+") &nbsp;·&nbsp; dominant lineage <b>"
+        +LINN[dominant(l)]+"</b> &nbsp;·&nbsp; <b>"+Math.round(l.intrinsic*100)+"% cell-intrinsic</b>"
+        +" &nbsp;·&nbsp; composition AUC "+l.auc_comp.toFixed(2)+" → +expression "+l.auc_both.toFixed(2)
+        +"<br><span style='color:#555'>"+(l.note ? "† Not interpretable here: "+l.note+"." : verdict(l.intrinsic))+"</span>";
+    }
+    const at = y => (bands.find(b=>y>=b.y0 && y<b.y1)||{}).l;
+    FIG.tooltip(cv, tip, (x,y)=>{ const l=at(y);
+      return l ? "<b>"+l.name+"</b> · "+Math.round(l.intrinsic*100)+"% cell-intrinsic" : null; });
+    cv.addEventListener("click", e=>{
+      const l=at(e.clientY - cv.getBoundingClientRect().top);
+      if(l){ pinned=l.name; read.innerHTML=label(l); draw(); }
+    });
+    [selSort,selTier,cbFlag].forEach(el=>el.addEventListener("change",draw));
+
+    lgd.innerHTML = LINN.map((n,i)=>"<i style='background:"+LINC[i]+"'></i>"+n).join("")
+      + "<i style='background:"+GREY+"'></i>compositional";
+    read.innerHTML = label(D.lesions.find(l=>l.name===pinned));
+    draw(); FIG.observe(cv.parentNode, draw);
+  })();
+
+  // ---- Section 2a: the 16 per-specimen correlations behind the intervals -----
+  (function(){
+    const D=window.MATCHED; if(!D) return;
+    const res=document.getElementById("mrRes"), cv=document.getElementById("mrCanvas"),
+          tip=document.getElementById("mrTip"), meta=document.getElementById("mrMeta");
+    const M=D.methods, pts=[];
+    function draw(){
+      const scope=res.value, rows=M.map(m=>D.r[scope][m]);
+      const padL=76,padR=30,padT=16,padB=42, bandH=64;
+      const {ctx,w}=FIG.fit(cv, padT+M.length*bandH+padB);
+      const x0=padL, x1=w-padR, xs=v=>x0+(v+0.1)/1.25*(x1-x0);   // r axis spans -0.1 … 1.15
+      pts.length=0;
+      ctx.strokeStyle=FIG.GRID; ctx.lineWidth=.6;
+      [0,.25,.5,.75,1].forEach(v=>{
+        ctx.beginPath(); ctx.moveTo(xs(v),padT); ctx.lineTo(xs(v),padT+M.length*bandH); ctx.stroke();
+        FIG.text(ctx,v.toFixed(2),xs(v),padT+M.length*bandH+13,{align:"center",color:FIG.MUTED});
+      });
+      FIG.text(ctx,"per-specimen Pearson r",(x0+x1)/2,padT+M.length*bandH+30,{align:"center",size:8.5});
+      M.forEach((m,i)=>{
+        const cy=padT+i*bandH+bandH/2, col=FIG.METHOD[m], s=D.summary[scope][m];
+        FIG.text(ctx,m,padL-14,cy,{align:"right",bold:true,color:col,size:9});
+        // the 16 individual specimens, on a deterministic offset so redraws are stable
+        rows[i].forEach((r,k)=>{
+          if(!isFinite(r)) return;
+          const jy=cy-17+((k*7)%13);
+          ctx.globalAlpha=.5; FIG.marker(ctx,"o",xs(r),jy,3,col); ctx.globalAlpha=1;
+          pts.push({x:xs(r),y:jy,t:D.samples[k]+" · r = "+r.toFixed(2)});
+        });
+        const my=cy+21;   // mean and 95% bootstrap interval
+        ctx.strokeStyle=col; ctx.lineWidth=1.4;
+        ctx.beginPath(); ctx.moveTo(xs(s.lo),my); ctx.lineTo(xs(s.hi),my); ctx.stroke();
+        [s.lo,s.hi].forEach(v=>{ ctx.beginPath(); ctx.moveTo(xs(v),my-4); ctx.lineTo(xs(v),my+4); ctx.stroke(); });
+        FIG.marker(ctx,"o",xs(s.mean),my,4.5,col);
+        FIG.text(ctx,s.mean.toFixed(2),xs(s.hi)+9,my,{color:col,bold:true,size:8.5});
+        pts.push({x:xs(s.mean),y:my,t:"mean "+s.mean.toFixed(3)+" · 95% CI "+s.lo.toFixed(2)+"–"+s.hi.toFixed(2)});
+      });
+      meta.textContent=(scope==="coarse"?"5 lineages":"32 states")+" · 16 specimens";
+    }
+    FIG.tooltip(cv,tip,(x,y)=>{ const p=pts.find(p=>Math.abs(p.x-x)<5&&Math.abs(p.y-y)<5); return p?p.t:null; });
+    res.onchange=draw; FIG.observe(cv.parentNode, draw); draw();
+  })();
+
+  // ---- Section 2b: every matched specimen, as small multiples ----------------
+  // One square panel per specimen on a shared 0–1 scale, so the reader compares the
+  // three methods within a specimen and the specimens against each other at once.
+  (function(){
+    const D=window.MATCHED; if(!D) return;
+    const res=document.getElementById("msRes"), cv=document.getElementById("msCanvas"),
+          tip=document.getElementById("msTip"), meta=document.getElementById("msMeta");
+    const MARK={"primitive":"o","myeloid":"s","ery/mega":"^","B":"D","T/NK":"P"};
+    const pts=[];
+    // least-squares fit of bulk on single-cell; its slope reads as compression
+    // (<1, the method shrinks toward the mean) or inflation (>1) against the diagonal
+    function ols(x,y){
+      const n=x.length, mx=x.reduce((a,b)=>a+b,0)/n, my=y.reduce((a,b)=>a+b,0)/n;
+      let sxy=0, sxx=0;
+      for(let i=0;i<n;i++){ sxy+=(x[i]-mx)*(y[i]-my); sxx+=(x[i]-mx)**2; }
+      if(sxx<1e-12) return null;
+      const b=sxy/sxx; return {b, a:my-b*mx};
+    }
+    function draw(){
+      const scope=res.value, lin=D.lineages[scope], names=D.axes[scope], N=D.samples.length;
+      const W=Math.max(cv.parentNode.clientWidth,640);
+      const cols=Math.max(4,Math.min(8,Math.floor(W/112))), rows=Math.ceil(N/cols);
+      const axL=20, axB=13, titleH=11, cellW=W/cols;
+      const side=Math.min(cellW-axL-7, 112), cellH=titleH+side+axB+7;
+      const legendH=34, xlabH=13;
+      const {ctx}=FIG.fit(cv, legendH+rows*cellH+xlabH, 640);
+      pts.length=0;
+
+      // one shared key: method colour on the left, lineage shape on the right
+      let lx=0;
+      D.methods.forEach(m=>{
+        ctx.strokeStyle=FIG.METHOD[m]; ctx.lineWidth=1.2;
+        ctx.beginPath(); ctx.moveTo(lx,9); ctx.lineTo(lx+16,9); ctx.stroke();
+        FIG.marker(ctx,"o",lx+8,9,4,FIG.METHOD[m]);
+        FIG.text(ctx,m,lx+21,9,{color:FIG.METHOD[m],bold:true,size:8.5});
+        lx+=ctx.measureText(m).width+39;
+      });
+      FIG.text(ctx,"line: least-squares fit · labels: r · slope",lx+2,9,{color:FIG.MUTED,size:7.5});
+      lx=0;
+      [...new Set(lin)].forEach(g=>{
+        FIG.marker(ctx,MARK[g],lx+5,24,3.6,"#ffffff");
+        ctx.strokeStyle=FIG.INK; ctx.lineWidth=.7; ctx.stroke();
+        FIG.text(ctx,g,lx+12,24,{color:FIG.INK,size:7.5});
+        lx+=ctx.measureText(g).width+26;
+      });
+
+      D.samples.forEach((name,i)=>{
+        const c=i%cols, rw=(i/cols)|0;
+        const x0=c*cellW+axL, y1=legendH+rw*cellH+titleH+side;
+        const sx=v=>x0+v*side, sy=v=>y1-v*side;
+        const truth=D.truth[scope][i];
+        const lastRow=rw===rows-1 || i+cols>=N, firstCol=c===0;
+
+        FIG.text(ctx,name,x0+side/2,legendH+rw*cellH+4,{align:"center",bold:true,size:7.5});
+        ctx.strokeStyle=FIG.GRID; ctx.lineWidth=.6;
+        [0,.5,1].forEach(v=>{
+          ctx.beginPath(); ctx.moveTo(sx(v),sy(0)); ctx.lineTo(sx(v),sy(1)); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sx(0),sy(v)); ctx.lineTo(sx(1),sy(v)); ctx.stroke();
+          if(v===.5) return;   // at this panel size only the endpoints stay legible
+          if(lastRow)  FIG.text(ctx,String(v),sx(v),sy(0)+8,{align:"center",color:FIG.MUTED,size:7});
+          if(firstCol) FIG.text(ctx,String(v),sx(0)-4,sy(v),{align:"right",color:FIG.MUTED,size:7});
+        });
+        ctx.strokeStyle=FIG.MUTED; ctx.setLineDash([2,2]); ctx.lineWidth=.6;
+        ctx.beginPath(); ctx.moveTo(sx(0),sy(0)); ctx.lineTo(sx(1),sy(1)); ctx.stroke(); ctx.setLineDash([]);
+
+        // fit lines first, so the markers they summarise stay on top of them
+        ctx.save();
+        ctx.beginPath(); ctx.rect(sx(0),sy(1),side,side); ctx.clip();
+        D.methods.forEach(m=>{
+          const f=ols(truth,D.pred[scope][m][i]); if(!f) return;
+          ctx.strokeStyle=FIG.METHOD[m]; ctx.lineWidth=1.2; ctx.globalAlpha=.85;
+          ctx.beginPath(); ctx.moveTo(sx(0),sy(f.a)); ctx.lineTo(sx(1),sy(f.a+f.b)); ctx.stroke();
+        });
+        ctx.restore();
+
+        D.methods.forEach(m=>{
+          const col=FIG.METHOD[m];
+          D.pred[scope][m][i].forEach((v,j)=>{
+            FIG.marker(ctx,MARK[lin[j]],sx(truth[j]),sy(v),scope==="coarse"?3:2,col);
+            pts.push({x:sx(truth[j]),y:sy(v),t:"<b>"+names[j]+"</b> · "+m+"<br>"+name+"<br>single-cell "
+                      +(truth[j]*100).toFixed(1)+"% → bulk "+(v*100).toFixed(1)+"%"});
+          });
+        });
+
+        // r and fit slope per method, on a plate so the fit lines cannot run through them
+        const labels=D.methods.map(m=>{
+          const r=D.r[scope][m][i], f=ols(truth,D.pred[scope][m][i]);
+          return {col:FIG.METHOD[m], s:(isFinite(r)?r.toFixed(2):"n/a")+(f?"  ·  "+f.b.toFixed(2):"")};
+        });
+        ctx.font="bold 7px "+FIG.FONT;
+        const lw=Math.max(...labels.map(l=>ctx.measureText(l.s).width));
+        ctx.fillStyle="rgba(255,255,255,.82)";
+        ctx.fillRect(sx(1)-lw-4,sy(1)+1,lw+4,labels.length*8.5+2);
+        labels.forEach((l,mi)=>
+          FIG.text(ctx,l.s,sx(1)-1,sy(1)+5+mi*8.5,{align:"right",color:l.col,bold:true,size:7}));
+
+        if(firstCol) FIG.text(ctx,"bulk fraction",sx(0)-13,(sy(0)+sy(1))/2,
+                              {align:"center",size:7.5,rot:-90,color:FIG.MUTED});
+      });
+      FIG.text(ctx,"single-cell projected fraction",W/2,legendH+rows*cellH+5,{align:"center",size:8});
+      meta.textContent=(scope==="coarse"?"5 lineages":"32 states")+" · "+D.samples.length+" specimens";
+    }
+    FIG.tooltip(cv,tip,(x,y)=>{ const p=pts.find(p=>Math.hypot(p.x-x,p.y-y)<5); return p?p.t:null; });
+    res.onchange=draw; FIG.observe(cv.parentNode, draw); draw();
+  })();
+
+  // ---- Section 3: the differentiation-state map ------------------------------
+  // One canvas covering the three views of the same matrix: lesion means, one lesion's
+  // samples, or all 1,714 samples. Values are per-mille integers. The sequential ceiling
+  // is fixed at 0.45 (the 99.5th percentile of per-sample fractions) so the single-lesion
+  // and all-sample views stay comparable; the z-score is taken within each state across
+  // whatever rows are displayed, which reproduces Panel B when the rows are lesion means.
+  (function(){
+    const D = window.PERSAMPLE; if(!D) return;
+    const sel=document.getElementById("psSel"), meta=document.getElementById("psMeta"),
+          cv=document.getElementById("psCanvas"), tip=document.getElementById("psTip");
+    const NS=D.states.length, VMAX=0.45, MEANS="__means__", ALL="__all__";
+    const BOUNDS=[]; for(let i=1;i<NS;i++) if(D.lineages[i]!==D.lineages[i-1]) BOUNDS.push(i);
+    const SUPER=t=>t==="B-ALL subtype"?"B-ALL":t==="T-ALL subtype"?"T-ALL":"AML";
+    const mean=ids=>{ const m=new Array(NS).fill(0);
+      ids.forEach(id=>{ const r=D.samples[id]; for(let j=0;j<NS;j++) m[j]+=r[j]; });
+      return m.map(v=>v/ids.length); };
+    const geom={};
+
+    // What the selected option puts on the rows.
+    function view(){
+      const v=sel.value;
+      if(v===MEANS) return {kind:"means", rows:D.lesions.map(l=>mean(l.ids)),
+                            labels:D.lesions.map(l=>l.name+"  (n="+l.n+")"),
+                            colors:D.lesions.map(l=>FIG.TIER[l.tier]),
+                            supers:D.lesions.map(l=>SUPER(l.tier)),
+                            tiers:D.lesions.map(l=>l.tier), ids:D.lesions.map(l=>l.name)};
+      if(v===ALL) return {kind:"all", rows:D.all_ids.map(id=>D.samples[id]), ids:D.all_ids};
+      const l=D.lesions.find(x=>x.name===v);
+      return {kind:"lesion", lesion:l, rows:l.ids.map(id=>D.samples[id]), ids:l.ids, top:mean(l.ids)};
+    }
+    // z-score within each state, across the displayed rows
+    function zscore(rows){
+      const n=rows.length, mu=new Array(NS).fill(0), sd=new Array(NS).fill(0);
+      for(let j=0;j<NS;j++){
+        for(let i=0;i<n;i++) mu[j]+=rows[i][j];
+        mu[j]/=n;
+        for(let i=0;i<n;i++) sd[j]+=(rows[i][j]-mu[j])**2;
+        sd[j]=Math.sqrt(sd[j]/n)||1e-9;
+      }
+      return rows.map(r=>r.map((v,j)=>(v-mu[j])/sd[j]));
+    }
+    function draw(){
+      const V=view();
+      const n=V.rows.length, Z=zscore(V.rows);
+      // a symmetric colour limit at the 98th percentile of |z|, as in the static panel
+      const a=Z.flat().map(Math.abs).sort((x,y)=>x-y);
+      const dv=Math.max(1, a[Math.floor(0.98*(a.length-1))]);
+      const labelled=V.kind==="means";
+      const padL=labelled?150:54, padR=16, gapP=34, padT=34, labelsH=74, cbH=40;
+      const stripH=7, topH=11, gap=7;
+      const hasTop=V.kind==="lesion";
+      const rowH=labelled?17:Math.max(1,Math.min(9,620/n));
+      const yStrip=padT, yTop=padT+stripH+5, yHeat=yTop+(hasTop?topH+gap:0);
+      const yEnd=yHeat+n*rowH;
+      const {ctx,w:W}=FIG.fit(cv, yEnd+labelsH+cbH, 780);
+      const panelW=(W-padL-padR-gapP)/2, cw=panelW/NS;
+      const xA=padL, xB=padL+panelW+gapP;
+      Object.assign(geom,{padL,cw,rowH,yHeat,n,V,Z,xA,xB,panelW});
+
+      // Panel a is the absolute fraction; panel b is the same rows z-scored within each state.
+      const panels=[
+        {x:xA, tag:"a", title:"mean estimated composition",
+         col:(i,j)=>FIG.seq(V.rows[i][j]/1000/VMAX)},
+        {x:xB, tag:"b", title:"z-score within each state",
+         col:(i,j)=>FIG.div(Math.max(-1,Math.min(1,Z[i][j]/dv)))}
+      ];
+      panels.forEach(p=>{
+        FIG.text(ctx,p.tag,p.x,padT-19,{bold:true,size:10});
+        FIG.text(ctx,p.title,p.x+13,padT-18,{size:8,color:FIG.MUTED});
+        for(let j=0;j<NS;j++){ ctx.fillStyle=FIG.LINEAGE[D.lineages[j]]; ctx.fillRect(p.x+j*cw,yStrip,cw+.5,stripH); }
+        if(hasTop && p.tag==="a"){   // the lesion mean; it is z = 0 by construction in panel b
+          for(let j=0;j<NS;j++){ ctx.fillStyle=FIG.seq(V.top[j]/1000/VMAX);
+            ctx.fillRect(p.x+j*cw,yTop,cw+.5,topH); }
+          ctx.strokeStyle=FIG.INK; ctx.lineWidth=.6; ctx.strokeRect(p.x,yTop,NS*cw,topH);
+          FIG.text(ctx,"mean",p.x-6,yTop+topH/2,{align:"right",size:9});
+        }
+        for(let i=0;i<n;i++) for(let j=0;j<NS;j++){
+          ctx.fillStyle=p.col(i,j);
+          ctx.fillRect(p.x+j*cw, yHeat+i*rowH, cw+.5, rowH+.5);
+        }
+        ctx.strokeStyle=FIG.INK; ctx.lineWidth=.6; ctx.strokeRect(p.x,yHeat,NS*cw,n*rowH);
+        ctx.setLineDash([2,2]); ctx.strokeStyle=FIG.MUTED;
+        BOUNDS.forEach(b=>{ ctx.beginPath(); ctx.moveTo(p.x+b*cw,yHeat); ctx.lineTo(p.x+b*cw,yEnd); ctx.stroke(); });
+        ctx.setLineDash([]);
+        if(labelled){   // white rules between lesion classes, black between diseases
+          for(let i=1;i<n;i++){
+            const y=yHeat+i*rowH;
+            if(V.supers[i]!==V.supers[i-1]){ ctx.strokeStyle="#111"; ctx.lineWidth=2.2; }
+            else if(V.tiers[i]!==V.tiers[i-1]){ ctx.strokeStyle="#fff"; ctx.lineWidth=1.2; }
+            else continue;
+            ctx.beginPath(); ctx.moveTo(p.x,y); ctx.lineTo(p.x+NS*cw,y); ctx.stroke();
+          }
+        }
+        D.states.forEach((s,j)=>FIG.text(ctx,s,p.x+j*cw+cw/2,yEnd+7,{align:"right",rot:-52,size:6.4}));
+      });
+      // row identity is shared by both panels, so it is written once, on the left
+      if(labelled){
+        V.labels.forEach((s,i)=>FIG.text(ctx,s,padL-8,yHeat+i*rowH+rowH/2,
+                                         {align:"right",size:6.6,bold:true,color:V.colors[i]}));
+      } else {
+        FIG.text(ctx,"samples (n="+n.toLocaleString()+")",padL-8,yHeat+n*rowH/2,
+                 {align:"center",rot:-90,color:FIG.MUTED,size:9});
+      }
+      const cbW=Math.min(panelW,190), cbY=yEnd+labelsH;
+      FIG.hcolorbar(ctx, xA, cbY, cbW, {lo:"0", hi:"≥"+VMAX.toFixed(2), label:"estimated fraction"});
+      FIG.hcolorbar(ctx, xB, cbY, cbW, {stops:FIG.DIV, lo:"−"+dv.toFixed(1), hi:"+"+dv.toFixed(1),
+                                        label:"z-score"});
+
+      if(V.kind==="means"){
+        // a sample can carry several lesions, so count distinct identifiers
+        const carriers=new Set(); D.lesions.forEach(l=>l.ids.forEach(id=>carriers.add(id)));
+        meta.innerHTML=n+" lesions · means over "+carriers.size.toLocaleString()
+          +" lesion-carrying samples";
+      } else if(V.kind==="all"){
+        meta.innerHTML=n.toLocaleString()+" samples · every bulk transcriptome, clustered";
+      } else {
+        const t={}; V.top.forEach((v,j)=>{ t[D.lineages[j]]=(t[D.lineages[j]]||0)+v; });
+        const dom=Object.keys(t).reduce((a,b)=>t[b]>t[a]?b:a);
+        meta.innerHTML="<b style='color:"+FIG.TIER[V.lesion.tier]+"'>"+V.lesion.tier+"</b> · "+n
+          +" samples · dominant lineage <b style='color:"+FIG.LINEAGE[dom]+"'>"+dom+"</b>";
+      }
+    }
+    FIG.tooltip(cv,tip,(x,y)=>{
+      const i=Math.floor((y-geom.yHeat)/geom.rowH);
+      if(i<0||i>=geom.n) return null;
+      // whichever panel the cursor is over decides which value is quoted
+      const inA=x>=geom.xA && x<geom.xA+geom.panelW, inB=x>=geom.xB && x<geom.xB+geom.panelW;
+      if(!inA && !inB) return null;
+      const j=Math.floor((x-(inA?geom.xA:geom.xB))/geom.cw);
+      if(j<0||j>=NS) return null;
+      const val=inA ? (geom.V.rows[i][j]/10).toFixed(1)+"%" : "z = "+geom.Z[i][j].toFixed(2);
+      return geom.V.ids[i]+" · "+D.states[j]+" · "+val;
+    });
+    // dropdown: the two overview rows first, then every lesion, grouped by disease
+    const overview=document.createElement("optgroup"); overview.label="Overview";
+    [[MEANS,"Lesion means (34 lesions)"],[ALL,"All samples (n="+D.all_ids.length.toLocaleString()+")"]]
+      .forEach(([v,t])=>{ const o=document.createElement("option"); o.value=v; o.textContent=t; overview.appendChild(o); });
+    sel.appendChild(overview);
+    const GROUPS={"AML":"AML","ALL":"B-ALL / T-ALL"};
+    Object.keys(GROUPS).forEach(g=>{
+      const og=document.createElement("optgroup"); og.label=GROUPS[g];
+      D.lesions.filter(l=>l.group===g).forEach(l=>{
+        const o=document.createElement("option"); o.value=l.name;
+        o.textContent=l.name+"  (n="+l.n+")"; o.style.color=FIG.TIER[l.tier]; og.appendChild(o);
+      });
+      if(og.children.length) sel.appendChild(og);
+    });
+    sel.onchange=draw;
+    FIG.observe(cv.parentNode, draw);
+    sel.value=MEANS; draw();
+  })();
+</script>
+</body>
+</html>

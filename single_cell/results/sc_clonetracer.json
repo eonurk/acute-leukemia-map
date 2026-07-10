@@ -1,0 +1,93 @@
+{
+  "n_cells": 62394,
+  "n_leukemic": 37268,
+  "n_healthy": 25126,
+  "monocyte_program_size": 0,
+  "monocyte_program_patients": 4,
+  "monocyte_up": [],
+  "monocyte_down": [],
+  "within_celltype_auc": {
+    "NK cells": {
+      "healthy": 2510,
+      "leukemic": 241,
+      "n_pat": 14,
+      "n_pat_healthy": 14,
+      "n_pat_leuk": 10,
+      "auc": 0.4970460404083371,
+      "folds": 5
+    },
+    "T cells": {
+      "healthy": 17907,
+      "leukemic": 742,
+      "n_pat": 14,
+      "n_pat_healthy": 14,
+      "n_pat_leuk": 12,
+      "auc": 0.5988121509895976,
+      "folds": 5
+    },
+    "Early myeloid": {
+      "healthy": 211,
+      "leukemic": 16400,
+      "n_pat": 14,
+      "n_pat_healthy": 10,
+      "n_pat_leuk": 14,
+      "auc": 0.7936632681050353,
+      "folds": 5
+    },
+    "Erythroid": {
+      "healthy": 117,
+      "leukemic": 1225,
+      "n_pat": 14,
+      "n_pat_healthy": 11,
+      "n_pat_leuk": 14,
+      "auc": 0.8240932480213925,
+      "folds": 5
+    },
+    "B cells": {
+      "healthy": 1819,
+      "leukemic": 254,
+      "n_pat": 14,
+      "n_pat_healthy": 14,
+      "n_pat_leuk": 11,
+      "auc": 0.5537318700635991,
+      "folds": 5
+    },
+    "Immature": {
+      "healthy": 319,
+      "leukemic": 9084,
+      "n_pat": 14,
+      "n_pat_healthy": 11,
+      "n_pat_leuk": 14,
+      "auc": 0.8357233206267903,
+      "folds": 5
+    },
+    "Other": {
+      "healthy": 20,
+      "leukemic": 246,
+      "n_pat": 13,
+      "n_pat_healthy": 6,
+      "n_pat_leuk": 12,
+      "auc": 0.7438266613983543,
+      "folds": 5
+    },
+    "Monocytes": {
+      "healthy": 2160,
+      "leukemic": 8884,
+      "n_pat": 14,
+      "n_pat_healthy": 13,
+      "n_pat_leuk": 14,
+      "auc": 0.6207921409411208,
+      "folds": 5
+    },
+    "Dendritic": {
+      "healthy": 63,
+      "leukemic": 192,
+      "n_pat": 13,
+      "n_pat_healthy": 9,
+      "n_pat_leuk": 12,
+      "auc": 0.7791038324420678,
+      "folds": 5
+    }
+  },
+  "unconditioned_auc": 0.9515128581166836
+}

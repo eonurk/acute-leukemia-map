@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------
+# Principle: track code and the small derived artifacts the write-up depends on.
+# Ignore raw data, large regenerable intermediates, and anything re-downloadable.
+# ---------------------------------------------------------------------------
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- OS ---
+.DS_Store
+
+# --- Raw data roots (re-downloadable from accessions; see README) ---
+# NOTE: lowercase 's' -- the directory is RNA-seq/. A capitalised rule only
+# matches on case-insensitive filesystems (macOS) and silently fails on Linux.
+RNA-seq/
+external/
+
+# GSE241989 scRNA raw matrices (large, re-downloadable)
+acute_leukemia_map/matched_sc_benchmark/scrna/
+
+# --- Large binary / matrix formats (always regenerable) ---
+*.rds
+*.rds.gz
+*.rds.inner.gz
+*.mtx
+*.mtx.gz
+*.h5ad
+*.parquet
+*.npy
+
+# --- Large derived intermediates (rebuild via the pipeline in README) ---
+acute_leukemia_map/cordes_native_benchmark/cordes_native_pseudobulk.csv
+acute_leukemia_map/cordes_native_benchmark/reference_cordes_*.csv
+acute_leukemia_map/cordes_native_benchmark/sc_cell_assignments_*.csv.gz
+acute_leukemia_map/cordes_native_benchmark/sc_assign_merged35.csv.gz
+acute_leukemia_map/matched_sc_benchmark/sc_cell_assignments.csv.gz
+single_cell/results/sc_embedding.csv
+
+# --- Explicitly tracked: the small artifacts the distill write-up reads ---
+# (listed for the reader; nothing above excludes them)
+!data/lesion_labels.csv
+!results/*.json
+!results/*.png
+!acute_leukemia_map/composition.csv
+!acute_leukemia_map/cordes_native_benchmark/comp_vs_intrinsic_*.json
+!distill_writeup/**

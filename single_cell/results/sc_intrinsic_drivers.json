@@ -1,0 +1,291 @@
+{
+  "BCOR": {
+    "n_mut_donors": 4,
+    "n_other_donors": 155,
+    "studies": [
+      "van_galen_2019",
+      "lasry_2022"
+    ],
+    "per_celltype": {
+      "hematopoietic stem cell": {
+        "n_mut_donors": 3,
+        "n_other_donors": 143,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 1156,
+        "top_up": [
+          "SNHG3",
+          "GAS5",
+          "SNHG6",
+          "SNHG5",
+          "RPS4Y1",
+          "DHRS3"
+        ],
+        "top_down": [
+          "LTBP4",
+          "WBP1L",
+          "LDAH"
+        ]
+      },
+      "T cell": {
+        "n_mut_donors": 3,
+        "n_other_donors": 111,
+        "compartment": "lymphoid",
+        "n_intrinsic_genes": 3789,
+        "top_up": [],
+        "top_down": [
+          "NUDT5",
+          "TCOF1",
+          "SUPT20H",
+          "SIRPG",
+          "PRDX3",
+          "MRPL37"
+        ]
+      },
+      "monocyte": {
+        "n_mut_donors": 3,
+        "n_other_donors": 109,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 404,
+        "top_up": [
+          "GAS5",
+          "SNHG6",
+          "RPS4Y1",
+          "MSR1",
+          "DDX3Y",
+          "EIF1AY"
+        ],
+        "top_down": [
+          "CX3CR1"
+        ]
+      }
+    },
+    "myeloid_median_DE": 780.0,
+    "lymphoid_median_DE": 3789.0,
+    "myeloid_specific": false,
+    "best_celltype": "T cell",
+    "max_intrinsic_genes": 3789
+  },
+  "SRSF2": {
+    "n_mut_donors": 6,
+    "n_other_donors": 153,
+    "studies": [
+      "velten_2021",
+      "li_2022",
+      "pei_2020",
+      "lasry_2022"
+    ],
+    "per_celltype": {
+      "hematopoietic stem cell": {
+        "n_mut_donors": 5,
+        "n_other_donors": 141,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 248,
+        "top_up": [
+          "RPS4Y1",
+          "KDM5D",
+          "CAVIN2",
+          "DDX3Y",
+          "UTY",
+          "BEX3"
+        ],
+        "top_down": [
+          "PTPRCAP"
+        ]
+      },
+      "common myeloid progenitor": {
+        "n_mut_donors": 4,
+        "n_other_donors": 75,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 744,
+        "top_up": [
+          "RPS4Y1",
+          "DDX3Y",
+          "VSIR",
+          "UTY",
+          "ZFY",
+          "PLXDC2"
+        ],
+        "top_down": [
+          "GTSF1",
+          "XIST",
+          "PTPRCAP",
+          "MATR3",
+          "AGXT"
+        ]
+      },
+      "megakaryocyte-erythroid progenitor cell": {
+        "n_mut_donors": 3,
+        "n_other_donors": 68,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 535,
+        "top_up": [
+          "SLFN14",
+          "SPARC",
+          "SLC37A1",
+          "PLAG1"
+        ],
+        "top_down": [
+          "CLC",
+          "XIST",
+          "PRG2",
+          "CCNA1",
+          "SNHG29",
+          "SEPTIN7"
+        ]
+      },
+      "T cell": {
+        "n_mut_donors": 5,
+        "n_other_donors": 109,
+        "compartment": "lymphoid",
+        "n_intrinsic_genes": 433,
+        "top_up": [
+          "RPS4Y1",
+          "KDM5D",
+          "UTY",
+          "DDX3Y",
+          "EIF1AY",
+          "TMEM250"
+        ],
+        "top_down": [
+          "XIST",
+          "PTPRCAP",
+          "SOX4"
+        ]
+      },
+      "B cell": {
+        "n_mut_donors": 3,
+        "n_other_donors": 82,
+        "compartment": "lymphoid",
+        "n_intrinsic_genes": 1686,
+        "top_up": [
+          "RPS4Y1",
+          "DDX3Y",
+          "UTY",
+          "USP9Y",
+          "KDM5D",
+          "CATSPER2"
+        ],
+        "top_down": [
+          "XIST",
+          "LINC02256",
+          "IGLV2-14",
+          "CDK5R1"
+        ]
+      },
+      "granulocyte monocyte progenitor cell": {
+        "n_mut_donors": 4,
+        "n_other_donors": 103,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 209,
+        "top_up": [
+          "KDM5D",
+          "UTY",
+          "TCEAL9",
+          "FAM241A",
+          "ARHGAP32",
+          "TTTY14"
+        ],
+        "top_down": [
+          "KCNE5",
+          "APOC2",
+          "TASOR2"
+        ]
+      },
+      "promonocyte": {
+        "n_mut_donors": 4,
+        "n_other_donors": 69,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 242,
+        "top_up": [
+          "RPS4Y1",
+          "UTY",
+          "CPED1",
+          "GBP1",
+          "DDX3Y",
+          "CALCRL"
+        ],
+        "top_down": [
+          "KCNE5",
+          "IGLL1",
+          "EMILIN1"
+        ]
+      },
+      "monocyte": {
+        "n_mut_donors": 6,
+        "n_other_donors": 106,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 94,
+        "top_up": [
+          "RPS4Y1",
+          "UTY",
+          "DDX3Y",
+          "ZFY",
+          "CCDC30",
+          "JAML"
+        ],
+        "top_down": [
+          "XIST",
+          "MAP1LC3A"
+        ]
+      },
+      "natural killer cell": {
+        "n_mut_donors": 3,
+        "n_other_donors": 68,
+        "compartment": "lymphoid",
+        "n_intrinsic_genes": 880,
+        "top_up": [
+          "RPS4Y1",
+          "USP9Y",
+          "UTY",
+          "LRIG1",
+          "KIAA1671",
+          "RASGRF2"
+        ],
+        "top_down": [
+          "XIST"
+        ]
+      },
+      "erythroid lineage cell": {
+        "n_mut_donors": 3,
+        "n_other_donors": 68,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 747,
+        "top_up": [
+          "CENPX"
+        ],
+        "top_down": [
+          "ATP6V0C",
+          "SNHG29",
+          "TOMM6",
+          "SEPTIN7",
+          "MICOS10",
+          "TLE5"
+        ]
+      },
+      "conventional dendritic cell": {
+        "n_mut_donors": 3,
+        "n_other_donors": 55,
+        "compartment": "myeloid",
+        "n_intrinsic_genes": 332,
+        "top_up": [
+          "RPS4Y1",
+          "UTY",
+          "ZFY",
+          "CD300E",
+          "CTSG",
+          "KDM5D"
+        ],
+        "top_down": [
+          "GTSF1",
+          "RAMP1",
+          "KRT18"
+        ]
+      }
+    },
+    "myeloid_median_DE": 290.0,
+    "lymphoid_median_DE": 880.0,
+    "myeloid_specific": false,
+    "best_celltype": "B cell",
+    "max_intrinsic_genes": 1686
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "test1": {
+    "mean_jaccard": 0.49317670666759533,
+    "core_all5": 8,
+    "core_ge4": 18
+  },
+  "test2": {
+    "stable_core": 10,
+    "distinct_ever": 71,
+    "n_boot": 40
+  },
+  "test3": {
+    "mRMR (current)": {
+      "balanced": 0.7023736895825526,
+      "plain": 0.7830087258872218
+    },
+    "univariate MI": {
+      "balanced": 0.5353974572293706,
+      "plain": 0.6358998799218937
+    },
+    "L1-logistic": {
+      "balanced": 0.6936309602798711,
+      "plain": 0.7859703405491233
+    },
+    "random-informative": {
+      "balanced": 0.6385698372414026,
+      "plain": 0.7382146035281074
+    },
+    "random-any (floor)": {
+      "balanced": 0.21575733290164362,
+      "plain": 0.2604461766147491
+    }
+  },
+  "stable_core_ensembl": [
+    "ENSG00000122592",
+    "ENSG00000120093",
+    "ENSG00000249297",
+    "ENSG00000139117",
+    "ENSG00000266392",
+    "ENSG00000254369",
+    "ENSG00000173917",
+    "ENSG00000170893",
+    "ENSG00000253293",
+    "ENSG00000105997"
+  ]
+}

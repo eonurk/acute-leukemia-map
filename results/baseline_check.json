@@ -1,0 +1,42 @@
+{
+  "clusters": {
+    "logistic (ours)": {
+      "random_bacc": 0.8975454924848993,
+      "random_acc": 0.9125828036132486,
+      "loco_bacc": 0.8809010579165845,
+      "loco_acc": 0.8957784115461067
+    },
+    "LinearSVC (AMLmapR-like)": {
+      "random_bacc": 0.8081012327740373,
+      "random_acc": 0.8398795583807294,
+      "loco_bacc": 0.7808485457839062,
+      "loco_acc": 0.8336620862501081
+    },
+    "SVC-rbf": {
+      "random_bacc": 0.8803052613817066,
+      "random_acc": 0.9158648377383741,
+      "loco_bacc": 0.8297235379378357,
+      "loco_acc": 0.8769295652925416
+    }
+  },
+  "WHO_2022": {
+    "logistic (ours)": {
+      "random_bacc": 0.7324468729734572,
+      "random_acc": 0.9280373831775701,
+      "loco_bacc": 0.8056967054607307,
+      "loco_acc": 0.9094793971666644
+    },
+    "LinearSVC (AMLmapR-like)": {
+      "random_bacc": 0.7214231228983238,
+      "random_acc": 0.9140186915887851,
+      "loco_bacc": 0.7983860020502831,
+      "loco_acc": 0.9042227837499583
+    },
+    "SVC-rbf": {
+      "random_bacc": 0.6491428296298881,
+      "random_acc": 0.9149532710280374,
+      "loco_bacc": 0.6937209952521971,
+      "loco_acc": 0.8559849894435958
+    }
+  }
+}

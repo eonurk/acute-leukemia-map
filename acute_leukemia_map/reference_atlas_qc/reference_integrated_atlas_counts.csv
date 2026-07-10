@@ -1,0 +1,61 @@
+source,state,raw_label,n_cells
+BMM,CD4-Mem,CD4 Central Memory,217
+BMM,CD4-Mem,CD4 Effector Memory,133
+BMM,CD4-Naive,CD4 Naive,350
+BMM,CD8-Mem,CD8 Central Memory,42
+BMM,CD8-Mem,CD8 Effector Memory 1,76
+BMM,CD8-Mem,CD8 Effector Memory 2,193
+BMM,CD8-Mem,CD8 Tissue Resident Memory,26
+BMM,CD8-Mem,T Proliferating,13
+BMM,CD8-Naive,CD8 Naive,350
+BMM,CLP,CLP,350
+BMM,Cycling-Prog,Cycling Progenitor,350
+BMM,Early-Ery,BFU-E,100
+BMM,Early-Ery,CFU-E,127
+BMM,Early-Ery,Pro-Erythroblast,123
+BMM,EoBasoMast,EoBasoMast Precursor,350
+BMM,GMP,Early GMP,291
+BMM,GMP,GMP-Cycle,59
+BMM,GMP-Mono,GMP-Mono,350
+BMM,GMP-Neut,GMP-Neut,350
+BMM,HSC,HSC,350
+BMM,Immature-B,Immature B,350
+BMM,LMPP,LMPP,350
+BMM,Late-Ery,Basophilic Erythroblast,128
+BMM,Late-Ery,Orthochromatic Erythroblast,93
+BMM,Late-Ery,Polychromatic Erythroblast,129
+BMM,MEP,MEP,350
+BMM,MLP,MLP,246
+BMM,MLP,MLP-II,104
+BMM,MPP-MkEry,MPP-MkEry,350
+BMM,MPP-MyLy,MPP-MyLy,350
+BMM,Mature-B,Mature B,350
+BMM,Mega,Megakaryocyte,6
+BMM,Mega,Megakaryocyte Precursor,344
+BMM,Mono,CD14 Mono,283
+BMM,Mono,CD16 Mono,67
+BMM,NK,NK,333
+BMM,NK,NK Proliferating,17
+BMM,NK-CD56hi,NK CD56high,350
+BMM,Plasma,Plasma Cell,350
+BMM,Pre-B,Large Pre-B,268
+BMM,Pre-B,Small Pre-B,82
+BMM,Pre-ProB,Pre-ProB,350
+BMM,Pro-B,Pro-B Cycling,59
+BMM,Pro-B,Pro-B VDJ,291
+BMM,ProMono,Early ProMono,228
+BMM,ProMono,Late ProMono,122
+BMM,Treg,CD4 Regulatory,350
+BMM,cDC,ASDC,14
+BMM,cDC,Pre-cDC,158
+BMM,cDC,cDC1,11
+BMM,cDC,cDC2,167
+BMM,pDC,Pre-pDC,103
+BMM,pDC,Pre-pDC Cycling,65
+BMM,pDC,pDC,182
+Thymus,DN-T,DN(P),337
+Thymus,DN-T,DN(Q),363
+Thymus,DP-T,DP(P),373
+Thymus,DP-T,DP(Q),327
+Thymus,ETP-T,DN(early),700
+Thymus,T-entry,αβT(entry),700

@@ -1,0 +1,38 @@
+[
+  {
+    "target": "coarse",
+    "label": "coarse (4 grp)",
+    "color": "#4C72B0",
+    "defensible": true,
+    "HY": 1.9445867579123703,
+    "n_classes": 4,
+    "ceiling": 0.8963925605840641,
+    "plateau": 0.8057204354921128,
+    "bits_needed": 16,
+    "n": 1070
+  },
+  {
+    "target": "WHO_2022",
+    "label": "WHO-2022 (11)",
+    "color": "#DD8452",
+    "defensible": true,
+    "HY": 2.6379640184808557,
+    "n_classes": 11,
+    "ceiling": 0.8056967054607307,
+    "plateau": 0.7204949974258157,
+    "bits_needed": 18,
+    "n": 1070
+  },
+  {
+    "target": "clusters",
+    "label": "clusters (17)",
+    "color": "#999999",
+    "defensible": false,
+    "HY": 3.975114609593486,
+    "n_classes": 17,
+    "ceiling": 0.8809010579165845,
+    "plateau": 0.6895875250761956,
+    "bits_needed": 24,
+    "n": 1224
+  }
+]

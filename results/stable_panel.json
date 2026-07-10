@@ -1,0 +1,144 @@
+{
+  "pi_threshold": 0.6,
+  "n_boot_full": 60,
+  "panel_size": 19,
+  "panel": [
+    {
+      "rank": 1,
+      "ensembl": "ENSG00000249297",
+      "selection_freq": 1.0,
+      "symbol": "LINC02174"
+    },
+    {
+      "rank": 2,
+      "ensembl": "ENSG00000253293",
+      "selection_freq": 1.0,
+      "symbol": "HOXA10"
+    },
+    {
+      "rank": 3,
+      "ensembl": "ENSG00000120093",
+      "selection_freq": 1.0,
+      "symbol": "HOXB3"
+    },
+    {
+      "rank": 4,
+      "ensembl": "ENSG00000139117",
+      "selection_freq": 1.0,
+      "symbol": "CPNE8"
+    },
+    {
+      "rank": 5,
+      "ensembl": "ENSG00000173917",
+      "selection_freq": 0.983,
+      "symbol": "HOXB2"
+    },
+    {
+      "rank": 6,
+      "ensembl": "ENSG00000122592",
+      "selection_freq": 0.967,
+      "symbol": "HOXA7"
+    },
+    {
+      "rank": 7,
+      "ensembl": "ENSG00000254369",
+      "selection_freq": 0.95,
+      "symbol": "HOXA-AS3"
+    },
+    {
+      "rank": 8,
+      "ensembl": "ENSG00000182742",
+      "selection_freq": 0.917,
+      "symbol": "HOXB4"
+    },
+    {
+      "rank": 9,
+      "ensembl": "ENSG00000102854",
+      "selection_freq": 0.9,
+      "symbol": "MSLN"
+    },
+    {
+      "rank": 10,
+      "ensembl": "ENSG00000105997",
+      "selection_freq": 0.883,
+      "symbol": "HOXA3"
+    },
+    {
+      "rank": 11,
+      "ensembl": "ENSG00000266392",
+      "selection_freq": 0.867,
+      "symbol": "MIR4740"
+    },
+    {
+      "rank": 12,
+      "ensembl": "ENSG00000170893",
+      "selection_freq": 0.85,
+      "symbol": "TRH"
+    },
+    {
+      "rank": 13,
+      "ensembl": "ENSG00000188626",
+      "selection_freq": 0.833,
+      "symbol": "GOLGA8M"
+    },
+    {
+      "rank": 14,
+      "ensembl": "ENSG00000236939",
+      "selection_freq": 0.8,
+      "symbol": "BAALC-AS2"
+    },
+    {
+      "rank": 15,
+      "ensembl": "ENSG00000169184",
+      "selection_freq": 0.783,
+      "symbol": "MN1"
+    },
+    {
+      "rank": 16,
+      "ensembl": "ENSG00000070018",
+      "selection_freq": 0.783,
+      "symbol": "LRP6"
+    },
+    {
+      "rank": 17,
+      "ensembl": "ENSG00000078399",
+      "selection_freq": 0.767,
+      "symbol": "HOXA9"
+    },
+    {
+      "rank": 18,
+      "ensembl": "ENSG00000113140",
+      "selection_freq": 0.7,
+      "symbol": "SPARC"
+    },
+    {
+      "rank": 19,
+      "ensembl": "ENSG00000167081",
+      "selection_freq": 0.683,
+      "symbol": "PBX3"
+    }
+  ],
+  "loco": {
+    "k_final": 20,
+    "single_mrmr": {
+      "balanced": 0.6889658405918618,
+      "plain": 0.7607206193301957
+    },
+    "stability": {
+      "balanced": 0.6604376558631401,
+      "plain": 0.7373437755284944
+    }
+  },
+  "freq_sweep": {
+    "0.4": 31,
+    "0.5": 26,
+    "0.6": 19,
+    "0.8": 14,
+    "1.0": 4
+  },
+  "biology": {
+    "hox_axis": 9,
+    "other_marker": 6,
+    "pct_known": 79
+  }
+}
