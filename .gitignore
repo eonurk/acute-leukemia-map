@@ -48,3 +48,6 @@ single_cell/results/sc_embedding.csv
 !acute_leukemia_map/composition.csv
 !acute_leukemia_map/cordes_native_benchmark/comp_vs_intrinsic_*.json
 !distill_writeup/**
+
+# Machine-specific data roots (symlinks or real copies; see src/paths.py)
+data/external/

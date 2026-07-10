@@ -1,0 +1,9 @@
+{
+  "subtype": "RUNX1-RUNX1T1",
+  "n_sc_carriers": 24,
+  "n_sc_controls": 129,
+  "n_bulk_carriers": 63,
+  "broad_effect_cosine_similarity": 0.4908227170052941,
+  "dominant_sc_enrichment": "primitive",
+  "dominant_bulk_enrichment": "B"
+}

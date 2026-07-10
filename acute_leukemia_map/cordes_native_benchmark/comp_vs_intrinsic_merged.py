@@ -7,6 +7,7 @@ Used to build the merged-35 skew figure's panel C for side-by-side comparison.
 from __future__ import annotations
 
 import ast
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -28,8 +29,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from bulk_matrix import load_expanded_symbol_counts  # noqa: E402
 import lesions as L, quantize as Q, mi_select as MIS, validate as V  # noqa: E402
 
-WD = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/merged_native")
-THETA = WD / "instaprism" / "instaprism_theta_merged.csv"
+from merged35 import THETA_DIR  # noqa: E402
+
+THETA = THETA_DIR / "instaprism_theta_merged.csv"
 STATES35 = [str(s) for s in np.load(MAP / "reference_merged_fine.npz", allow_pickle=True)["celltypes"]]
 NLEV, PANEL, PREFILTER = 4, 15, 8000
 
@@ -39,7 +41,7 @@ def logit_auc(Xtr, ytr, Xte, yte):
     return roc_auc_score(yte, clf.predict_proba(Xte)[:, 1])
 
 
-def main():
+def main(include_blast: bool = False):
     meta = pd.read_csv(HERE / "method_comparison" / "bayesprism_composition.csv", index_col=0)
     theta = pd.read_csv(THETA, index_col=0)
     rows = pd.read_csv(HERE / "method_comparison" / "aberration_rows.csv")
@@ -56,6 +58,14 @@ def main():
     grp = np.where(lineage == "AML", "AML", np.where(is_tall, "TALL", "BALL"))
     lab = L.load_labels().set_index("sample_id")
     cohort = np.array([str(lab.loc[s, "cohort"]) if s in lab.index else "NA" for s in samples])
+    # Diagnosis blast percentage is an independent clinical measure of AML burden.
+    # It is intentionally used only for AML: it is not recorded comparably for B-/T-ALL.
+    blast_meta = pd.read_csv(ROOT / "RNA-seq" / "AML" / "meta.csv").set_index("sample_id")
+    blast = np.array([pd.to_numeric(blast_meta.loc[s, "blasts"], errors="coerce")
+                      if s in blast_meta.index else np.nan for s in samples], float)
+    if include_blast:
+        print(f"AML sensitivity: blast% available for {np.isfinite(blast[grp == 'AML']).sum():,}/"
+              f"{(grp == 'AML').sum():,} AML samples", flush=True)
 
     def folds(g):
         idx = np.where(grp == g)[0]
@@ -82,9 +92,16 @@ def main():
             ytr, yte = y[tr], y[te]
             if yte.sum() == 0 or ytr.sum() < 2 or (yte == 0).sum() == 0:
                 continue
-            keep = COMP[tr].std(0) > 1e-8
-            sc = StandardScaler().fit(COMP[tr][:, keep])
-            Ctr, Cte = sc.transform(COMP[tr][:, keep]), sc.transform(COMP[te][:, keep])
+            Ctr, Cte = COMP[tr].copy(), COMP[te].copy()
+            if include_blast and g == "AML":
+                btr, bte = blast[tr].copy(), blast[te].copy()
+                median = np.nanmedian(btr)
+                btr[np.isnan(btr)] = median
+                bte[np.isnan(bte)] = median
+                Ctr, Cte = np.column_stack([Ctr, btr]), np.column_stack([Cte, bte])
+            keep = Ctr.std(0) > 1e-8
+            sc = StandardScaler().fit(Ctr[:, keep])
+            Ctr, Cte = sc.transform(Ctr[:, keep]), sc.transform(Cte[:, keep])
             cols = MIS.forward_select(Qtr, ytr, NLEV, "cmim", n_select=PANEL, pool_size=400)
             Etr, Ete = V.onehot(Qtr[:, cols], NLEV), V.onehot(Qte[:, cols], NLEV)
             acc["comp"].append(logit_auc(Ctr, ytr, Cte, yte))
@@ -93,11 +110,19 @@ def main():
             continue
         mc, mb = float(np.mean(acc["comp"])), float(np.mean(acc["both"]))
         ci = float(np.clip(1 - (mc - 0.5) / max(mb - 0.5, 1e-6), 0, 1))
-        results[r.name] = dict(group=g, tier=r.tier, n=int(r.n), auc_comp=mc, auc_both=mb, cell_intrinsic_frac=ci)
+        results[r.name] = dict(group=g, tier=r.tier, n=int(r.n), auc_comp=mc, auc_both=mb,
+                               cell_intrinsic_frac=ci,
+                               composition_features="35 state fractions + blast%" if (include_blast and g == "AML")
+                               else "35 state fractions")
         print(f"  {r.name:20s} [{g:4s}] comp={mc:.2f} both={mb:.2f} intrinsic={ci:.0%}")
-    json.dump(results, open(HERE / "comp_vs_intrinsic_merged.json", "w"), indent=2)
-    print(f"saved comp_vs_intrinsic_merged.json ({len(results)} lesions)")
+    suffix = "_blast" if include_blast else ""
+    out = HERE / f"comp_vs_intrinsic_merged{suffix}.json"
+    json.dump(results, open(out, "w"), indent=2)
+    print(f"saved {out.name} ({len(results)} lesions)")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--include-blast", action="store_true",
+                        help="Add diagnosis blast percentage to AML composition features.")
+    main(include_blast=parser.parse_args().include_blast)

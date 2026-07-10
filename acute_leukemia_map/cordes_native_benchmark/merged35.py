@@ -15,10 +15,16 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-WD = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/merged_native")
-THETA = {"InstaPrism": WD / "instaprism" / "instaprism_theta_merged.csv",
-         "MuSiC": WD / "music" / "music_theta_merged.csv",
-         "NNLS": WD / "nnls_theta_merged.csv"}
+
+# The per-method theta tables are small (~2 MB total) and are the only outputs of
+# the R deconvolution runs that the figures consume, so they are vendored here
+# rather than re-derived. Everything under theta_merged/ is tracked in git; the
+# 500 MB of .mtx inputs that produced them are not. Rebuild them with the
+# InstaPrism/MuSiC steps in README.md if the reference or bulk matrix changes.
+THETA_DIR = HERE / "theta_merged"
+THETA = {"InstaPrism": THETA_DIR / "instaprism_theta_merged.csv",
+         "MuSiC": THETA_DIR / "music_theta_merged.csv",
+         "NNLS": THETA_DIR / "nnls_theta_merged.csv"}
 INTRINSIC_JSON = HERE / "comp_vs_intrinsic_merged.json"
 
 STATE_ORDER = [

@@ -1,0 +1,21 @@
+driver,cls,n_pos,comp_TVdist,enriched_in,depleted_in,intrinsic_bestCT,intrinsic_nDE,intrinsic_totalDE
+KMT2A-r,Fusion_KMT2A,13,0.432,granulocyte monocyte progenitor,hematopoietic stem,granulocyte monocyte progenitor,372.0,781.0
+ASXL1,Epigenetic,6,0.304,monocyte,granulocyte monocyte progenitor,hematopoietic stem,1016.0,2385.0
+TP53,TumorSuppr,11,0.29,T,monocyte,erythroid lineage,1252.0,1984.0
+CBFB-MYH11,Fusion_CBF,7,0.289,monocyte,T,hematopoietic stem,739.0,1732.0
+FLT3-TKD,Signaling,6,0.267,granulocyte monocyte progenitor,hematopoietic stem,granulocyte monocyte progenitor,565.0,1189.0
+RUNX1-RUNX1T1,Fusion_CBF,24,0.258,common myeloid progenitor,monocyte,common myeloid progenitor,5293.0,27795.0
+KIT,Signaling,18,0.25,common myeloid progenitor,monocyte,granulocyte monocyte progenitor,2639.0,6951.0
+FLT3-ITD,Signaling,21,0.239,hematopoietic stem,T,hematopoietic stem,1963.0,2617.0
+PTPN11,Signaling,7,0.207,monocyte,hematopoietic stem,granulocyte monocyte progenitor,91.0,236.0
+CEBPA,TF,10,0.204,hematopoietic stem,common myeloid progenitor,promonocyte,195.0,374.0
+IDH2,Epigenetic,14,0.19,T,hematopoietic stem,promonocyte,633.0,2025.0
+SRSF2,Splicing,6,0.186,monocyte,hematopoietic stem,promonocyte,240.0,830.0
+DNMT3A,Epigenetic,23,0.163,monocyte,erythroid lineage,monocyte,2224.0,8156.0
+TET2,Epigenetic,14,0.13,monocyte,erythroid lineage,granulocyte monocyte progenitor,488.0,1491.0
+KRAS,Signaling,6,0.127,granulocyte monocyte progenitor,hematopoietic stem,granulocyte monocyte progenitor,102.0,263.0
+IDH1,Epigenetic,9,0.123,T,monocyte,hematopoietic stem,1532.0,4459.0
+NRAS,Signaling,17,0.11,monocyte,erythroid lineage,megakaryocyte-erythroid progenitor,656.0,1197.0
+RUNX1(mut),TF,13,0.103,conventional dendritic,granulocyte monocyte progenitor,erythroid lineage,903.0,2461.0
+NPM1,NPM1,36,0.084,monocyte,T,common myeloid progenitor,2148.0,6877.0
+WT1,TF,11,0.058,granulocyte monocyte progenitor,T,megakaryocyte-erythroid progenitor,1967.0,6431.0

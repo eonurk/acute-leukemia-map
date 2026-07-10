@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ast
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,8 +21,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / "distill_writeup" / "data" / "persample.js"
 
-WD = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/"
-          "3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/merged_native")
+sys.path.insert(0, str(HERE))
+from merged35 import THETA_DIR  # noqa: E402
 
 STATE_ORDER = [
     ("HSC", "primitive"), ("MPP-MkEry", "primitive"), ("MPP-MyLy", "primitive"),
@@ -54,7 +55,7 @@ def order_samples(M: np.ndarray) -> list[int]:
 
 
 def main() -> None:
-    theta = pd.read_csv(WD / "instaprism" / "instaprism_theta_merged.csv", index_col=0)
+    theta = pd.read_csv(THETA_DIR / "instaprism_theta_merged.csv", index_col=0)
     theta = theta[STATES].astype(float)
     theta = theta.div(theta.sum(1), axis=0)
 

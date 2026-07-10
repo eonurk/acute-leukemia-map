@@ -11,20 +11,27 @@ If AUC > 0.5 within a cell type -> a leukemic program survives conditioning on c
 i.e. it is cell-intrinsic. Monocytes (healthy vs leukemic both plentiful) is the key stratum.
 """
 from __future__ import annotations
-import os, json, warnings
+import os, json, warnings, sys
+from pathlib import Path
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, scipy.io
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import roc_auc_score
+from scipy.stats import binomtest
 
-SC = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/52e41a1f-5ce5-4282-972e-49e3bcf3a83a/scratchpad"
-RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from paths import CLONETRACER, require  # noqa: E402
+
+SC = require(CLONETRACER)
+RESULTS = ROOT / "results"
+RNG = np.random.default_rng(20260710)
 
 
 def load():
-    X = scipy.io.mmread(os.path.join(SC, "sc_expr.mtx")).tocsr().T.tocsr()  # cells x genes
-    meta = pd.read_csv(os.path.join(SC, "sc_meta.csv"), index_col=0)
+    X = scipy.io.mmread(SC / "sc_expr.mtx").tocsr().T.tocsr()  # cells x genes
+    meta = pd.read_csv(SC / "sc_meta.csv", index_col=0)
     return X, meta
 
 
@@ -32,15 +39,40 @@ def patient_cv_auc(Xs, ys, groups, n_splits=5):
     ug = np.unique(groups)
     n_splits = min(n_splits, len(ug))
     if n_splits < 2:
-        return None, 0
+        return None, 0, np.full(len(ys), np.nan)
     sgk = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=0)
     aucs = []
+    oof = np.full(len(ys), np.nan)
     for tr, te in sgk.split(Xs, ys, groups):
         if ys[te].sum() == 0 or (ys[te] == 0).sum() == 0 or ys[tr].sum() < 5:
             continue
         clf = LogisticRegression(max_iter=200, C=0.5, class_weight="balanced").fit(Xs[tr], ys[tr])
-        aucs.append(roc_auc_score(ys[te], clf.predict_proba(Xs[te])[:, 1]))
-    return (float(np.mean(aucs)) if aucs else None), len(aucs)
+        score = clf.predict_proba(Xs[te])[:, 1]
+        oof[te] = score
+        aucs.append(roc_auc_score(ys[te], score))
+    return (float(np.mean(aucs)) if aucs else None), len(aucs), oof
+
+
+def patient_cluster_summary(y, score, patient, n_boot=20_000):
+    """Summarize held-out discrimination with patients, not cells, as replicates."""
+    per_patient = []
+    for p in np.unique(patient):
+        keep = (patient == p) & np.isfinite(score)
+        if keep.sum() and len(np.unique(y[keep])) == 2:
+            per_patient.append((str(p), float(roc_auc_score(y[keep], score[keep]))))
+    if not per_patient:
+        return dict(patient_mean_auc=None, ci_low=None, ci_high=None,
+                    sign_test_p=None, informative_patients=0, per_patient={})
+    vals = np.asarray([v for _, v in per_patient])
+    take = RNG.integers(0, len(vals), size=(n_boot, len(vals)))
+    means = vals[take].mean(axis=1)
+    wins = int(np.sum(vals > 0.5))
+    losses = int(np.sum(vals < 0.5))
+    pval = float(binomtest(wins, wins + losses, 0.5).pvalue) if wins + losses else 1.0
+    lo, hi = np.quantile(means, [0.025, 0.975])
+    return dict(patient_mean_auc=float(vals.mean()), ci_low=float(lo), ci_high=float(hi),
+                sign_test_p=pval, informative_patients=len(vals),
+                per_patient={p: v for p, v in per_patient})
 
 
 def main():
@@ -51,7 +83,7 @@ def main():
     print(f"cells={X.shape[0]} genes={X.shape[1]}  leukemic={y.sum()} healthy={(y==0).sum()}")
 
     # baseline: UNCONDITIONED (pool all cell types) -> compositional + intrinsic mixed
-    base_auc, _ = patient_cv_auc(X, y, pat)
+    base_auc, _, _ = patient_cv_auc(X, y, pat)
     print(f"\nUNCONDITIONED (all cell types pooled): AUC={base_auc:.3f}  "
           f"<- inflated by composition (leukemic cells are mostly myeloid)")
 
@@ -67,13 +99,17 @@ def main():
         if nh < 20 or nl < 20 or min(np_h, np_l) < 2:
             print(f"{c:16s} {nh:>8} {nl:>7} {'-':>5}  (too few / <2 patients per class)")
             continue
-        auc, folds = patient_cv_auc(Xc, yc, pc)
+        auc, folds, oof = patient_cv_auc(Xc, yc, pc)
+        uncertainty = patient_cluster_summary(yc, oof, pc)
         rows[c] = dict(healthy=nh, leukemic=nl, n_pat=len(set(pc)),
-                       n_pat_healthy=np_h, n_pat_leuk=np_l, auc=auc, folds=folds)
-        print(f"{c:16s} {nh:>8} {nl:>7} {len(set(pc)):>5} {auc:>7.3f} {folds:>6}")
+                       n_pat_healthy=np_h, n_pat_leuk=np_l, auc=auc, folds=folds,
+                       **uncertainty)
+        print(f"{c:16s} {nh:>8} {nl:>7} {len(set(pc)):>5} {auc:>7.3f} {folds:>6}  "
+              f"patient mean={uncertainty['patient_mean_auc']:.3f} "
+              f"[{uncertainty['ci_low']:.3f}, {uncertainty['ci_high']:.3f}]")
 
     out = dict(unconditioned_auc=base_auc, within_celltype=rows)
-    json.dump(out, open(os.path.join(RESULTS, "sc_cellintrinsic.json"), "w"), indent=2)
+    json.dump(out, open(RESULTS / "sc_cellintrinsic.json", "w"), indent=2)
     make_figure(out)
     print("\nsaved results/sc_cellintrinsic.json")
 
@@ -102,7 +138,7 @@ def make_figure(out):
                  "→ the AML program is cell-intrinsic, not just composition", fontsize=10.5)
     ax.grid(axis="x", alpha=0.25)
     fig.tight_layout()
-    fig.savefig(os.path.join(RESULTS, "sc_cellintrinsic.png"), dpi=150)
+    fig.savefig(RESULTS / "sc_cellintrinsic.png", dpi=150)
     print("wrote results/sc_cellintrinsic.png")
 
 

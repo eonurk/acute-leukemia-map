@@ -1,0 +1,17 @@
+{
+  "assay": "gene_expression",
+  "design": "paired mutant-vs-WT pseudobulk within patient and cell type",
+  "min_cells_per_pseudobulk": 20,
+  "celltypes_tested": 7,
+  "patients_per_celltype": {
+    "EP": 5,
+    "MEP": 5,
+    "Mat_Mono": 4,
+    "MkP": 3,
+    "HSPC": 5,
+    "IMP": 3,
+    "NP": 3
+  },
+  "significant_fdr10_total": 0,
+  "significant_bonferroni05_total": 0
+}

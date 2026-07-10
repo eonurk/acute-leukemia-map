@@ -123,6 +123,33 @@
     a.study-step:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
     .model-box { border:1px solid #dfe3e7; border-radius:6px; padding:14px 16px; background:#fafbfc; margin:1em 0; }
     .model-box p { margin:.25em 0; font-size:.9rem; }
+    /* Worked AUC decomposition expressed as expected correct rankings among 1,000
+       carrier/non-carrier comparisons, so the abstract AUC ratio becomes a count. */
+    .auc-example { border-bottom:1px solid var(--rule); border-top:1px solid var(--rule);
+                   font-family:var(--figfont); margin:1.25em 0 1.45em; padding:13px 0 14px; }
+    .auc-example h4 { font-size:.84rem; margin:0 0 3px; }
+    .auc-example .sub { color:var(--muted); font-size:.7rem; margin-bottom:12px; }
+    .pair-steps { align-items:stretch; display:grid; gap:8px; grid-template-columns:1fr 18px 1fr 18px 1fr; }
+    .pair-step { border-top:2px solid var(--c); padding-top:7px; }
+    .pair-step .name { color:var(--muted); display:block; font-size:.64rem; font-weight:700;
+                       letter-spacing:.025em; text-transform:uppercase; }
+    .pair-step .count { color:var(--ink); display:block; font-size:1.38rem; font-weight:700;
+                        letter-spacing:-.02em; line-height:1.05; margin:5px 0 2px; }
+    .pair-step .of { color:var(--muted); display:block; font-size:.62rem; }
+    .pair-step .gain { color:var(--ink); display:block; font-size:.68rem; line-height:1.35; margin-top:7px; }
+    .pair-arrow { align-self:center; color:var(--muted); font-size:1rem; text-align:center; }
+    .pair-split-label { color:var(--ink); font-size:.7rem; font-weight:700; margin:14px 0 5px; }
+    .pair-split { display:flex; height:23px; width:100%; }
+    .pair-split span { align-items:center; color:var(--ink); display:flex; font-size:.64rem;
+                       font-weight:700; justify-content:center; overflow:hidden; white-space:nowrap; }
+    .pair-split .comp { background:var(--grey); width:36.5%; }
+    .pair-split .expr { background:rgba(213,94,0,.52); width:63.5%; }
+    .pair-equation { color:#555; font-family:initial; font-size:.8rem; line-height:1.5; margin-top:7px; }
+    .pair-equation code { font-size:.77rem; }
+    @media (max-width:520px) {
+      .pair-steps { grid-template-columns:1fr; }
+      .pair-arrow { transform:rotate(90deg); }
+    }
     .source-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:1.1em 0 1.35em; }
     .source-card { border-top:2px solid var(--accent); background:#fafbfc; padding:10px 12px; }
     .source-card b { display:block; font-size:.84rem; margin-bottom:3px; }
@@ -134,12 +161,16 @@
     .deconv-note { border-left-color:var(--accent); padding:14px 16px 13px; }
     .deconv-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
     .deconv-head b { font-size:.92rem; }
+    .deconv-status { color:var(--accent); flex:1; font-family:var(--figfont); font-size:.68rem;
+                     font-weight:700; text-align:right; }
     .deconv-head button { appearance:none; border:0; background:transparent; color:var(--muted); cursor:pointer;
                           font-family:var(--figfont); font-size:.72rem; padding:2px 0; }
     .deconv-head button:hover { color:var(--accent); }
     .deconv-head button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     .deconv-flow { display:grid; grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr; align-items:stretch; }
-    .deconv-stage { min-width:0; border-top:1px solid var(--rule); padding-top:8px; }
+    .deconv-stage { min-width:0; border-top:1px solid var(--rule); padding-top:8px; position:relative; }
+    .deconv-stage.is-active { box-shadow:inset 0 2px 0 var(--accent); }
+    .deconv-stage.is-active .k { color:var(--accent); }
     .deconv-stage .k { color:var(--muted); display:block; font-family:var(--figfont); font-size:.64rem;
                        font-weight:700; letter-spacing:.035em; text-transform:uppercase; }
     .deconv-stage strong { display:block; font-size:.78rem; margin:2px 0 8px; }
@@ -185,29 +216,27 @@
     .deconv-sum { color:var(--muted); font-family:var(--figfont); font-size:.6rem; text-align:right; }
     .deconv-takeaway { border-top:1px solid var(--rule); color:#555; font-size:.76rem; line-height:1.42;
                        margin-top:12px; padding-top:9px; }
-    .deconv-infographic.is-playing .d-cell { animation:cell-pool .75s ease-in-out .1s 2 alternate; }
-    .deconv-infographic.is-playing .bulk-profile i { animation:bar-rise .55s ease-out .9s both; }
-    .deconv-infographic.is-playing .ref-scan { animation:scan-reference 1.05s ease-in-out 1.55s both; }
-    .deconv-infographic.is-playing .weight-fill { animation:weight-resolve .65s ease-out 2.55s both; }
-    .deconv-infographic.is-playing .deconv-arrow { animation:arrow-pulse .45s ease-out both; }
-    .deconv-infographic.is-playing .deconv-arrow.a2 { animation-delay:1.2s; }
-    .deconv-infographic.is-playing .deconv-arrow.a3 { animation-delay:2.25s; }
-    @keyframes cell-pool { to { transform:translate(var(--tx),var(--ty)); } }
-    @keyframes bar-rise { from { transform:scaleY(.08); opacity:.25; } to { transform:scaleY(1); opacity:.82; } }
-    @keyframes scan-reference { from { transform:translateX(0); } to { transform:translateX(82px); } }
+    .deconv-infographic.run-cells .d-cell { animation:cell-pool .9s ease-in-out 2 alternate; }
+    .deconv-infographic.run-bulk .bulk-profile i { animation:bar-rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    .deconv-infographic.run-reference .ref-scan { animation:scan-reference 1.35s ease-in-out both; }
+    .deconv-infographic.run-weights .weight-fill { animation:weight-resolve 1.05s cubic-bezier(.2,.8,.2,1) both; }
+    .deconv-infographic.run-bulk .deconv-arrow.a1,
+    .deconv-infographic.run-reference .deconv-arrow.a2,
+    .deconv-infographic.run-weights .deconv-arrow.a3 { animation:arrow-pulse .75s ease-out both; }
+    @keyframes cell-pool { to { transform:translate(var(--tx),var(--ty)) scale(.72); } }
+    @keyframes bar-rise { from { transform:scaleY(.03); opacity:.18; } to { transform:scaleY(1); opacity:.9; } }
+    @keyframes scan-reference { 0% { opacity:.08; transform:translateX(0); }
+                                50% { opacity:.8; } 100% { opacity:.12; transform:translateX(82px); } }
     @keyframes weight-resolve { from { transform:scaleX(0); } to { transform:scaleX(1); } }
-    @keyframes arrow-pulse { 50% { color:var(--accent); transform:translate(3px,-4px); } }
-    @media (max-width:700px) {
-      .deconv-flow { grid-template-columns:1fr 18px 1fr; row-gap:14px; }
-      .deconv-arrow:nth-of-type(4) { display:none; }
-    }
+    @keyframes arrow-pulse { 50% { color:var(--accent); font-size:1.5rem; transform:translate(5px,-4px); } }
     @media (max-width:440px) {
       .deconv-flow { grid-template-columns:1fr; }
       .deconv-arrow { display:none; }
-      .deconv-viz { height:80px; }
+      .deconv-stage { margin-bottom:11px; }
+      .deconv-viz { height:80px; max-width:180px; }
     }
     @media (prefers-reduced-motion:reduce) {
-      .deconv-infographic * { animation:none !important; }
+      .deconv-infographic:not(.manual-motion) * { animation:none !important; transition:none !important; }
     }
     .ref-list { font-size:.79rem; line-height:1.45; color:#555; margin-top:1.1em; }
     .ref-list ol { padding-left:1.5em; } .ref-list li { margin:.45em 0; }
@@ -251,7 +280,7 @@
   <p><b>Question 2.</b> Is the transcriptomic signal of each molecular subtype primarily explained by its
   differentiation-state composition, or does expression retain subtype information after composition is
   accounted for?</p>
-  <p>We use the remaining expression signal as an operational measure of a cell-intrinsic component. This
+  <p>We use the remaining expression signal as an operational measure of expression beyond composition. This
   distinction is based on held-out prediction and is interpreted at the subtype level.</p>
 
   <nav class="study-flow" aria-label="Analysis overview">
@@ -275,7 +304,7 @@
     <a class="study-step ask" href="#part-4">
       <div class="n">Part 4</div><b>Split the signal</b>
       <div class="metric"><span class="split" aria-hidden="true"><i class="c"></i><i class="i"></i></span>
-      <span class="u">composition vs cell-intrinsic</span></div>
+      <span class="u">composition vs added expression</span></div>
       <span class="d">Once we know where a lesion sits, does its expression still identify it? The grey and
       colour above carry that split through every figure below.</span>
     </a>
@@ -316,9 +345,10 @@
 
   <h2 class="act" id="part-2"><span class="actnum">Part 2</span>Selection of the deconvolution method</h2>
   <div class="method-note deconv-note">
-    <div class="deconv-infographic" id="deconvInfographic" role="img"
+    <div class="deconv-infographic" id="deconvInfographic" role="group"
          aria-label="Deconvolution infographic: mixed cells become one bulk expression profile, which is compared with 35 normal reference states to estimate 35 mixture weights that add to one.">
       <div class="deconv-head"><b>What deconvolution does</b>
+        <span class="deconv-status" id="deconvStatus" aria-live="polite">Ready</span>
         <button type="button" id="deconvReplay" aria-label="Replay the motion within the deconvolution infographic">↻ Replay</button>
       </div>
       <div class="deconv-flow">
@@ -539,7 +569,7 @@
   the map above shows this directly: the lesion means summarise a distribution rather than a stereotyped
   differentiation state.</p>
 
-  <h2 class="act" id="part-4"><span class="actnum">Part 4</span>Compositional versus cell-intrinsic subtype signal</h2>
+  <h2 class="act" id="part-4"><span class="actnum">Part 4</span>Composition versus expression beyond composition</h2>
   <p>We next quantified whether differentiation-state composition was sufficient to identify each lesion.
   Each lesion was evaluated against other samples from the same disease group (AML, B-ALL or T-ALL). We
   compared two held-out binary classification models:</p>
@@ -557,19 +587,53 @@
   not used for filtering, discretisation, or gene selection. Thus, the 15-gene cap is a common, deliberately
   small RNA-measurement budget used to compare aberrations fairly; it is not a biologically curated gene list.
   AML was evaluated by leaving out one cohort at a time; ALL was evaluated with five-fold cross-validation.
-  We refer to the signal captured by the first model
-  as <b>compositional</b>. We refer to the additional
-  signal contributed by expression in the second model as the <b>cell-intrinsic component</b>, because it
-  remains after conditioning on the estimated state composition. Operationally,</p>
+  We call the signal captured by the first model <b>compositional</b>. The gain from adding genes is more
+  precisely an <b>expression-beyond-composition component</b>. We abbreviate it as “cell-intrinsic” in the
+  figure, but this is an operational prediction label: it does not prove that the signal arose within a
+  particular malignant cell type. We divide the combined model's above-chance AUC into the part already
+  reached by composition and the remaining increment reached after expression is added. Here AUC has a
+  concrete interpretation: if we randomly choose one carrier and one non-carrier, it is the probability
+  that the model gives the carrier the higher score. An AUC of 0.50 is chance; 0.80 means the carrier ranks
+  higher in 80% of such pairs.</p>
   <d-math display>
-    \text{cell-intrinsic fraction} \;=\; 1 - \frac{\mathrm{AUC}_{\text{comp}} - 0.5}{\mathrm{AUC}_{\text{comp+expr}} - 0.5}.
+    \text{expression-beyond-composition share} \;=\; 1 - \frac{\mathrm{AUC}_{\text{comp}} - 0.5}{\mathrm{AUC}_{\text{comp+expr}} - 0.5}.
   </d-math>
-  <p>A value near 0 indicates a predominantly compositional subtype signal; a value near 1 indicates that
-  expression beyond composition contributes most of the held-out detectability. This is an AUC-based
-  operational definition, not a biological variance decomposition or direct single-cell measurement.</p>
+
+  <div class="auc-example" role="img" aria-label="Concrete SF3B1 example. Imagine 1,000 comparisons, each containing one carrier and one non-carrier. Chance ranks the carrier higher 500 times. The composition model does so 605 times, gaining 105 correct rankings above chance. Adding expression raises this to 788, adding another 183. Of the total 288 rankings gained above chance, 183 or 64 percent appear after expression is added.">
+    <h4>SF3B1 example: imagine 1,000 carrier–non-carrier comparisons</h4>
+    <div class="sub">For each comparison, the model succeeds if it assigns the higher SF3B1 score to the actual carrier. The counts below are the AUCs translated into expected counts out of 1,000—not 1,000 additional observed patients.</div>
+    <div class="pair-steps">
+      <div class="pair-step" style="--c:var(--muted)">
+        <span class="name">Random guessing</span><span class="count">500</span><span class="of">correct rankings out of 1,000</span>
+        <span class="gain">The chance baseline.</span>
+      </div>
+      <div class="pair-arrow" aria-hidden="true">→</div>
+      <div class="pair-step" style="--c:var(--grey)">
+        <span class="name">Composition only</span><span class="count">605</span><span class="of">correct rankings out of 1,000</span>
+        <span class="gain"><b>105 more</b> than chance.</span>
+      </div>
+      <div class="pair-arrow" aria-hidden="true">→</div>
+      <div class="pair-step" style="--c:var(--mut)">
+        <span class="name">Composition + genes</span><span class="count">788</span><span class="of">correct rankings out of 1,000</span>
+        <span class="gain"><b>183 more</b> after genes are added.</span>
+      </div>
+    </div>
+    <div class="pair-split-label">The combined model gains 288 correct rankings above chance:</div>
+    <div class="pair-split" aria-hidden="true"><span class="comp">105 from composition</span><span class="expr">183 added with genes</span></div>
+    <div class="pair-equation"><code>105 + 183 = 288</code> total rankings above chance. The expression share is
+      <code>183 / 288 = 64%</code>. For comparison, only 5% of PML-RARA's above-chance rankings are added by
+      genes because composition already identifies it very well.</div>
+  </div>
+
+  <p><b>What is actually true?</b> The 64% statement means only that expression supplied 64% of SF3B1's
+  above-chance held-out AUC under these two models. It does <i>not</i> mean that 64% of SF3B1 biology,
+  transcriptional variance, malignant cells, or causal effect is cell-intrinsic. A value near 0 therefore
+  means composition already achieves almost all of the combined model's discrimination; a value near 1 means
+  composition achieves little of it. This is a predictive comparison, not a biological variance
+  decomposition or direct single-cell measurement.</p>
   <p><b>Read the ratio with its denominator in view.</b> Composition's above-chance signal sits in the
-  numerator, so a lesion that composition simply fails to detect scores as cell-intrinsic even when
-  expression adds only a modest absolute gain. Across the interpretable lesions the intrinsic fraction
+  numerator, so a lesion that composition simply fails to detect receives a high expression share even when
+  expression adds only a modest absolute gain. Across the interpretable lesions the expression share
   correlates −0.74 with the composition AUC. It is not merely an inverted restatement of that AUC — it
   tracks the absolute gain contributed by expression at +0.85 — but the two readings come apart, and panel B
   below is what tells them apart, because it prints both AUCs rather than their ratio.</p>
@@ -579,7 +643,7 @@
       <div class="ci-controls">
         <label for="ciSort">Order</label>
         <select id="ciSort">
-          <option value="intr">cell-intrinsic fraction</option>
+          <option value="intr">expression-beyond-composition share</option>
           <option value="comp">composition AUC</option>
           <option value="both">composition + expression AUC</option>
           <option value="n">carriers (n)</option>
@@ -602,12 +666,12 @@
       </div>
       <div class="lgd" id="ciLegend"></div>
       <div class="readout" id="ciReadout"></div>
-      <figcaption><b>Compositional versus cell-intrinsic signal across lesions.</b> Every lesion, ordered
-      by cell-intrinsic fraction. Panel A is the mean estimated differentiation-state composition,
+      <figcaption><b>Composition versus expression beyond composition across lesions.</b> Every lesion,
+      ordered by the expression-beyond-composition share. Panel A is the mean estimated differentiation-state composition,
       collapsed to six lineage groups. Panel B gives the held-out AUC of the composition model (open
       circle) and of the composition + expression model (filled circle); the segment between them is the
       gain contributed by expression. Panel C splits the above-chance detectability (AUC − 0.5) into its
-      compositional (grey) and cell-intrinsic (color) shares. Label color denotes lesion class. Hover a row
+      compositional (grey) and added-expression (color) shares. Label color denotes lesion class. Hover a row
       for its estimates; click to pin it. Seven lesions are hidden by default and revealed by the checkbox:
       for these the AUC ratio is a clamp rather than an estimate, either because expression did not improve
       the held-out AUC, because composition alone was already at chance, or because fewer than ten samples
@@ -644,11 +708,11 @@
   <p><b>Question 2, answered.</b> Across the 27 lesions whose estimates are interpretable, composition and
   expression divide the work unevenly, and the division is orderly. At one end, the fusion-defined entities
   are almost entirely compositional: CEBPA 2%, PML-RARA 5%, RUNX1-RUNX1T1 8% and CBFB-MYH11 13%
-  cell-intrinsic, each already identified with held-out AUC 0.93–0.96 from the 35 state fractions alone.
+  expression-beyond-composition, each already identified with held-out AUC 0.93–0.96 from the 35 state fractions alone.
   Knowing where these tumours sit on the normal hierarchy is very nearly knowing which lesion they carry.
   At the other end, STAG2 (67%), SF3B1 (64%) and U2AF1 (59%) begin near chance under composition and take
-  most of their detectability from expression: these lesions reprogram cells in place rather than relocate
-  them along the hierarchy. The same split appears inside the lymphoid diseases, with ETV6-RUNX1 at 11%
+  most of their detectability from expression. This pattern is consistent with, but does not prove, a
+  within-state transcriptional effect. The same split appears inside the lymphoid diseases, with ETV6-RUNX1 at 11%
   and iAMP21 at 66%.</p>
 
   <p><b>What is robust, and what is not.</b> The ordering is the result; the percentages are not. Each
@@ -659,14 +723,13 @@
   position: SRSF2, a splicing factor, sits at 30% and therefore nearer the compositional end than several
   cytogenetic lesions. Splicing and chromatin lesions are not, as a class, expression-dominated.</p>
 
-  <p><b>What would settle it.</b> The cell-intrinsic fraction defined here is a statement about held-out
+  <p><b>What would settle it.</b> The expression-beyond-composition share defined here is a statement about held-out
   predictability, not about single cells. Three measurements would convert it into one: genotype-resolved
   single-cell data, in which a lesion's carriers and non-carriers can be compared within a cell type rather
   than across a bulk cohort; deconvolution scored against pseudobulk mixed at known proportions rather than
   against a projected single-cell census; and the measured blast percentage already recorded for much of this
-  cohort, used as an external anchor on the composition axis. Until then, this article establishes that the
-  compositional–intrinsic distinction is a real and reproducible ordering of lesions, and that it is not yet
-  a quantity.</p>
+  cohort, used as an external anchor on the composition axis. Until then, the result is an ordering of
+  lesions by held-out predictive contribution, not a measured biological fraction.</p>
 
   <h3>Scope and limitations</h3>
   <p><b>The thymic negative control does not pass.</b> The 16 matched specimens are AML, so any weight they
@@ -687,9 +750,9 @@
   would bias the census we score against. The benchmark also contains only AML, and therefore says nothing
   directly about B-ALL or T-ALL composition accuracy.</p>
   <p><b>The intrinsic fraction is a ratio, and ratios have denominators.</b> Because composition's
-  above-chance signal sits in the numerator, a lesion that composition simply cannot detect will score as
-  cell-intrinsic even when expression adds a modest absolute gain. Across the interpretable lesions the
-  intrinsic fraction correlates −0.74 with the composition AUC, and the lesions at the cell-intrinsic end are
+  above-chance signal sits in the numerator, a lesion that composition simply cannot detect will receive a
+  high expression share even when expression adds a modest absolute gain. Across the interpretable lesions the
+  expression share correlates −0.74 with the composition AUC, and the lesions at the expression-dominated end are
   also the least detectable overall (total AUC 0.77–0.85, against 0.95–1.00 for the fusions). It is not
   merely an artefact — the fraction tracks the absolute expression gain at +0.85 — but panel B, which prints
   both AUCs, is what separates "expression is powerful here" from "composition is useless here." Estimates
@@ -817,20 +880,44 @@
 
   // ---- Section 2: motion occurs inside the persistent deconvolution infographic ---
   (function(){
-    const graphic=document.getElementById("deconvInfographic"), replay=document.getElementById("deconvReplay");
-    if(!graphic || !replay) return;
-    const play=()=>{
-      graphic.classList.remove("is-playing");
-      void graphic.offsetWidth;
-      graphic.classList.add("is-playing");
+    const graphic=document.getElementById("deconvInfographic"), replay=document.getElementById("deconvReplay"),
+          status=document.getElementById("deconvStatus"), stages=[...document.querySelectorAll("#deconvInfographic .deconv-stage")];
+    if(!graphic || !replay || !status || stages.length!==4) return;
+    const runClasses=["run-cells","run-bulk","run-reference","run-weights"];
+    const messages=["1 · Cells pool","2 · Bulk profile forms","3 · Reference is searched","4 · Weights resolve"];
+    let timers=[];
+    const clear=()=>{
+      timers.forEach(clearTimeout); timers=[];
+      graphic.classList.remove(...runClasses,"manual-motion");
+      stages.forEach(s=>s.classList.remove("is-active"));
     };
-    replay.addEventListener("click",play);
+    const step=i=>{
+      stages.forEach((s,j)=>s.classList.toggle("is-active",i===j));
+      graphic.classList.add(runClasses[i]);
+      status.textContent=messages[i];
+    };
+    const play=(manual=false)=>{
+      clear();
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches && !manual){
+        status.textContent="Press Replay to animate";
+        return;
+      }
+      if(manual) graphic.classList.add("manual-motion");
+      void graphic.offsetWidth;
+      step(0);
+      [1250,2600,4100].forEach((delay,i)=>timers.push(setTimeout(()=>step(i+1),delay)));
+      timers.push(setTimeout(()=>{
+        stages.forEach(s=>s.classList.remove("is-active"));
+        status.textContent="35 weights · sum = 1";
+      },5450));
+    };
+    replay.addEventListener("click",()=>play(true));
     if("IntersectionObserver" in window){
       const observer=new IntersectionObserver(entries=>{
-        if(entries.some(e=>e.isIntersecting)){ play(); observer.disconnect(); }
+        if(entries.some(e=>e.isIntersecting)){ play(false); observer.disconnect(); }
       },{threshold:.35});
       observer.observe(graphic);
-    } else play();
+    } else play(false);
   })();
 
   // ---- Section 4: composition vs cell-intrinsic, every lesion on one canvas ---
@@ -850,9 +937,9 @@
       .filter(l => (cbFlag.checked || !l.note) && (!selTier.value || l.tier===selTier.value))
       .slice().sort((a,b) => KEY[selSort.value](a) - KEY[selSort.value](b));
     const dominant = l => l.comp.indexOf(Math.max(...l.comp));
-    const verdict = i => i<.2 ? "predominantly <b>compositional</b> in held-out subtype detection."
-      : i<.45 ? "mostly compositional, with a measurable cell-intrinsic component."
-      : "substantially <b>cell-intrinsic</b> by the operational AUC definition.";
+    const verdict = i => i<.2 ? "Composition supplies almost all of the combined model's above-chance AUC."
+      : i<.45 ? "Composition supplies most of the above-chance AUC, with a measurable expression increment."
+      : "Added expression supplies most of the combined model's above-chance AUC.";
 
     function draw(){
       const rows=view(), rowH=19, padT=42, padB=46;
@@ -869,7 +956,7 @@
       ["a  COMPOSITION","b  HELD-OUT AUC","c  DECOMPOSITION"].forEach((t,i)=>
         FIG.text(ctx,t,[cx0,ax0,dx0][i],padT-26,{size:7.6,bold:true}));
       [["mean lineage fraction",cx0],["composition → + expression",ax0],
-       ["grey composition, color cell-intrinsic",dx0]].forEach(([t,x])=>
+       ["grey composition, color added expression",dx0]].forEach(([t,x])=>
         FIG.text(ctx,t,x,padT-14,{size:6.6,color:FIG.MUTED}));
 
       // AUC gridlines, with chance marked
@@ -920,13 +1007,13 @@
     function label(l){
       const col=FIG.TIER[l.tier];
       return "<b style='color:"+col+"'>"+l.name+"</b> (n="+l.n+") &nbsp;·&nbsp; dominant lineage <b>"
-        +LINN[dominant(l)]+"</b> &nbsp;·&nbsp; <b>"+Math.round(l.intrinsic*100)+"% cell-intrinsic</b>"
+        +LINN[dominant(l)]+"</b> &nbsp;·&nbsp; <b>"+Math.round(l.intrinsic*100)+"% expression share</b>"
         +" &nbsp;·&nbsp; composition AUC "+l.auc_comp.toFixed(2)+" → +expression "+l.auc_both.toFixed(2)
         +"<br><span style='color:#555'>"+(l.note ? "† Not interpretable here: "+l.note+"." : verdict(l.intrinsic))+"</span>";
     }
     const at = y => (bands.find(b=>y>=b.y0 && y<b.y1)||{}).l;
     FIG.tooltip(cv, tip, (x,y)=>{ const l=at(y);
-      return l ? "<b>"+l.name+"</b> · "+Math.round(l.intrinsic*100)+"% cell-intrinsic" : null; });
+      return l ? "<b>"+l.name+"</b> · "+Math.round(l.intrinsic*100)+"% expression-beyond-composition share" : null; });
     cv.addEventListener("click", e=>{
       const l=at(e.clientY - cv.getBoundingClientRect().top);
       if(l){ pinned=l.name; read.innerHTML=label(l); draw(); }

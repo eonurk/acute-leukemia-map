@@ -22,12 +22,13 @@ from matplotlib.patches import Patch
 HERE = Path(__file__).resolve().parent
 MAP = HERE.parent
 ROOT = MAP.parent
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "src"))
 import natfig as NF  # noqa: E402
+from merged35 import THETA_DIR  # noqa: E402
 
 NF.apply()
 
-WD = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/merged_native")
 STATE_ORDER = [
     ("HSC", "primitive"), ("MPP-MkEry", "primitive"), ("MPP-MyLy", "primitive"),
     ("LMPP", "primitive"), ("MLP", "primitive"), ("CLP", "primitive"), ("Cycling-Prog", "primitive"),
@@ -45,7 +46,7 @@ LIN_BOUNDS = [i for i in range(1, len(STATE_LIN)) if STATE_LIN[i] != STATE_LIN[i
 
 
 def load():
-    theta = pd.read_csv(WD / "instaprism" / "instaprism_theta_merged.csv", index_col=0)
+    theta = pd.read_csv(THETA_DIR / "instaprism_theta_merged.csv", index_col=0)
     theta = theta[STATES].astype(float)
     theta = theta.div(theta.sum(1), axis=0)
     rows = pd.read_csv(HERE / "method_comparison" / "aberration_rows.csv")
