@@ -33,9 +33,13 @@ window.FIG = (function(){
     ctx.clearRect(0, 0, w, height);
     return {ctx, w, h: height};
   }
+  // Every canvas label is authored at its matplotlib point size and scaled here, so the
+  // figures keep one typographic ratio. Call sites that hardcode a matching pixel offset
+  // (line heights, label gutters) must scale it by TSCALE too.
+  const TSCALE = 1.25;
   function text(ctx, s, x, y, {size=8, color=INK, align="left", base="middle", rot=0, bold=false}={}){
     ctx.save(); ctx.translate(x, y); if(rot) ctx.rotate(rot * Math.PI/180);
-    ctx.font = (bold?"bold ":"") + size + "px " + FONT;
+    ctx.font = (bold?"bold ":"") + (size * TSCALE) + "px " + FONT;
     ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = base;
     ctx.fillText(s, 0, 0); ctx.restore();
   }
@@ -98,6 +102,6 @@ window.FIG = (function(){
     for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sab+=da*db; sa+=da*da; sb+=db*db; }
     return (sa>0 && sb>0) ? sab/Math.sqrt(sa*sb) : NaN;
   };
-  return {FONT, INK, MUTED, GRID, METHOD, LINEAGE, TIER, SEQ, DIV,
+  return {FONT, INK, MUTED, GRID, METHOD, LINEAGE, TIER, SEQ, DIV, TSCALE,
           seq, div, ramp, fit, text, marker, vcolorbar, hcolorbar, tooltip, responsive, observe, pearson};
 })();

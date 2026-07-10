@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -16 732 240" width="732" height="240"
+     font-family="Arial, Helvetica, sans-serif">
+  <rect x="-14" y="-16" width="732" height="240" fill="#ffffff"/>
+        <g>
+          <text font-size="11" font-weight="700" fill="#222222" letter-spacing="0.2" x="2.0" y="12">ONE BULK TRANSCRIPTOME</text>
+          <g>
+            <rect fill="#9AA3AA" x="2.0" y="26.5" width="12.9" height="27.5" rx="1"/>
+            <rect fill="#9AA3AA" x="17.9" y="21.5" width="12.9" height="32.5" rx="1"/>
+            <rect fill="#9AA3AA" x="33.8" y="29.5" width="12.9" height="24.5" rx="1"/>
+            <rect fill="#9AA3AA" x="49.7" y="37.8" width="12.9" height="16.2" rx="1"/>
+            <rect fill="#9AA3AA" x="65.6" y="29.5" width="12.9" height="24.5" rx="1"/>
+            <rect fill="#9AA3AA" x="81.5" y="30.3" width="12.9" height="23.7" rx="1"/>
+            <rect fill="#9AA3AA" x="97.5" y="40.2" width="12.9" height="13.8" rx="1"/>
+            <rect fill="#9AA3AA" x="113.4" y="39.3" width="12.9" height="14.7" rx="1"/>
+            <rect fill="#9AA3AA" x="129.3" y="26.7" width="12.9" height="27.3" rx="1"/>
+            <rect fill="#9AA3AA" x="145.2" y="27.5" width="12.9" height="26.5" rx="1"/>
+            <rect fill="#9AA3AA" x="161.1" y="34.6" width="12.9" height="19.4" rx="1"/>
+            <rect fill="#9AA3AA" x="177.0" y="28.1" width="12.9" height="25.9" rx="1"/>
+            <rect fill="#9AA3AA" x="192.9" y="21.3" width="12.9" height="32.7" rx="1"/>
+            <rect fill="#9AA3AA" x="208.8" y="30.1" width="12.9" height="23.9" rx="1"/>
+            <rect fill="#9AA3AA" x="224.7" y="39.3" width="12.9" height="14.7" rx="1"/>
+            <rect fill="#9AA3AA" x="240.6" y="31.6" width="12.9" height="22.4" rx="1"/>
+            <rect fill="#9AA3AA" x="256.5" y="30.4" width="12.9" height="23.6" rx="1"/>
+            <rect fill="#9AA3AA" x="272.5" y="38.7" width="12.9" height="15.3" rx="1"/>
+            <rect fill="#9AA3AA" x="288.4" y="39.6" width="12.9" height="14.4" rx="1"/>
+            <rect fill="#9AA3AA" x="304.3" y="25.2" width="12.9" height="28.8" rx="1"/>
+            <rect fill="#9AA3AA" x="320.2" y="26.4" width="12.9" height="27.6" rx="1"/>
+            <rect fill="#9AA3AA" x="336.1" y="32.5" width="12.9" height="21.5" rx="1"/>
+            <rect fill="#9AA3AA" x="352.0" y="30.5" width="12.9" height="23.5" rx="1"/>
+            <rect fill="#9AA3AA" x="367.9" y="20.8" width="12.9" height="33.2" rx="1"/>
+            <rect fill="#9AA3AA" x="383.8" y="32.1" width="12.9" height="21.9" rx="1"/>
+            <rect fill="#9AA3AA" x="399.7" y="38.8" width="12.9" height="15.2" rx="1"/>
+            <rect fill="#9AA3AA" x="415.6" y="35.4" width="12.9" height="18.6" rx="1"/>
+            <rect fill="#9AA3AA" x="431.5" y="27.8" width="12.9" height="26.2" rx="1"/>
+            <rect fill="#9AA3AA" x="447.5" y="39.5" width="12.9" height="14.5" rx="1"/>
+            <rect fill="#9AA3AA" x="463.4" y="36.4" width="12.9" height="17.6" rx="1"/>
+            <rect fill="#9AA3AA" x="479.3" y="27.3" width="12.9" height="26.7" rx="1"/>
+            <rect fill="#9AA3AA" x="495.2" y="21.7" width="12.9" height="32.3" rx="1"/>
+            <rect fill="#9AA3AA" x="511.1" y="34.8" width="12.9" height="19.2" rx="1"/>
+            <rect fill="#9AA3AA" x="527.0" y="28.8" width="12.9" height="25.2" rx="1"/>
+            <rect fill="#9AA3AA" x="542.9" y="25.5" width="12.9" height="28.5" rx="1"/>
+            <rect fill="#9AA3AA" x="558.8" y="29.0" width="12.9" height="25.0" rx="1"/>
+            <rect fill="#9AA3AA" x="574.7" y="43.5" width="12.9" height="10.5" rx="1"/>
+            <rect fill="#9AA3AA" x="590.6" y="33.1" width="12.9" height="20.9" rx="1"/>
+            <rect fill="#9AA3AA" x="606.5" y="31.0" width="12.9" height="23.0" rx="1"/>
+            <rect fill="#9AA3AA" x="622.5" y="33.6" width="12.9" height="20.4" rx="1"/>
+            <rect fill="#9AA3AA" x="638.4" y="39.6" width="12.9" height="14.4" rx="1"/>
+            <rect fill="#9AA3AA" x="654.3" y="22.8" width="12.9" height="31.2" rx="1"/>
+            <rect fill="#9AA3AA" x="670.2" y="24.6" width="12.9" height="29.4" rx="1"/>
+            <rect fill="#9AA3AA" x="686.1" y="30.0" width="12.9" height="24.0" rx="1"/>
+          </g>
+          <text font-size="10" fill="#8A8A8A" x="2.0" y="68">expression across genes · the cells that produced it are averaged away</text>
+        </g>
+
+        <path fill="none" stroke="#8A8A8A" stroke-width="1.5" d="M352 80 v14 M346 89 l6 6 l6 -6"/>
+        <text font-size="10" fill="#8A8A8A" x="372" y="94">what makes its subtype recognisable?</text>
+
+        <g>
+          <text font-size="11" font-weight="700" fill="#222222" letter-spacing="0.2" x="2.0" y="116">TWO SOURCES OF SUBTYPE SIGNAL</text>
+          <g>
+            <g>
+              <rect fill="#B8B8B8" x="2.0" y="126" width="448.0" height="30"/>
+              <rect fill="#D55E00" x="450.0" y="126" width="252.0" height="30"/>
+              <g stroke="#ffffff" stroke-width="1" opacity="0.5">
+                <line x1="14.8" y1="126" x2="14.8" y2="156"/>
+                <line x1="27.6" y1="126" x2="27.6" y2="156"/>
+                <line x1="40.4" y1="126" x2="40.4" y2="156"/>
+                <line x1="53.2" y1="126" x2="53.2" y2="156"/>
+                <line x1="66.0" y1="126" x2="66.0" y2="156"/>
+                <line x1="78.8" y1="126" x2="78.8" y2="156"/>
+                <line x1="91.6" y1="126" x2="91.6" y2="156"/>
+                <line x1="104.4" y1="126" x2="104.4" y2="156"/>
+                <line x1="117.2" y1="126" x2="117.2" y2="156"/>
+                <line x1="130.0" y1="126" x2="130.0" y2="156"/>
+                <line x1="142.8" y1="126" x2="142.8" y2="156"/>
+                <line x1="155.6" y1="126" x2="155.6" y2="156"/>
+                <line x1="168.4" y1="126" x2="168.4" y2="156"/>
+                <line x1="181.2" y1="126" x2="181.2" y2="156"/>
+                <line x1="194.0" y1="126" x2="194.0" y2="156"/>
+                <line x1="206.8" y1="126" x2="206.8" y2="156"/>
+                <line x1="219.6" y1="126" x2="219.6" y2="156"/>
+                <line x1="232.4" y1="126" x2="232.4" y2="156"/>
+                <line x1="245.2" y1="126" x2="245.2" y2="156"/>
+                <line x1="258.0" y1="126" x2="258.0" y2="156"/>
+                <line x1="270.8" y1="126" x2="270.8" y2="156"/>
+                <line x1="283.6" y1="126" x2="283.6" y2="156"/>
+                <line x1="296.4" y1="126" x2="296.4" y2="156"/>
+                <line x1="309.2" y1="126" x2="309.2" y2="156"/>
+                <line x1="322.0" y1="126" x2="322.0" y2="156"/>
+                <line x1="334.8" y1="126" x2="334.8" y2="156"/>
+                <line x1="347.6" y1="126" x2="347.6" y2="156"/>
+                <line x1="360.4" y1="126" x2="360.4" y2="156"/>
+                <line x1="373.2" y1="126" x2="373.2" y2="156"/>
+                <line x1="386.0" y1="126" x2="386.0" y2="156"/>
+                <line x1="398.8" y1="126" x2="398.8" y2="156"/>
+                <line x1="411.6" y1="126" x2="411.6" y2="156"/>
+                <line x1="424.4" y1="126" x2="424.4" y2="156"/>
+                <line x1="437.2" y1="126" x2="437.2" y2="156"/>
+              </g>
+            </g>
+          </g>
+          <path fill="none" stroke="#E6E6E6" stroke-width="1" d="M2.0 162 v6 H450.0 v-6"/>
+          <path fill="none" stroke="#E6E6E6" stroke-width="1" d="M450.0 162 v6 H702.0 v-6"/>
+          <text font-size="11" fill="#222222" x="226.0" y="182" text-anchor="middle">explained by composition</text>
+          <text font-size="10" fill="#8A8A8A" x="226.0" y="195" text-anchor="middle">where the tumour sits on 35 differentiation states</text>
+          <text font-size="11" fill="#222222" x="576.0" y="182" text-anchor="middle">beyond composition</text>
+          <text font-size="10" fill="#8A8A8A" x="576.0" y="195" text-anchor="middle">expression the states do not account for</text>
+        </g>
+      </svg>

@@ -2,7 +2,7 @@
 
 ## → Read the article: **[eonurk.github.io/acute-leukemia-map](https://eonurk.github.io/acute-leukemia-map/)**
 
-[![the differentiation-state map](distill_writeup/figures/figure_skew_heatmap_merged.png)](https://eonurk.github.io/acute-leukemia-map/)
+[![Bulk RNA-seq averages a tumour's cells together. Some of a subtype's signal is explained by the mix of differentiation states the cells occupy; the rest is expression beyond that composition.](distill_writeup/figures/figure_premise.svg)](https://eonurk.github.io/acute-leukemia-map/)
 
 A Distill-style write-up with interactive figures, every panel downloadable as the CSV it was drawn
 from. Source in [`distill_writeup/`](distill_writeup/); it is what GitHub Pages serves, and everything

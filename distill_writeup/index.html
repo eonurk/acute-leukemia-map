@@ -1384,9 +1384,9 @@
     function draw(){
       const scope=res.value, lin=D.lineages[scope], names=D.axes[scope], N=D.samples.length;
       const W=Math.max(cv.parentNode.clientWidth,640);
-      const cols=Math.max(4,Math.min(8,Math.floor(W/112))), rows=Math.ceil(N/cols);
+      const cols=Math.max(2,Math.min(4,Math.floor(W/150))), rows=Math.ceil(N/cols);
       const axL=20, axB=13, titleH=11, cellW=W/cols;
-      const side=Math.min(cellW-axL-7, 112), cellH=titleH+side+axB+7;
+      const side=Math.min(cellW-axL-7, 170), cellH=titleH+side+axB+7;
       const legendH=34, xlabH=13;
       const {ctx}=FIG.fit(cv, legendH+rows*cellH+xlabH, 640);
       pts.length=0;
@@ -1398,6 +1398,7 @@
         ctx.beginPath(); ctx.moveTo(lx,9); ctx.lineTo(lx+16,9); ctx.stroke();
         FIG.marker(ctx,"o",lx+8,9,4,FIG.METHOD[m]);
         FIG.text(ctx,m,lx+21,9,{color:FIG.METHOD[m],bold:true,size:8.5});
+        ctx.font="bold "+(8.5*FIG.TSCALE)+"px "+FIG.FONT;
         lx+=ctx.measureText(m).width+39;
       });
       FIG.text(ctx,"line: least-squares fit · labels: r · slope",lx+2,9,{color:FIG.MUTED,size:7.5});
@@ -1406,6 +1407,7 @@
         FIG.marker(ctx,MARK[g],lx+5,24,3.6,"#ffffff");
         ctx.strokeStyle=FIG.INK; ctx.lineWidth=.7; ctx.stroke();
         FIG.text(ctx,g,lx+12,24,{color:FIG.INK,size:7.5});
+        ctx.font=(7.5*FIG.TSCALE)+"px "+FIG.FONT;
         lx+=ctx.measureText(g).width+26;
       });
 
@@ -1452,12 +1454,13 @@
           const r=D.r[scope][m][i], f=ols(truth,D.pred[scope][m][i]);
           return {col:FIG.METHOD[m], s:(isFinite(r)?r.toFixed(2):"n/a")+(f?"  ·  "+f.b.toFixed(2):"")};
         });
-        ctx.font="bold 7px "+FIG.FONT;
+        const lh=8.5*FIG.TSCALE;
+        ctx.font="bold "+(7*FIG.TSCALE)+"px "+FIG.FONT;
         const lw=Math.max(...labels.map(l=>ctx.measureText(l.s).width));
         ctx.fillStyle="rgba(255,255,255,.82)";
-        ctx.fillRect(sx(1)-lw-4,sy(1)+1,lw+4,labels.length*8.5+2);
+        ctx.fillRect(sx(1)-lw-4,sy(1)+1,lw+4,labels.length*lh+2);
         labels.forEach((l,mi)=>
-          FIG.text(ctx,l.s,sx(1)-1,sy(1)+5+mi*8.5,{align:"right",color:l.col,bold:true,size:7}));
+          FIG.text(ctx,l.s,sx(1)-1,sy(1)+5*FIG.TSCALE+mi*lh,{align:"right",color:l.col,bold:true,size:7}));
 
         if(firstCol) FIG.text(ctx,"bulk fraction",sx(0)-13,(sy(0)+sy(1))/2,
                               {align:"center",size:7.5,rot:-90,color:FIG.MUTED});
@@ -1517,10 +1520,11 @@
       const a=Z.flat().map(Math.abs).sort((x,y)=>x-y);
       const dv=Math.max(1, a[Math.floor(0.98*(a.length-1))]);
       const labelled=V.kind==="means";
-      const padL=labelled?150:54, padR=16, gapP=34, padT=34, labelsH=74, cbH=40;
+      const padL=labelled?150*FIG.TSCALE:54, padR=16, gapP=34, padT=34,
+            labelsH=74*FIG.TSCALE, cbH=40;
       const stripH=7, topH=11, gap=7;
       const hasTop=V.kind==="lesion";
-      const rowH=labelled?17:Math.max(1,Math.min(9,620/n));
+      const rowH=labelled?17:Math.max(1,Math.min(17,620/n));
       const yStrip=padT, yTop=padT+stripH+5, yHeat=yTop+(hasTop?topH+gap:0);
       const yEnd=yHeat+n*rowH;
       const {ctx,w:W}=FIG.fit(cv, yEnd+labelsH+cbH, 780);
