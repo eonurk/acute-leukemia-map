@@ -1,0 +1,26 @@
+{
+  "assay": "splice_junctions",
+  "design": "paired mutant-vs-WT pseudobulk within patient and cell type",
+  "min_cells_per_pseudobulk": 20,
+  "celltypes_tested": 7,
+  "patients_per_celltype": {
+    "EP": 6,
+    "MEP": 6,
+    "Mat_Mono": 4,
+    "MkP": 4,
+    "HSPC": 6,
+    "IMP": 4,
+    "NP": 4
+  },
+  "significant_fdr10_total": 4,
+  "significant_bonferroni05_total": 1,
+  "significant_by_celltype": {
+    "EP": 0,
+    "MEP": 0,
+    "Mat_Mono": 0,
+    "MkP": 3,
+    "HSPC": 0,
+    "IMP": 0,
+    "NP": 1
+  }
+}

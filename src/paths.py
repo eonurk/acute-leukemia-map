@@ -48,6 +48,9 @@ CLONETRACER = _root("AML_CLONETRACER", "clonetracer")
 #: Where R deconvolution runs stage their matrices. Safe to regenerate.
 WORK_ROOT = Path(os.environ.get("AML_WORK_ROOT", DATA_ROOT / "work"))
 
+#: Memoised bulk matrices (``aml_*.npz``). Safe to delete; rebuilt on demand.
+CACHE = Path(os.environ.get("AML_CACHE", DATA_ROOT / "cache"))
+
 #: Bulk count matrices, kept in-tree but git-ignored (see .gitignore).
 RNASEQ = Path(os.environ.get("AML_RNASEQ", REPO_ROOT / "RNA-seq"))
 
@@ -59,6 +62,7 @@ _ENV_FOR = {
     SCATLAS: "AML_SCATLAS",
     CLONETRACER: "AML_CLONETRACER",
     WORK_ROOT: "AML_WORK_ROOT",
+    CACHE: "AML_CACHE",
     RNASEQ: "AML_RNASEQ",
     GOT_SF3B1: "AML_GOT_SF3B1",
 }

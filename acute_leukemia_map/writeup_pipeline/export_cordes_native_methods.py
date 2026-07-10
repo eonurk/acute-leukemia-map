@@ -11,6 +11,9 @@ import numpy as np
 import pandas as pd
 import scipy.io as sio
 import scipy.sparse as sp
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "src"))
+from paths import BMM_WORK  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 MAP = HERE.parent
@@ -18,7 +21,7 @@ ROOT = MAP.parent
 CORDES = ROOT / "external" / "Cordes_GSE195812" / "Cordes_integrated_plain.rds"
 OUT = Path(os.environ.get(
     "CORDES_NATIVE_WD",
-    "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/cordes_native_ga2",
+    str(BMM_WORK / "cordes_native_ga2"),
 ))
 PER_STATE = int(os.environ.get("CORDES_NATIVE_PER_STATE", "150"))
 MARKERS_PER_STATE = int(os.environ.get("CORDES_NATIVE_MARKERS_PER_STATE", "20"))

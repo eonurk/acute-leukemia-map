@@ -21,8 +21,11 @@ from __future__ import annotations
 import os, json
 import numpy as np, pandas as pd
 from scipy import stats
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import SCATLAS  # noqa: E402
 
-SP = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/8dbabb0a-d0da-41f1-bbbf-5123254173f3/scratchpad/scatlas"
+SP = str(SCATLAS)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 os.makedirs(OUT, exist_ok=True)
 DRIVERS = ["BCOR", "SRSF2"]

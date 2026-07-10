@@ -4,9 +4,12 @@ Outputs reference_merged_fine.npz (CP10k signatures, symbol genes, 30 states).
 """
 from __future__ import annotations
 import os, numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import BMM_WORK  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-S = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm"
+S = str(BMM_WORK)
 THYRAW = S + "/thymus.h5ad"
 TCSV = S + "/HTA08.v01.A06.Science_human_tcells.csv"
 ETMAP = {"DN(early)": "ETP-T", "DN(P)": "DN-T", "DN(Q)": "DN-T",

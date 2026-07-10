@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "selected_subtypes"
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "acute_leukemia_map" / "cordes_native_benchmark"))
+sys.path.insert(0, str(ROOT / "acute_leukemia_map" / "writeup_pipeline"))
 
 from paths import SCATLAS, require  # noqa: E402
 import merged35 as MG  # noqa: E402

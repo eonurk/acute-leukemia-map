@@ -14,6 +14,9 @@ import numpy as np
 import pandas as pd
 
 from benchmark_cordes_native import IMPOSSIBLE_AML, coarse, metrics, summarize
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "src"))
+from paths import BMM_WORK  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "src"))
@@ -21,7 +24,7 @@ import natfig as NF  # noqa: E402
 
 MC = HERE / "method_comparison"
 WD = Path(os.environ.get("CORDES_NATIVE_WD",
-    "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/cordes_native_ga2"))
+    str(BMM_WORK / "cordes_native_ga2")))
 MUSIC_ALLGENES = WD / "music" / "music_theta_allgenes.csv"
 
 

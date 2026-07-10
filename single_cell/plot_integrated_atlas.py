@@ -10,12 +10,15 @@ from pathlib import Path
 
 import anndata as ad
 import matplotlib
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import SCATLAS  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-SCAT = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/8dbabb0a-d0da-41f1-bbbf-5123254173f3/scratchpad/scatlas")
+SCAT = SCATLAS
 OUT = Path(__file__).resolve().parent / "results"
 MAX_POINTS = 220_000
 

@@ -3,6 +3,10 @@
 Same machinery as comp_vs_intrinsic_ga2.py, but the composition axis is the
 Cordes-style InstaPrism run on the merged 35-state reference (instaprism_theta_merged).
 Used to build the merged-35 skew figure's panel C for side-by-side comparison.
+
+Run with --include-blast for the AML-only clinical-burden sensitivity analysis:
+blast percentage is appended to the composition block for AML folds, while B-/T-ALL
+models remain unchanged. Results are written to comp_vs_intrinsic_merged_blast.json.
 """
 from __future__ import annotations
 

@@ -16,6 +16,9 @@ import numpy as np
 import pandas as pd
 
 import matplotlib
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import BMM_WORK  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
@@ -28,11 +31,11 @@ import lesions as L
 
 MUSIC_THETA = Path(os.environ.get(
     "MUSIC_THETA",
-    "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/music_cordes_ds100/music_theta_plain.csv",
+    str(BMM_WORK / "music_cordes_ds100" / "music_theta_plain.csv"),
 ))
 BAYES_THETA = Path(os.environ.get(
     "BAYES_THETA",
-    "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm/instaprism_cordes/instaprism_theta_updated.csv",
+    str(BMM_WORK / "instaprism_cordes" / "instaprism_theta_updated.csv"),
 ))
 OUT = HERE / "deconv_method_comparison"
 MIN_N = 8

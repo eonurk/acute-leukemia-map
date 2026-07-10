@@ -8,21 +8,24 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import pandas as pd
 
 from add_stjude_tall import choose_tall_files, read_counts
 
-
 ROOT = Path(__file__).resolve().parent.parent
-SCAT = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/8dbabb0a-d0da-41f1-bbbf-5123254173f3/scratchpad/scatlas")
+sys.path.insert(0, str(ROOT / "src"))
+from paths import RNASEQ, SCATLAS, require  # noqa: E402
 
 
 def ensembl_to_symbol() -> dict[str, str]:
     import anndata as ad
 
-    ens = np.array([g.split(".")[0] for g in ad.read_h5ad(SCAT / "aml_scatlas.h5ad", backed="r").var_names])
-    symb = np.load(SCAT / "pb_symbols.npy", allow_pickle=True).astype(str)
+    scat = require(SCATLAS)
+    ens = np.array([g.split(".")[0] for g in ad.read_h5ad(scat / "aml_scatlas.h5ad", backed="r").var_names])
+    symb = np.load(scat / "pb_symbols.npy", allow_pickle=True).astype(str)
     out = {}
     for e, s in zip(ens, symb):
         if s and s != "nan":
@@ -32,7 +35,7 @@ def ensembl_to_symbol() -> dict[str, str]:
 
 def load_combined_symbol_counts() -> pd.DataFrame:
     e2s = ensembl_to_symbol()
-    df = pd.read_csv(ROOT / "RNA-seq" / "combined_with_ALL_counts.csv", index_col=0)
+    df = pd.read_csv(require(RNASEQ / "combined_with_ALL_counts.csv"), index_col=0)
     df.index = [str(g).split(".")[0] for g in df.index]
     df = df[df.index.isin(e2s)]
     df.index = [e2s[g] for g in df.index]
@@ -40,7 +43,7 @@ def load_combined_symbol_counts() -> pd.DataFrame:
 
 
 def load_stjude_tall_symbol_counts(stjude_dir: Path | None = None) -> pd.DataFrame:
-    stjude_dir = stjude_dir or (ROOT / "RNA-seq" / "ALL" / "StJude")
+    stjude_dir = stjude_dir or require(RNASEQ / "ALL" / "StJude")
     selected = choose_tall_files(stjude_dir)
     cols = {}
     for r in selected.itertuples():

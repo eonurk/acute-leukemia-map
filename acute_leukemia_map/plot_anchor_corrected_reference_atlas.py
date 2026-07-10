@@ -13,6 +13,9 @@ import sys
 
 import anndata as ad
 import matplotlib
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import BMM_WORK  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,7 +28,7 @@ import umap
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SCRATCH = Path("/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm")
+SCRATCH = BMM_WORK
 BMM = SCRATCH / "bmm.h5ad"
 THYMUS = SCRATCH / "thymus.h5ad"
 THYMUS_META = SCRATCH / "HTA08.v01.A06.Science_human_tcells.csv"

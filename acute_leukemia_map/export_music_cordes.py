@@ -9,9 +9,12 @@ import numpy as np
 import pandas as pd
 import scipy.io as sio
 import scipy.sparse as sp
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import BMM_WORK  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-S = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/3a6a4b47-36f5-48c8-b2e4-dc2466127e71/scratchpad/bmm"
+S = str(BMM_WORK)
 BMM = S + "/bmm.h5ad"
 WD = os.environ.get("MUSIC_WD", S + "/music_cordes")
 os.makedirs(WD, exist_ok=True)

@@ -1,6 +1,11 @@
 # BayesPrism (InstaPrism implementation) deconvolution of AMLmap bulk with scAtlas reference.
 suppressMessages({library(InstaPrism); library(Matrix)})
-SP="/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/8dbabb0a-d0da-41f1-bbbf-5123254173f3/scratchpad/scatlas"
+# resolve data roots via src/paths.R (walks up to the repo root)
+.args <- commandArgs(FALSE); .self <- sub("^--file=", "", .args[grep("^--file=", .args)][1])
+.d <- dirname(normalizePath(.self))
+while (!file.exists(file.path(.d, "src", "paths.R")) && dirname(.d) != .d) .d <- dirname(.d)
+source(file.path(.d, "src", "paths.R"))
+SP <- require_path(SCATLAS, "AML_SCATLAS")
 setwd(SP)
 
 ref <- as.matrix(readMM("ref_counts.mtx"))          # cells x genes

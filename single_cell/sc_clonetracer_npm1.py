@@ -16,12 +16,15 @@ Outputs single_cell/results/sc_clonetracer.png + .json
 """
 from __future__ import annotations
 import os, json, warnings
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
+from paths import CLONETRACER  # noqa: E402
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, scipy.io
 from sklearn.decomposition import TruncatedSVD
 from scipy.stats import mannwhitneyu
 
-SC = "/private/tmp/claude-501/-Users-onur-lumc-Desktop-Antrophic-Hackaton/52e41a1f-5ce5-4282-972e-49e3bcf3a83a/scratchpad"
+SC = str(CLONETRACER)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 RESULTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 os.makedirs(OUT, exist_ok=True)
