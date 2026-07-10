@@ -123,7 +123,9 @@
     .split { display:flex; height:12px; width:100%; max-width:150px; }
     .split i { display:block; height:100%; }
     .split .c { width:64%; background:var(--grey); }
-    .split .i { width:36%; background:var(--accent); }
+    /* --mut, not --accent: this bar promises the reader the grey/colour pair used by the premise
+       figure and by Part 4's legend, and that pair is grey + added-genes orange. */
+    .split .i { width:36%; background:var(--mut); }
     .study-step span.d { display:block; color:#666; font-size:.76rem; line-height:1.4; }
     a.study-step:hover b { color:var(--accent); }
     a.study-step:hover::before { background:var(--accent); }
@@ -243,6 +245,40 @@
     @media (prefers-reduced-motion:reduce) {
       .deconv-infographic:not(.manual-motion) * { animation:none !important; transition:none !important; }
     }
+    /* The premise figure. One averaged profile above; below it, the two sources this article
+       separates, in the colours Part 4's figure uses. It deliberately does not re-explain
+       deconvolution — #deconvInfographic owns that. Motion is a one-shot reveal: the figure is
+       authored in its final state and JS adds .armed (before paint) only when it intends to play,
+       so readers without JS, and readers who ask for less motion, get the still image. */
+    /* It sits in d-title, between the headline and the byline, and the article's lead paragraph is its
+       caption. d-title is a Distill grid, so the figure must claim the text column or it is dealt into
+       a narrow side track. */
+    d-title .premise { grid-column:text; margin:1.7em 0 .2em; }
+    .premise svg { display:block; width:100%; height:auto; font-family:var(--figfont); }
+    .premise .eyebrow { font-size:11px; font-weight:700; fill:var(--ink); letter-spacing:.02em; }
+    .premise .note { font-size:10px; fill:var(--muted); }
+    .premise .cap { font-size:11px; fill:var(--ink); }
+    .premise .sub { font-size:10px; fill:var(--muted); }
+    .premise .pcol { fill:#9AA3AA; }
+    .premise .caliper { stroke:var(--rule); stroke-width:1; fill:none; }
+    .premise .chev { stroke:var(--muted); stroke-width:1.5; fill:none; }
+    .premise .comp-fill { fill:var(--grey); }
+    .premise .added-fill { fill:var(--mut); }
+    .premise .tick { stroke:#ffffff; stroke-width:1; opacity:.5; }
+    /* The caption is the article's lead, so it keeps the lead's typography rather than shrinking to
+       figure-note size. No font-family here: only .premise svg carries --figfont, so the caption
+       inherits d-title's face — setting `initial` would drop it into the UA serif. */
+    .premise figcaption.lead { margin-top:1.1em; line-height:1.62; }
+    /* .armed is the pre-roll state, applied without transition; .play returns to the authored state */
+    .premise.armed .pcol { transform:scaleY(0); transform-box:fill-box; transform-origin:bottom; }
+    .premise.armed .stage2, .premise.armed .chev { opacity:0; }
+    .premise.armed .wipe { transform:translateX(-704px); }
+    .premise.play .pcol { transform:scaleY(1); transition:transform .42s cubic-bezier(.2,.7,.3,1);
+                          transition-delay:calc(var(--i) * 9ms); }
+    .premise.play .chev { opacity:1; transition:opacity .3s ease .58s; }
+    .premise.play .stage2 { opacity:1; transition:opacity .3s ease .82s; }
+    .premise.play .wipe { transform:translateX(0); transition:transform .74s cubic-bezier(.3,.6,.2,1) .82s; }
+    @media (prefers-reduced-motion:reduce) { .premise * { transition:none !important; } }
     .ref-list { font-size:.79rem; line-height:1.45; color:#555; margin-top:1.1em; }
     .ref-list ol { padding-left:1.5em; } .ref-list li { margin:.45em 0; }
     /* Data-dense figures leave the text column, but stop short of a screen-wide poster. */
@@ -263,17 +299,144 @@
 
 <d-title>
   <h1>Disentangling differentiation state from subtype detectability in acute leukemia</h1>
-  <p class="lead">A bulk leukemia transcriptome reflects both the differentiation states a tumour occupies and
-  gene regulation that those states do not explain. We separate the two across 1,714 AML, B-ALL and T-ALL bulk
-  RNA-seq samples. First, we estimate which normal haematopoietic differentiation states each sample resembles,
-  using a deconvolution method selected against 16 matched single-cell specimens. Second, we test whether gene
-  expression adds held-out information about each genetic subtype after differentiation-state composition has
-  been included in the model. Fusion- and aneuploidy-defined entities are detected largely from composition
-  alone: PML-RARA and CBFB-MYH11 reach held-out AUC 0.93–0.96 from the 35 state fractions, and median expression
-  shares are 19% for the AML entities and 18% for the B-ALL subtypes. Myelodysplasia-related point mutations,
-  including SF3B1 and STAG2, start near
-  chance under composition (median AUC 0.615) and take most of their detectability from expression (median
-  share 54%).</p>
+
+    <figure class="premise" id="premiseFig">
+      <svg viewBox="0 0 704 206" role="img"
+           aria-label="A bulk expression profile, drawn as a row of gene columns. Beneath it, a bar showing the two sources of a subtype's detectability: about two thirds is explained by differentiation-state composition across 35 states, and the remainder is expression beyond composition.">
+        <g class="stage1">
+          <text class="eyebrow" x="2.0" y="12">ONE BULK TRANSCRIPTOME</text>
+          <g class="pcols">
+            <rect class="pcol" style="--i:0" x="2.0" y="26.5" width="12.9" height="27.5" rx="1"/>
+            <rect class="pcol" style="--i:1" x="17.9" y="21.5" width="12.9" height="32.5" rx="1"/>
+            <rect class="pcol" style="--i:2" x="33.8" y="29.5" width="12.9" height="24.5" rx="1"/>
+            <rect class="pcol" style="--i:3" x="49.7" y="37.8" width="12.9" height="16.2" rx="1"/>
+            <rect class="pcol" style="--i:4" x="65.6" y="29.5" width="12.9" height="24.5" rx="1"/>
+            <rect class="pcol" style="--i:5" x="81.5" y="30.3" width="12.9" height="23.7" rx="1"/>
+            <rect class="pcol" style="--i:6" x="97.5" y="40.2" width="12.9" height="13.8" rx="1"/>
+            <rect class="pcol" style="--i:7" x="113.4" y="39.3" width="12.9" height="14.7" rx="1"/>
+            <rect class="pcol" style="--i:8" x="129.3" y="26.7" width="12.9" height="27.3" rx="1"/>
+            <rect class="pcol" style="--i:9" x="145.2" y="27.5" width="12.9" height="26.5" rx="1"/>
+            <rect class="pcol" style="--i:10" x="161.1" y="34.6" width="12.9" height="19.4" rx="1"/>
+            <rect class="pcol" style="--i:11" x="177.0" y="28.1" width="12.9" height="25.9" rx="1"/>
+            <rect class="pcol" style="--i:12" x="192.9" y="21.3" width="12.9" height="32.7" rx="1"/>
+            <rect class="pcol" style="--i:13" x="208.8" y="30.1" width="12.9" height="23.9" rx="1"/>
+            <rect class="pcol" style="--i:14" x="224.7" y="39.3" width="12.9" height="14.7" rx="1"/>
+            <rect class="pcol" style="--i:15" x="240.6" y="31.6" width="12.9" height="22.4" rx="1"/>
+            <rect class="pcol" style="--i:16" x="256.5" y="30.4" width="12.9" height="23.6" rx="1"/>
+            <rect class="pcol" style="--i:17" x="272.5" y="38.7" width="12.9" height="15.3" rx="1"/>
+            <rect class="pcol" style="--i:18" x="288.4" y="39.6" width="12.9" height="14.4" rx="1"/>
+            <rect class="pcol" style="--i:19" x="304.3" y="25.2" width="12.9" height="28.8" rx="1"/>
+            <rect class="pcol" style="--i:20" x="320.2" y="26.4" width="12.9" height="27.6" rx="1"/>
+            <rect class="pcol" style="--i:21" x="336.1" y="32.5" width="12.9" height="21.5" rx="1"/>
+            <rect class="pcol" style="--i:22" x="352.0" y="30.5" width="12.9" height="23.5" rx="1"/>
+            <rect class="pcol" style="--i:23" x="367.9" y="20.8" width="12.9" height="33.2" rx="1"/>
+            <rect class="pcol" style="--i:24" x="383.8" y="32.1" width="12.9" height="21.9" rx="1"/>
+            <rect class="pcol" style="--i:25" x="399.7" y="38.8" width="12.9" height="15.2" rx="1"/>
+            <rect class="pcol" style="--i:26" x="415.6" y="35.4" width="12.9" height="18.6" rx="1"/>
+            <rect class="pcol" style="--i:27" x="431.5" y="27.8" width="12.9" height="26.2" rx="1"/>
+            <rect class="pcol" style="--i:28" x="447.5" y="39.5" width="12.9" height="14.5" rx="1"/>
+            <rect class="pcol" style="--i:29" x="463.4" y="36.4" width="12.9" height="17.6" rx="1"/>
+            <rect class="pcol" style="--i:30" x="479.3" y="27.3" width="12.9" height="26.7" rx="1"/>
+            <rect class="pcol" style="--i:31" x="495.2" y="21.7" width="12.9" height="32.3" rx="1"/>
+            <rect class="pcol" style="--i:32" x="511.1" y="34.8" width="12.9" height="19.2" rx="1"/>
+            <rect class="pcol" style="--i:33" x="527.0" y="28.8" width="12.9" height="25.2" rx="1"/>
+            <rect class="pcol" style="--i:34" x="542.9" y="25.5" width="12.9" height="28.5" rx="1"/>
+            <rect class="pcol" style="--i:35" x="558.8" y="29.0" width="12.9" height="25.0" rx="1"/>
+            <rect class="pcol" style="--i:36" x="574.7" y="43.5" width="12.9" height="10.5" rx="1"/>
+            <rect class="pcol" style="--i:37" x="590.6" y="33.1" width="12.9" height="20.9" rx="1"/>
+            <rect class="pcol" style="--i:38" x="606.5" y="31.0" width="12.9" height="23.0" rx="1"/>
+            <rect class="pcol" style="--i:39" x="622.5" y="33.6" width="12.9" height="20.4" rx="1"/>
+            <rect class="pcol" style="--i:40" x="638.4" y="39.6" width="12.9" height="14.4" rx="1"/>
+            <rect class="pcol" style="--i:41" x="654.3" y="22.8" width="12.9" height="31.2" rx="1"/>
+            <rect class="pcol" style="--i:42" x="670.2" y="24.6" width="12.9" height="29.4" rx="1"/>
+            <rect class="pcol" style="--i:43" x="686.1" y="30.0" width="12.9" height="24.0" rx="1"/>
+          </g>
+          <text class="sub" x="2.0" y="68">expression across genes · the cells that produced it are averaged away</text>
+        </g>
+
+        <path class="chev" d="M352 80 v14 M346 89 l6 6 l6 -6"/>
+        <text class="note" x="372" y="94">what makes its subtype recognisable?</text>
+
+        <g class="stage2">
+          <text class="eyebrow" x="2.0" y="116">TWO SOURCES OF SUBTYPE SIGNAL</text>
+          <clipPath id="premiseClip"><rect x="2.0" y="126" width="700.0" height="30" rx="1"/></clipPath>
+          <g clip-path="url(#premiseClip)">
+            <g class="wipe">
+              <rect class="comp-fill" x="2.0" y="126" width="448.0" height="30"/>
+              <rect class="added-fill" x="450.0" y="126" width="252.0" height="30"/>
+              <g class="tick">
+                <line x1="14.8" y1="126" x2="14.8" y2="156"/>
+                <line x1="27.6" y1="126" x2="27.6" y2="156"/>
+                <line x1="40.4" y1="126" x2="40.4" y2="156"/>
+                <line x1="53.2" y1="126" x2="53.2" y2="156"/>
+                <line x1="66.0" y1="126" x2="66.0" y2="156"/>
+                <line x1="78.8" y1="126" x2="78.8" y2="156"/>
+                <line x1="91.6" y1="126" x2="91.6" y2="156"/>
+                <line x1="104.4" y1="126" x2="104.4" y2="156"/>
+                <line x1="117.2" y1="126" x2="117.2" y2="156"/>
+                <line x1="130.0" y1="126" x2="130.0" y2="156"/>
+                <line x1="142.8" y1="126" x2="142.8" y2="156"/>
+                <line x1="155.6" y1="126" x2="155.6" y2="156"/>
+                <line x1="168.4" y1="126" x2="168.4" y2="156"/>
+                <line x1="181.2" y1="126" x2="181.2" y2="156"/>
+                <line x1="194.0" y1="126" x2="194.0" y2="156"/>
+                <line x1="206.8" y1="126" x2="206.8" y2="156"/>
+                <line x1="219.6" y1="126" x2="219.6" y2="156"/>
+                <line x1="232.4" y1="126" x2="232.4" y2="156"/>
+                <line x1="245.2" y1="126" x2="245.2" y2="156"/>
+                <line x1="258.0" y1="126" x2="258.0" y2="156"/>
+                <line x1="270.8" y1="126" x2="270.8" y2="156"/>
+                <line x1="283.6" y1="126" x2="283.6" y2="156"/>
+                <line x1="296.4" y1="126" x2="296.4" y2="156"/>
+                <line x1="309.2" y1="126" x2="309.2" y2="156"/>
+                <line x1="322.0" y1="126" x2="322.0" y2="156"/>
+                <line x1="334.8" y1="126" x2="334.8" y2="156"/>
+                <line x1="347.6" y1="126" x2="347.6" y2="156"/>
+                <line x1="360.4" y1="126" x2="360.4" y2="156"/>
+                <line x1="373.2" y1="126" x2="373.2" y2="156"/>
+                <line x1="386.0" y1="126" x2="386.0" y2="156"/>
+                <line x1="398.8" y1="126" x2="398.8" y2="156"/>
+                <line x1="411.6" y1="126" x2="411.6" y2="156"/>
+                <line x1="424.4" y1="126" x2="424.4" y2="156"/>
+                <line x1="437.2" y1="126" x2="437.2" y2="156"/>
+              </g>
+            </g>
+          </g>
+          <path class="caliper" d="M2.0 162 v6 H450.0 v-6"/>
+          <path class="caliper" d="M450.0 162 v6 H702.0 v-6"/>
+          <text class="cap" x="226.0" y="182" text-anchor="middle">explained by composition</text>
+          <text class="sub" x="226.0" y="195" text-anchor="middle">where the tumour sits on 35 differentiation states</text>
+          <text class="cap" x="576.0" y="182" text-anchor="middle">beyond composition</text>
+          <text class="sub" x="576.0" y="195" text-anchor="middle">expression the states do not account for</text>
+        </g>
+      </svg>
+      <figcaption class="lead">A bulk leukemia transcriptome reflects both the differentiation states a tumour
+      occupies and gene regulation that those states do not explain. We separate the two across 1,714 AML,
+      B-ALL and T-ALL bulk RNA-seq samples. First, we estimate which normal haematopoietic differentiation
+      states each sample resembles, using a deconvolution method selected against 16 matched single-cell
+      specimens. Second, we test whether gene expression adds held-out information about each genetic subtype
+      after differentiation-state composition has been included in the model. Fusion- and aneuploidy-defined
+      entities are detected largely from composition alone: PML-RARA and CBFB-MYH11 reach held-out AUC
+      0.93–0.96 from the 35 state fractions, and median expression shares are 19% for the AML entities and 18%
+      for the B-ALL subtypes. Myelodysplasia-related point mutations, including SF3B1 and STAG2, start near
+      chance under composition (median AUC 0.615) and take most of their detectability from expression (median
+      share 54%). Together these place each subtype on a spectrum: at one end, lesions whose transcriptome is
+      largely a statement about where the tumour stopped differentiating; at the other, lesions whose
+      expression carries what no differentiation state can supply.</figcaption>
+    </figure>
+    <script>
+      // Runs during parse, so the pre-roll state is set before the figure is ever painted.
+      (function(){
+        const fig=document.getElementById("premiseFig");
+        if(!fig || !("IntersectionObserver" in window)) return;
+        if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        fig.classList.add("armed");
+        const observer=new IntersectionObserver(entries=>{
+          if(entries.some(e=>e.isIntersecting)){ fig.classList.add("play"); observer.disconnect(); }
+        },{threshold:.4});
+        observer.observe(fig);
+      })();
+    </script>
 </d-title>
 <d-byline></d-byline>
 
@@ -281,8 +444,9 @@
 
   <h2>Analysis overview</h2>
   <p>A bulk RNA-seq sample contains the combined expression of malignant cells and non-malignant cells.
-  Its expression profile therefore reflects both <b>cell-state composition</b> and gene regulation that is
-  not explained by composition. We address two separate questions:</p>
+  Its expression profile therefore reflects both <b>cell-state composition</b> and <b>cell-intrinsic</b>
+  gene regulation, that is, regulation that is not explained by composition. We address two separate
+  questions:</p>
   <p><b>Question 1.</b> Which normal haematopoietic differentiation states does each acute-leukaemia sample
   resemble?</p>
   <p><b>Question 2.</b> Is the transcriptomic signal of each molecular subtype primarily explained by its
@@ -506,17 +670,13 @@
   each molecular subtype. Absolute fractions describe the dominant reference states. State-wise
   standardized values describe which states are relatively enriched or depleted for a subtype compared
   with the other subtypes.</p>
-  <h3>How to read the map</h3>
-  <p>Each row is a molecular subtype, not an individual patient. Each column is one of the 35 normal
-  reference states; the colour strip above the heatmaps identifies its broad lineage. Thus, a dark cell
-  means that the <i>average bulk transcriptome</i> of that subtype resembles that normal-state program.
-  It does not establish that the subtype contains that normal cell type, nor that it arose from it.</p>
-  <div class="method-note"><b>Panel a answers “where does this subtype sit on the normal map?”</b> It shows
-  absolute, within-row normalized resemblance weights. <b>Panel b answers “what distinguishes this subtype
-  from the others?”</b> Each column is z-scored across the displayed rows, so it suppresses shared background
-  and exposes relative enrichment. A strong panel b signal can therefore arise from a modest absolute weight;
-  it is a contrast, not a cell fraction or effect size. Thick black rules separate AML, B-ALL and T-ALL;
-  the thinner white rules separate molecular subtype classes within each disease.</div>
+  <p>Panel a reports absolute, within-row normalized resemblance weights, and therefore locates each subtype
+  on the normal reference map. Panel b reports the same weights after z-scoring each column across the
+  displayed rows, which removes the background shared by all subtypes and isolates relative enrichment or
+  depletion. A strong signal in panel b can consequently arise from a modest absolute weight, because the
+  z-score is a contrast between subtypes rather than a cell fraction or an effect size. Thick black rules
+  separate AML, B-ALL and T-ALL, and thinner white rules separate molecular subtype classes within each
+  disease.</p>
 
   <d-figure class="data-figure map-figure" id="fig-map">
     <figure>
