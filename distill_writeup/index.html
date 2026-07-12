@@ -53,7 +53,7 @@
     .lin-col ul { list-style:none; margin:0; padding:0; }
     .lin-col li { font-size:.71rem; line-height:1.5; color:var(--ink); white-space:nowrap; }
     .lin-col li::before { content:""; display:inline-block; width:6px; height:6px; margin-right:5px;
-                          background:var(--c); vertical-align:middle; }
+                          background:var(--cellc, var(--c)); vertical-align:middle; }
     .src-thy { color:var(--muted); font-weight:700; }
     /* narrow: the brackets cannot span the right columns, so the caption and the
        dagger carry provenance instead */
@@ -70,9 +70,10 @@
     .fig-dl { font-family:initial; font-size:.74rem; color:var(--muted); margin-top:.55em;
               display:flex; flex-wrap:wrap; align-items:baseline; gap:.5em; }
     .fig-dl b { font-weight:600; color:var(--muted); }
-    .fig-dl button { font:inherit; color:var(--accent); background:none; border:none; padding:0;
-                     cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
-    .fig-dl button:hover { text-decoration:none; }
+    .fig-dl button, .fig-dl a { font:inherit; color:var(--accent); background:none; border:none; padding:0;
+                                cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+    .fig-dl button:hover, .fig-dl a:hover { text-decoration:none; }
+    .atlas-map img { display:block; height:auto; width:100%; }
     .map-figure .ps-plot { overflow-x:auto; }
     .ps-controls { display:flex; align-items:center; gap:10px; margin-bottom:.9em; font-size:.82rem; }
     .ps-controls label { color:var(--muted); }
@@ -164,20 +165,21 @@
     .cite { font-size:.72em; vertical-align:super; text-decoration:none; margin-left:1px; font-weight:700; }
     .method-note { border-left:3px solid #8abbd8; background:#f5f9fc; padding:11px 14px; margin:1.1em 0;
                    font-size:.88rem; line-height:1.5; }
-    /* Deconvolution explainer: the infographic is always legible; motion only demonstrates the flow. */
-    .deconv-note { border-left-color:var(--accent); padding:14px 16px 13px; }
-    .deconv-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
-    .deconv-head b { font-size:.92rem; }
-    .deconv-status { color:var(--accent); flex:1; font-family:var(--figfont); font-size:.68rem;
-                     font-weight:700; text-align:right; }
-    .deconv-head button { appearance:none; border:0; background:transparent; color:var(--muted); cursor:pointer;
-                          font-family:var(--figfont); font-size:.72rem; padding:2px 0; }
-    .deconv-head button:hover { color:var(--accent); }
-    .deconv-head button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    /* Deconvolution explainer: a compact disclosure with one restrained output reveal. */
+    .deconv-note { border-left-color:var(--accent); padding:0; }
+    .deconv-note > summary { align-items:center; cursor:pointer; display:flex; font-family:var(--figfont);
+                             font-size:.92rem; font-weight:700; gap:9px; list-style:none; padding:12px 16px; }
+    .deconv-note > summary::-webkit-details-marker { display:none; }
+    .deconv-note > summary::after { border-bottom:1.5px solid currentColor; border-right:1.5px solid currentColor;
+                                    content:""; height:6px; margin-left:auto; transform:rotate(45deg) translateY(-2px);
+                                    transition:transform .18s ease; width:6px; }
+    .deconv-note[open] > summary { border-bottom:1px solid var(--rule); }
+    .deconv-note[open] > summary::after { transform:rotate(225deg) translate(-2px,-2px); }
+    .deconv-note > summary:hover { color:var(--accent); }
+    .deconv-note > summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .deconv-infographic { padding:13px 16px; }
     .deconv-flow { display:grid; grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr; align-items:stretch; }
     .deconv-stage { min-width:0; border-top:1px solid var(--rule); padding-top:8px; position:relative; }
-    .deconv-stage.is-active { box-shadow:inset 0 2px 0 var(--accent); }
-    .deconv-stage.is-active .k { color:var(--accent); }
     .deconv-stage .k { color:var(--muted); display:block; font-family:var(--figfont); font-size:.64rem;
                        font-weight:700; letter-spacing:.035em; text-transform:uppercase; }
     .deconv-stage strong { display:block; font-size:.78rem; margin:2px 0 8px; }
@@ -187,17 +189,17 @@
                     text-align:center; transform:translateY(-4px); }
     .cell-field { height:78px; position:relative; }
     .d-cell { border:1px solid rgba(255,255,255,.8); border-radius:50%; height:11px; position:absolute;
-              width:11px; transform:translate(0,0); }
+              width:11px; }
     .d-cell.p { background:var(--l-prim); }
     .d-cell.m { background:var(--l-mye); }
-    .d-cell:nth-child(1) { left:8%; top:12%; --tx:22px; --ty:15px; }
-    .d-cell:nth-child(2) { left:24%; top:31%; --tx:10px; --ty:4px; }
-    .d-cell:nth-child(3) { left:12%; top:58%; --tx:19px; --ty:-10px; }
-    .d-cell:nth-child(4) { left:37%; top:12%; --tx:0px; --ty:15px; }
-    .d-cell:nth-child(5) { left:48%; top:49%; --tx:-8px; --ty:-4px; }
-    .d-cell:nth-child(6) { left:67%; top:20%; --tx:-23px; --ty:11px; }
-    .d-cell:nth-child(7) { left:79%; top:47%; --tx:-32px; --ty:-3px; }
-    .d-cell:nth-child(8) { left:62%; top:68%; --tx:-20px; --ty:-17px; }
+    .d-cell:nth-child(1) { left:8%; top:12%; }
+    .d-cell:nth-child(2) { left:24%; top:31%; }
+    .d-cell:nth-child(3) { left:12%; top:58%; }
+    .d-cell:nth-child(4) { left:37%; top:12%; }
+    .d-cell:nth-child(5) { left:48%; top:49%; }
+    .d-cell:nth-child(6) { left:67%; top:20%; }
+    .d-cell:nth-child(7) { left:79%; top:47%; }
+    .d-cell:nth-child(8) { left:62%; top:68%; }
     .cell-key { bottom:0; color:var(--muted); display:flex; font-family:var(--figfont); font-size:.6rem;
                 gap:8px; left:0; position:absolute; }
     .cell-key i { display:inline-block; height:6px; margin-right:3px; width:6px; }
@@ -223,19 +225,8 @@
     .deconv-sum { color:var(--muted); font-family:var(--figfont); font-size:.6rem; text-align:right; }
     .deconv-takeaway { border-top:1px solid var(--rule); color:#555; font-size:.76rem; line-height:1.42;
                        margin-top:12px; padding-top:9px; }
-    .deconv-infographic.run-cells .d-cell { animation:cell-pool .9s ease-in-out 2 alternate; }
-    .deconv-infographic.run-bulk .bulk-profile i { animation:bar-rise .9s cubic-bezier(.2,.8,.2,1) both; }
-    .deconv-infographic.run-reference .ref-scan { animation:scan-reference 1.35s ease-in-out both; }
-    .deconv-infographic.run-weights .weight-fill { animation:weight-resolve 1.05s cubic-bezier(.2,.8,.2,1) both; }
-    .deconv-infographic.run-bulk .deconv-arrow.a1,
-    .deconv-infographic.run-reference .deconv-arrow.a2,
-    .deconv-infographic.run-weights .deconv-arrow.a3 { animation:arrow-pulse .75s ease-out both; }
-    @keyframes cell-pool { to { transform:translate(var(--tx),var(--ty)) scale(.72); } }
-    @keyframes bar-rise { from { transform:scaleY(.03); opacity:.18; } to { transform:scaleY(1); opacity:.9; } }
-    @keyframes scan-reference { 0% { opacity:.08; transform:translateX(0); }
-                                50% { opacity:.8; } 100% { opacity:.12; transform:translateX(82px); } }
+    .deconv-note[open] .weight-fill { animation:weight-resolve .55s ease-out both; }
     @keyframes weight-resolve { from { transform:scaleX(0); } to { transform:scaleX(1); } }
-    @keyframes arrow-pulse { 50% { color:var(--accent); font-size:1.5rem; transform:translate(5px,-4px); } }
     @media (max-width:440px) {
       .deconv-flow { grid-template-columns:1fr; }
       .deconv-arrow { display:none; }
@@ -243,7 +234,7 @@
       .deconv-viz { height:80px; max-width:180px; }
     }
     @media (prefers-reduced-motion:reduce) {
-      .deconv-infographic:not(.manual-motion) * { animation:none !important; transition:none !important; }
+      .deconv-note * { animation:none !important; transition:none !important; }
     }
     /* The premise figure. One averaged profile above; below it, the two sources this article
        separates, in the colours Part 4's figure uses. It deliberately does not re-explain
@@ -283,6 +274,9 @@
     .ref-list ol { padding-left:1.5em; } .ref-list li { margin:.45em 0; }
     /* Data-dense figures leave the text column, but stop short of a screen-wide poster. */
     d-figure.data-figure { grid-column:page; width:min(920px, calc(100vw - 48px)); margin:1.8rem auto; }
+    d-figure.data-figure.atlas-map { width:min(720px, calc(100vw - 48px)); }
+    .atlas-map-plot { width:min(1180px, calc(100vw - 48px)); margin:0 50% 1.3em; transform:translateX(-50%); }
+    .atlas-map-plot img { display:block; height:auto; width:100%; }
     d-figure.states-figure { width:min(720px, calc(100vw - 48px)); }
     @media (max-width:850px) { .study-flow { grid-template-columns:repeat(2,1fr); } }
   </style>
@@ -443,9 +437,9 @@
 <d-article>
 
   <h2>Analysis overview</h2>
-  <p>A bulk RNA-seq sample contains the combined expression of malignant cells and non-malignant cells.
-  Its expression profile therefore reflects both <b>cell-state composition</b> and <b>cell-intrinsic</b>
-  gene regulation, that is, regulation that is not explained by composition. We address two separate
+  <p>A bulk RNA-seq profile from an acute leukemia sample combines expression from malignant and
+  non-malignant cells. It therefore reflects both the sample's <b>cell-state composition</b> and
+  <b>cell-intrinsic gene regulation</b> that cannot be explained by composition alone. We address two
   questions:</p>
   <p><b>Question 1.</b> Which normal haematopoietic differentiation states does each acute-leukaemia sample
   resemble?</p>
@@ -502,27 +496,36 @@
   thymus single-cell atlas,<a class="cite" href="#ref-park">5</a> giving one 35-state reference. Without
   them, no thymic state is available to a T-ALL sample, and its weight is assigned instead to the marrow
   states that resemble it most closely.</p>
-  <d-figure class="data-figure states-figure" id="fig-reference">
+
+  <d-figure class="data-figure atlas-map states-figure" id="fig-reference">
     <figure>
+      <div class="atlas-map-plot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="figures/figure_joint_reference_atlas_mobile.png">
+          <img src="figures/figure_joint_reference_atlas.png"
+               alt="Two integrated UMAP views of the reference cells. Panel a colors the six broad state groups; panel b resolves the same cells into all 35 canonical states.">
+        </picture>
+      </div>
       <div id="refStates"></div>
-      <figcaption><b>The merged 35-state reference.</b> Two single-cell atlases combine into one coordinate
-      system spanning AML, B-ALL and T-ALL. The rules along the top mark which atlas contributed which states:
-      BoneMarrowMap supplies 32 marrow states, from HSPC to mature T/NK, and the Park human thymus atlas
-      supplies the three early T states <span class="src-thy">†</span> that the marrow lacks and that T-ALL
-      needs. Beneath them, each state is one column of the deconvolution output, listed in the order used by
-      every heatmap in this article and grouped into the six coarse lineages that supply each map's colour
-      strip.</figcaption>
+      <figcaption><b>The integrated 35-state reference.</b> Panels a and b show the same bridge-cell-aligned
+      reference at two resolutions: six broad state groups, then all 35 canonical states. The key below is the
+      single colour guide for both panels: BoneMarrowMap contributes 32 marrow states, while the Park thymus
+      atlas contributes ETP-T, DN-T and DP-T <span class="src-thy">†</span>. The six BoneMarrowMap studies
+      (45 donors) were first aligned within each canonical state; mature CD4, CD8 and regulatory T cells then
+      served as temporary bridges to align the Park atlas, and the Park bridge cells were removed before
+      plotting. Within-state BMM cross-donor mixing increased from 0.63 to 0.89, while ETP-T, DN-T and DP-T
+      retained distinct local structure. Panel b also marks the κ- and λ-light-chain plasma programs; both
+      remain one canonical <code>Plasma</code> reference state. This supports one visual coordinate system, but does not establish
+      perfect separation of all 35 signatures in bulk mixtures; Part 2's AML negative control tests that
+      harder question.</figcaption>
     </figure>
   </d-figure>
 
   <h2 class="act" id="part-2"><span class="actnum">Part 2</span>Selection of the deconvolution method</h2>
-  <div class="method-note deconv-note">
+  <details class="method-note deconv-note">
+    <summary>What deconvolution does</summary>
     <div class="deconv-infographic" id="deconvInfographic" role="group"
          aria-label="Deconvolution infographic: mixed cells become one bulk expression profile, which is compared with 35 normal reference states to estimate 35 mixture weights that add to one.">
-      <div class="deconv-head"><b>What deconvolution does</b>
-        <span class="deconv-status" id="deconvStatus" aria-live="polite">Ready</span>
-        <button type="button" id="deconvReplay" aria-label="Replay the motion within the deconvolution infographic">↻ Replay</button>
-      </div>
       <div class="deconv-flow">
         <div class="deconv-stage">
           <span class="k">Input</span><strong>A mixture of cells</strong>
@@ -577,7 +580,7 @@
       cells produced it. Deconvolution uses the reference to estimate that hidden composition. The values
       shown here are illustrative.</div>
     </div>
-  </div>
+  </details>
 
   <p>We compared NNLS, MuSiC and InstaPrism using the same bulk matrix, reference cells, gene filters and
   35-state labels. The methods produced visibly different composition estimates, so the downstream method
@@ -722,6 +725,13 @@
   cortical-stage associations.<a class="cite" href="#ref-tall">14</a> Because the thymic cells come from a
   separate reference dataset, we interpret the <i>relative</i> T-ALL enrichment and the ordering of T-ALL
   rows more strongly than any absolute thymic weight in an individual sample.</p>
+  <p>The T-ALL contrast reproduced in the two independent cohorts. The median combined ETP-T, DN-T and DP-T
+  weight was 0.79 in the 19 GSE227832 T-ALL samples and 0.63 in the 150 St&nbsp;Jude T-ALL samples, compared
+  with 0.15 in AML and 0.32 in B-ALL. Thymic weight alone separated T-ALL from AML with AUC 0.992 (95%
+  bootstrap interval 0.983–0.998) and from B-ALL with AUC 0.935 (0.908–0.960). This replication shows that
+  the relative thymic signal is not confined to one T-ALL cohort. It does not remove the non-zero baseline in
+  the other diseases, so it strengthens the between-group contrast rather than validating any absolute
+  fraction.</p>
   <p>The new result is therefore not the rediscovery that PML-RARA is promyelocytic or that T-ALL is thymic.
   It is the subtype-level comparison across AML, B-ALL and T-ALL on one normal differentiation axis. Panel B
   makes the finer distinctions explicit—for example, differences among AML entities, myelodysplasia-related
@@ -854,6 +864,15 @@
   therefore detectable from the fractions alone. A splicing or cohesin mutation does not appear to fix a
   differentiation stage in the same way, and the fractions leave most of the subtype undetected.</p>
 
+  <h3>Does the added-expression signal replicate across cohorts?</h3>
+  <p><b>The added-expression signal also survives a cross-cohort direction test.</b> Within AML, we regressed
+  expression on differentiation-state composition and cohort, selected the 50 strongest residual genes using
+  all other eligible cohorts, and then asked whether their effect directions agreed in the held-out cohort.
+  Sign agreement was 98% for STAG2, 93% for U2AF1 and 85% for SF3B1; only 0–2% of their top residual genes were
+  technical features or top reference-state markers. This makes a simple cohort or residual cell-state
+  explanation less likely. Because the adjustment still relies on estimated composition, it supports—but
+  does not prove—a within-state transcriptional effect.</p>
+
   <p>Four subtypes fall off the axis entirely, because adding genes made held-out prediction <i>worse</i>:
   del(12p), del(13q), i(17q)/del(17p) and T-ALL NOS. In each, composition alone already predicted at
   0.56–0.82, and the 15 selected genes did not generalise across held-out cohorts or folds. We read these as
@@ -870,49 +889,47 @@
 
   <p>Each fraction is a ratio of two estimated AUCs, and neither is measured without error. We therefore
   interpret a subtype's <i>position along the axis</i> rather than the particular percentage attached
-  to it. The separation between the fusion-defined entities and the splicing and cohesin subtypes exceeds
-  this uncertainty; a difference of a few percentage points between adjacent subtypes does not,
-  and we draw no conclusion from one. The ordering is at least not an artefact of subtype prevalence: the
+  to it. A difference of a few percentage points between adjacent subtypes does not support a biological
+  distinction. The ordering is at least not an artefact of subtype prevalence: the
   share is uncorrelated with the number of carriers (r = 0.02, n = 27), so the mutations do not sit high
   merely because they are rarer than the fusions.</p>
 
   <h2>Conclusions</h2>
-  <p><b>Question 1, answered.</b> Every subtype in all three diseases takes a position on one normal
-  differentiation axis: AML entities on the primitive-to-myeloid continuum, B-ALL on Pro-B and Pre-B,
-  T-ALL on the early thymic states. None of that is new on its own. That PML-RARA arrests at the
-  promyelocyte and that T-ALL is thymic were known before this article, and their reappearance here is a
-  compatibility check on the method rather than a discovery. What the map adds is the common coordinate
-  system: a CBFB-MYH11 AML, an ETV6-RUNX1 B-ALL and a TLX3 T-ALL can be read against the same 35 columns,
-  and the finer distinctions <i>within</i> a shared background — the AML entities against each other, the
-  myelodysplasia-related mutations against the cytogenetic subtypes — become visible where a
-  disease-by-disease analysis would leave them obscured.</p>
+  <p><b>Acute-leukaemia subtypes differ not only in how strongly they alter the transcriptome, but in what
+  kind of transcriptomic signal they leave.</b> By placing 1,714 AML, B-ALL and T-ALL samples on the same
+  35-state haematopoietic reference, we recovered a coherent developmental map: AML subtypes distributed
+  along the primitive-to-myeloid continuum, B-ALL around Pro-B and Pre-B states, and T-ALL around early
+  thymic states. The familiar locations of entities such as PML-RARA and ETV6-RUNX1 provide biological
+  checks on the map. The contribution is the shared coordinate system itself, which makes differences among
+  diseases and among molecular subtypes directly comparable rather than treating each leukaemia as a
+  separate landscape.</p>
 
-  <p><b>Question 2, answered.</b> Across the 27 subtypes whose estimates are interpretable, composition and
-  expression divide the work unevenly, and the division is orderly. At one end, the fusion-defined entities
-  are almost entirely compositional: CEBPA 2%, PML-RARA 5%, RUNX1-RUNX1T1 8% and CBFB-MYH11 13%
-  expression-beyond-composition, each already identified with held-out AUC 0.93–0.96 from the 35 state fractions alone.
-  At the other end, STAG2 (67%), SF3B1 (64%) and U2AF1 (59%) begin near chance under composition and take
-  most of their detectability from expression. This pattern is consistent with, but does not prove, a
-  within-state transcriptional effect. The same split appears inside the lymphoid diseases, with ETV6-RUNX1 at 11%
-  and iAMP21 at 66%.</p>
+  <p><b>That common map revealed a systematic division in where subtype information resides.</b> Across the
+  27 subtypes with interpretable estimates, fusion- and aneuploidy-defined entities were identified largely
+  by differentiation-state composition: the median expression-beyond-composition share was 19% for AML
+  entities and 18% for B-ALL subtypes. PML-RARA, RUNX1-RUNX1T1 and CBFB-MYH11, for example, were already
+  classified with held-out AUCs of 0.93–0.96 from the 35 state weights alone. In contrast,
+  myelodysplasia-related point mutations had a median expression share of 54%. STAG2, SF3B1 and U2AF1 began
+  close to chance from composition and gained most of their detectable signal when genes were added. The
+  same contrast was visible within B-ALL, from composition-led ETV6-RUNX1 (11%) to expression-led iAMP21
+  (66%). Thus, the main finding is an ordered spectrum: some lesions are recorded primarily in <i>where</i>
+  leukaemic cells sit in the differentiation hierarchy, whereas others are recorded primarily in
+  <i>what they express beyond that position</i>.</p>
 
-  <p><b>What is robust, and what is not.</b> We interpret the ordering of the subtypes rather than the
-  individual percentages. Each fraction divides one estimated AUC by another, both carry error, and neither is
-  accompanied by an uncertainty interval here. The gap between the fusion entities and the splicing and
-  cohesin subtypes exceeds that uncertainty; a difference of a few percentage points between neighbouring
-  subtypes does not, and no claim in this article rests on one. Mechanism class does not predict
-  position: SRSF2, a splicing factor, sits at 30% and therefore nearer the compositional end than several
-  cytogenetic subtypes. Splicing and chromatin subtypes are not, as a class, expression-dominated.</p>
+  <p><b>Two checks strengthen that interpretation.</b> The early-thymic contrast reproduced in
+  two independent T-ALL cohorts and separated T-ALL from AML and B-ALL with AUCs of 0.992 and 0.935,
+  respectively. The residual expression directions of SF3B1, STAG2 and U2AF1 also agreed across held-out AML
+  cohorts after adjustment for composition and cohort. Together, these checks show that the principal signals
+  are not confined to a single cohort or explained by cohort structure alone.</p>
 
-  <p><b>What would settle it.</b> The expression-beyond-composition share defined here is a statement about held-out
-  predictability, not about single cells. Three measurements would convert it into one: genotype-resolved
-  single-cell data, in which mutant and wild-type cells can be compared within a cell type rather
-  than across a bulk cohort; deconvolution scored against pseudobulk mixed at known proportions rather than
-  against a projected single-cell census; and the measured blast percentage already recorded for much of this
-  cohort, used alongside a stronger external anchor on the composition axis. We have already included blast
-  percentage as an AML sensitivity feature; it tests clinical burden, but it cannot validate the individual
-  state fractions. Until then, the result is an ordering of
-  subtypes by held-out predictive contribution, not a measured biological fraction.</p>
+  <p>This spectrum is not a claim that every fusion is compositional or every splicing or chromatin lesion
+  is expression-dominated; SRSF2 is an important counterexample. Nor are the reported shares literal
+  biological fractions. Their defensible interpretation is comparative: the class-level separation and the
+  broad ordering of subtypes are more informative than small differences between adjacent percentages.
+  Within that boundary, the analysis identifies a concrete biological distinction that bulk expression
+  alone normally obscures and supplies testable hypotheses for genotype-resolved single-cell studies: lesions
+  at the compositional end should chiefly redistribute malignant cells across developmental states, whereas
+  lesions at the expression end should remain distinguishable among cells occupying the same state.</p>
 
   <h3>Scope and limitations</h3>
   <p><b>The thymic negative control does not pass.</b> The 16 matched specimens are AML, so any weight they
@@ -923,7 +940,8 @@
   across subtypes, and why we read T-ALL's thymic enrichment as a contrast against the other rows rather than
   as an absolute fraction. It does not propagate into Part 4, where every subtype is compared against
   same-disease controls that carry the same bleed — but the absolute thymic weight of any individual AML
-  sample is not interpretable.</p>
+  sample is not interpretable. The replicated T-ALL contrast shows that the signal rises well above this
+  baseline; it does not turn the weights into calibrated cell fractions.</p>
   <p><b>The matched benchmark selects a method; it does not validate the compositions.</b> Two limits
   compound. The single-cell "truth" is itself a projection of each cell onto the same 35-state reference
   using the same marker genes as the bulk deconvolution, so the two sides share their errors: this supports
@@ -964,13 +982,18 @@
   neighbours, and we did not import thymic single-positive CD4 or CD8 cells, because BoneMarrowMap already
   contributes mature T and NK states and two near-identical sets of columns would let the fit divide weight
   between them arbitrarily.</p>
+  <p>For the cell-level visualization, mature CD4, CD8 and regulatory T cells from both atlases were retained
+  temporarily as matched bridge populations. We calculated a 50-dimensional expression space and aligned the
+  mean and shrinkage-covariance structure of the Park bridge cells to their BoneMarrowMap counterparts. Park
+  bridge cells were then removed before the UMAP was fitted and displayed. Cross-atlas neighbour mixing among
+  the three bridge groups and within-state neighbour purity among the displayed cells were calculated as
+  integration diagnostics. This correction is used only for the reference visualization; the deconvolution
+  uses the uncorrected state-specific signatures described next.</p>
   <p>Every state was then subsampled to 150 cells and summarised as a counts-per-10,000 signature. Ribosomal,
   mitochondrial and sex-linked genes were removed; cell-cycle genes were deliberately retained, since
   proliferation is part of what distinguishes progenitor states. InstaPrism and NNLS use all genes shared with
   the bulk matrix; MuSiC uses a panel of the 20 most specific genes per state.<d-footnote>Reference file
-  <code>reference_merged_fine.npz</code>; built by <code>export_merged_native.py</code>. The separate
-  27-state Cordes-native reference in the same directory is an alternative benchmark and is not used by any
-  figure in this article.</d-footnote></p>
+  <code>reference_merged_fine.npz</code>; built by <code>export_merged_native.py</code>.</d-footnote></p>
 
   <h3>What the deconvolution estimates mean</h3>
   <p>For each bulk sample, we fit its linear counts-per-10,000 expression profile to a matrix of
@@ -981,6 +1004,16 @@
   estimator;<a class="cite" href="#ref-nnls">6</a> MuSiC uses multi-subject single-cell
   weighting;<a class="cite" href="#ref-music">7</a> and InstaPrism is a fast fixed-point implementation of the
   BayesPrism model.<a class="cite" href="#ref-instaprism">8</a><a class="cite" href="#ref-bayesprism">9</a></p>
+
+  <h3>Additional validation analyses</h3>
+  <p>For the pan-lineage stress test, we summed ETP-T, DN-T and DP-T weights in each sample and bootstrapped
+  the AUC for T-ALL versus AML and T-ALL versus B-ALL. The two T-ALL cohorts were summarized separately.</p>
+  <p>For the residual-expression audit, log-CPM expression was adjusted within disease for 12 principal
+  components of the estimated composition and for cohort indicators. For each AML subtype, the 50 largest
+  residual effects were selected without the cohort being evaluated; replication was the proportion retaining
+  the same direction in that held-out cohort. Ribosomal, mitochondrial, sex-linked and cell-cycle genes were
+  flagged as technical controls, and the top 20 specific genes for each reference state were flagged as
+  state-marker controls.</p>
 
   <h2>References</h2>
   <div class="ref-list">
@@ -1008,8 +1041,11 @@
   <h3>Reproducibility</h3>
   <p>Pipeline in <code>acute_leukemia_map/writeup_pipeline/</code>. The standardised merged-35
   analysis is driven by a shared config module (<code>merged35.py</code>). The matched-method benchmark is
-  generated by <code>story_completion_stats.py</code>; the subtype composition/intrinsic model is generated
-  by <code>comp_vs_intrinsic_merged.py</code>. Method estimates:
+  generated by <code>story_completion_stats.py</code>; that script also produces the pan-lineage stress test.
+  The subtype composition/expression model is generated by
+  <code>comp_vs_intrinsic_merged.py</code>, and <code>story_completion_expression.py</code> produces the
+  cross-cohort residual audit. The integrated cell-level reference figure, exported embedding and QC table
+  are produced by <code>acute_leukemia_map/integrate_reference_atlas.py</code>. Method estimates:
   <code>instaprism_theta_merged.csv</code>, <code>music_theta_merged.csv</code>,
   <code>nnls_theta_merged.csv</code>.</p>
   <p>Every figure in this article is drawn in the browser from the same inputs as the corresponding
@@ -1067,6 +1103,12 @@
       bar.appendChild(Object.assign(document.createElement("b"), {textContent:"Data:"}));
       files.forEach((f,i)=>{
         if(i) bar.appendChild(document.createTextNode("·"));
+        if(f.href){
+          const a=document.createElement("a");
+          a.href=f.href; a.download=f.name; a.textContent=f.label;
+          bar.appendChild(a);
+          return;
+        }
         const b = document.createElement("button");
         b.type = "button";
         b.textContent = f.label;
@@ -1079,11 +1121,13 @@
 
     const P = window.PERSAMPLE, M = window.MATCHED, I = window.INTRINSIC;
 
-    if(P) attach("fig-reference", [{
-      label:"35 reference states (CSV)", name:"reference_states.csv",
-      build:()=>csv(["column","state","lineage"],
-                    P.states.map((s,j)=>[j+1, s, P.lineages[j]]))
-    }]);
+    if(P) attach("fig-reference", [
+      {label:"integrated 35-state embedding (CSV)", name:"reference_joint_embedding.csv",
+       href:"data/reference_joint_embedding.csv"},
+      {label:"35 reference states (CSV)", name:"reference_states.csv",
+       build:()=>csv(["column","state","lineage"],
+                     P.states.map((s,j)=>[j+1, s, P.lineages[j]]))}
+    ]);
 
     if(M){
       const resolutions = Object.keys(M.axes);
@@ -1152,6 +1196,21 @@
   (function(){
     const D=window.PERSAMPLE, host=document.getElementById("refStates");
     if(!D || !host) return;
+    // Matches matplotlib's tab20 → tab20b → tab20c sequence used in panel b.
+    const STATE_COLORS=[
+      "#1f77b4","#aec7e8","#ff7f0e","#ffbb78","#2ca02c","#98df8a","#d62728","#ff9896","#9467bd","#c5b0d5","#8c564b","#c49c94","#e377c2","#f7b6d2","#7f7f7f","#c7c7c7","#bcbd22","#dbdb8d","#17becf","#9edae5",
+      "#393b79","#5254a3","#6b6ecf","#9c9ede","#637939","#8ca252","#b5cf6b","#cedb9c","#8c6d31","#bd9e39","#e7ba52","#e7cb94","#843c39","#ad494a","#d6616b"
+    ];
+    // The embedding uses this canonical order; persample.js groups the three thymic
+    // states at the end, so indexing D.states directly would shift colours after Plasma.
+    const UMAP_STATE_ORDER=[
+      "HSC","MPP-MkEry","MPP-MyLy","LMPP","MLP","CLP","Cycling-Prog",
+      "GMP","GMP-Neut","GMP-Mono","ProMono","Mono","EoBasoMast","cDC","pDC",
+      "MEP","Early-Ery","Late-Ery","Mega","Pre-ProB","Pro-B","Pre-B","Immature-B",
+      "Mature-B","Plasma","ETP-T","DN-T","DP-T","CD4-Naive","CD4-Mem","Treg",
+      "CD8-Naive","CD8-Mem","NK","NK-CD56hi"
+    ];
+    const stateColor=Object.fromEntries(UMAP_STATE_ORDER.map((state,i)=>[state,STATE_COLORS[i]]));
     const groups=[];   // coarse lineages, in reference-state order
     D.states.forEach((s,j)=>{
       const g=D.lineages[j];
@@ -1173,51 +1232,9 @@
       col.style.setProperty("--c", FIG.LINEAGE[g.name]);
       col.innerHTML="<h5>"+g.name+"</h5><span class='lin-n'>"+g.states.length
         +(g.states.length===1?" state":" states")+"</span><ul>"
-        + g.states.map(s=>"<li>"+s+"</li>").join("") + "</ul>";
+        + g.states.map(s=>"<li style='--cellc:"+stateColor[s]+"'>"+s+"</li>").join("") + "</ul>";
       host.appendChild(col);
     });
-  })();
-
-  // ---- Section 2: motion occurs inside the persistent deconvolution infographic ---
-  (function(){
-    const graphic=document.getElementById("deconvInfographic"), replay=document.getElementById("deconvReplay"),
-          status=document.getElementById("deconvStatus"), stages=[...document.querySelectorAll("#deconvInfographic .deconv-stage")];
-    if(!graphic || !replay || !status || stages.length!==4) return;
-    const runClasses=["run-cells","run-bulk","run-reference","run-weights"];
-    const messages=["1 · Cells pool","2 · Bulk profile forms","3 · Reference is searched","4 · Weights resolve"];
-    let timers=[];
-    const clear=()=>{
-      timers.forEach(clearTimeout); timers=[];
-      graphic.classList.remove(...runClasses,"manual-motion");
-      stages.forEach(s=>s.classList.remove("is-active"));
-    };
-    const step=i=>{
-      stages.forEach((s,j)=>s.classList.toggle("is-active",i===j));
-      graphic.classList.add(runClasses[i]);
-      status.textContent=messages[i];
-    };
-    const play=(manual=false)=>{
-      clear();
-      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches && !manual){
-        status.textContent="Press Replay to animate";
-        return;
-      }
-      if(manual) graphic.classList.add("manual-motion");
-      void graphic.offsetWidth;
-      step(0);
-      [1250,2600,4100].forEach((delay,i)=>timers.push(setTimeout(()=>step(i+1),delay)));
-      timers.push(setTimeout(()=>{
-        stages.forEach(s=>s.classList.remove("is-active"));
-        status.textContent="35 weights · sum = 1";
-      },5450));
-    };
-    replay.addEventListener("click",()=>play(true));
-    if("IntersectionObserver" in window){
-      const observer=new IntersectionObserver(entries=>{
-        if(entries.some(e=>e.isIntersecting)){ play(false); observer.disconnect(); }
-      },{threshold:.35});
-      observer.observe(graphic);
-    } else play(false);
   })();
 
   // ---- Section 4: subtype prediction and its sources --------------------------
