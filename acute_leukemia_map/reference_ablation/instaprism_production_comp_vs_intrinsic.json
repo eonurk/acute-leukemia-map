@@ -1,0 +1,234 @@
+{
+  "PML-RARA": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 66,
+    "auc_comp": 0.9612259582355092,
+    "auc_both": 0.9930315126787223,
+    "cell_intrinsic_frac": 0.06451018570883682
+  },
+  "CBFB-MYH11": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 107,
+    "auc_comp": 0.9309158152074444,
+    "auc_both": 0.9958051525005487,
+    "cell_intrinsic_frac": 0.1308766900986018
+  },
+  "RUNX1-RUNX1T1": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 63,
+    "auc_comp": 0.9596886914141594,
+    "auc_both": 0.9984649194160647,
+    "cell_intrinsic_frac": 0.07779128779479705
+  },
+  "KMT2A": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 113,
+    "auc_comp": 0.8473101721703984,
+    "auc_both": 0.9601978701493428,
+    "cell_intrinsic_frac": 0.24530252159209298
+  },
+  "NUP98": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 28,
+    "auc_comp": 0.7041890729733093,
+    "auc_both": 0.8647315935974207,
+    "cell_intrinsic_frac": 0.4401662028798995
+  },
+  "GATA2, MECOM": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 14,
+    "auc_comp": 0.7722675956275671,
+    "auc_both": 0.977527961704156,
+    "cell_intrinsic_frac": 0.4298394702251056
+  },
+  "NPM1": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 311,
+    "auc_comp": 0.8331457602951735,
+    "auc_both": 0.9736719112463206,
+    "cell_intrinsic_frac": 0.2966740218591306
+  },
+  "CEBPA": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 31,
+    "auc_comp": 0.9383588105808904,
+    "auc_both": 0.9451279811788318,
+    "cell_intrinsic_frac": 0.015207245745402442
+  },
+  "ASXL1": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 91,
+    "auc_comp": 0.6292151904459781,
+    "auc_both": 0.7291151380225294,
+    "cell_intrinsic_frac": 0.43602508519855165
+  },
+  "BCOR": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 36,
+    "auc_comp": 0.6320017625557885,
+    "auc_both": 0.5880097045172712,
+    "cell_intrinsic_frac": 0.0
+  },
+  "EZH2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 33,
+    "auc_comp": 0.5291346093202294,
+    "auc_both": 0.526815799923251,
+    "cell_intrinsic_frac": 0.0
+  },
+  "SF3B1": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 25,
+    "auc_comp": 0.604853805532452,
+    "auc_both": 0.8048752406594625,
+    "cell_intrinsic_frac": 0.656076350097675
+  },
+  "SRSF2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 73,
+    "auc_comp": 0.8060617632296102,
+    "auc_both": 0.9317790506734456,
+    "cell_intrinsic_frac": 0.29116115579890733
+  },
+  "STAG2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 54,
+    "auc_comp": 0.6150000380737525,
+    "auc_both": 0.8717632002585209,
+    "cell_intrinsic_frac": 0.6906632017537442
+  },
+  "U2AF1": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 40,
+    "auc_comp": 0.6097127055399347,
+    "auc_both": 0.7337889604622279,
+    "cell_intrinsic_frac": 0.5307190496804468
+  },
+  "ZRSR2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 10,
+    "auc_comp": 0.2794595937119302,
+    "auc_both": 0.5633296696380808,
+    "cell_intrinsic_frac": 1.0
+  },
+  "complex karyotype": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 200,
+    "auc_comp": 0.69015602567031,
+    "auc_both": 0.7938756565975174,
+    "cell_intrinsic_frac": 0.35293713037707797
+  },
+  "\u22127 / del(7q)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 113,
+    "auc_comp": 0.6715026730441955,
+    "auc_both": 0.807690858060233,
+    "cell_intrinsic_frac": 0.44261368658986133
+  },
+  "del(5q)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 86,
+    "auc_comp": 0.716294286371457,
+    "auc_both": 0.8933869904892905,
+    "cell_intrinsic_frac": 0.45017427723669134
+  },
+  "i(17q) / del(17p)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 70,
+    "auc_comp": 0.6652204207670863,
+    "auc_both": 0.5985241958782133,
+    "cell_intrinsic_frac": 0.0
+  },
+  "del(12p)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 21,
+    "auc_comp": 0.7656002753571942,
+    "auc_both": 0.7287358540661799,
+    "cell_intrinsic_frac": 0.0
+  },
+  "del(13q)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 19,
+    "auc_comp": 0.8155705484565106,
+    "auc_both": 0.756268550704397,
+    "cell_intrinsic_frac": 0.0
+  },
+  "HeH": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 46,
+    "auc_comp": 0.873041555576106,
+    "auc_both": 0.9602866483648975,
+    "cell_intrinsic_frac": 0.18954513040670906
+  },
+  "ETV6::RUNX1": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 23,
+    "auc_comp": 0.9488203109320905,
+    "auc_both": 0.982861571158438,
+    "cell_intrinsic_frac": 0.07049900480727578
+  },
+  "T-ALL": {
+    "lineage": "ALL",
+    "tier": "T-ALL subtype",
+    "n_pos": 19,
+    "auc_comp": 0.996875,
+    "auc_both": 0.996875,
+    "cell_intrinsic_frac": 0.0
+  },
+  "iAMP21": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 15,
+    "auc_comp": 0.8055423280423281,
+    "auc_both": 0.9774537037037037,
+    "cell_intrinsic_frac": 0.36005873308307124
+  },
+  "PAX5alt": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 14,
+    "auc_comp": 0.8696725379327178,
+    "auc_both": 0.9468907644053071,
+    "cell_intrinsic_frac": 0.17278993575834178
+  },
+  "KMT2A-r": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 10,
+    "auc_comp": 0.9070480510752688,
+    "auc_both": 0.9718381976446493,
+    "cell_intrinsic_frac": 0.13731433125339143
+  },
+  "BCR::ABL1": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 9,
+    "auc_comp": 0.7715493791602663,
+    "auc_both": 0.9059579813108039,
+    "cell_intrinsic_frac": 0.33108993624547933
+  }
+}

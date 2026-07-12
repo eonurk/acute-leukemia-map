@@ -1,0 +1,234 @@
+{
+  "PML-RARA": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 66,
+    "auc_comp": 0.9794739574755299,
+    "auc_both": 0.9921919856430312,
+    "cell_intrinsic_frac": 0.02583956776721119
+  },
+  "CBFB-MYH11": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 107,
+    "auc_comp": 0.9214595952103236,
+    "auc_both": 0.9964262561067271,
+    "cell_intrinsic_frac": 0.151012683100884
+  },
+  "RUNX1-RUNX1T1": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 63,
+    "auc_comp": 0.9616565814107195,
+    "auc_both": 0.9980769427754037,
+    "cell_intrinsic_frac": 0.07312195814915912
+  },
+  "KMT2A": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 113,
+    "auc_comp": 0.8227250844972691,
+    "auc_both": 0.9637499073111193,
+    "cell_intrinsic_frac": 0.30409671374713576
+  },
+  "NUP98": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 28,
+    "auc_comp": 0.6364645530170949,
+    "auc_both": 0.8478352289466342,
+    "cell_intrinsic_frac": 0.6076747216480718
+  },
+  "GATA2, MECOM": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 14,
+    "auc_comp": 0.7878115018849797,
+    "auc_both": 0.9756898651106156,
+    "cell_intrinsic_frac": 0.3949597773792115
+  },
+  "NPM1": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 311,
+    "auc_comp": 0.8307012116392437,
+    "auc_both": 0.9774355053591733,
+    "cell_intrinsic_frac": 0.3073384615782646
+  },
+  "CEBPA": {
+    "lineage": "AML",
+    "tier": "AML entity",
+    "n_pos": 31,
+    "auc_comp": 0.9569137845238224,
+    "auc_both": 0.9590116107097065,
+    "cell_intrinsic_frac": 0.004570311811155636
+  },
+  "ASXL1": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 91,
+    "auc_comp": 0.6964794315522131,
+    "auc_both": 0.7886528290045772,
+    "cell_intrinsic_frac": 0.3193226886783863
+  },
+  "BCOR": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 36,
+    "auc_comp": 0.6908570989413203,
+    "auc_both": 0.7044524243811234,
+    "cell_intrinsic_frac": 0.06649627893117982
+  },
+  "EZH2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 33,
+    "auc_comp": 0.648948017723739,
+    "auc_both": 0.5537324807079684,
+    "cell_intrinsic_frac": 0.0
+  },
+  "SF3B1": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 25,
+    "auc_comp": 0.6360992790827883,
+    "auc_both": 0.7754577563523218,
+    "cell_intrinsic_frac": 0.5059159673517717
+  },
+  "SRSF2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 73,
+    "auc_comp": 0.7847877899449097,
+    "auc_both": 0.9262842703767321,
+    "cell_intrinsic_frac": 0.331929865267545
+  },
+  "STAG2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 54,
+    "auc_comp": 0.6577618883270424,
+    "auc_both": 0.8600429285085115,
+    "cell_intrinsic_frac": 0.5618247830041387
+  },
+  "U2AF1": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 40,
+    "auc_comp": 0.5874472154307591,
+    "auc_both": 0.6919971633784238,
+    "cell_intrinsic_frac": 0.544539023952131
+  },
+  "ZRSR2": {
+    "lineage": "AML",
+    "tier": "MDR mutation",
+    "n_pos": 10,
+    "auc_comp": 0.30203458708131603,
+    "auc_both": 0.536296993072694,
+    "cell_intrinsic_frac": 1.0
+  },
+  "complex karyotype": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 200,
+    "auc_comp": 0.7218003652986983,
+    "auc_both": 0.7763982333120619,
+    "cell_intrinsic_frac": 0.19753334657432853
+  },
+  "\u22127 / del(7q)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 113,
+    "auc_comp": 0.6608232507927954,
+    "auc_both": 0.8076005192324146,
+    "cell_intrinsic_frac": 0.477168467744745
+  },
+  "del(5q)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 86,
+    "auc_comp": 0.6874655885439052,
+    "auc_both": 0.886935507407269,
+    "cell_intrinsic_frac": 0.5155120557426945
+  },
+  "i(17q) / del(17p)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 70,
+    "auc_comp": 0.6797946533494548,
+    "auc_both": 0.6632815378075474,
+    "cell_intrinsic_frac": 0.0
+  },
+  "del(12p)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 21,
+    "auc_comp": 0.6114836098757133,
+    "auc_both": 0.6022397614308256,
+    "cell_intrinsic_frac": 0.0
+  },
+  "del(13q)": {
+    "lineage": "AML",
+    "tier": "MDS cytogenetics",
+    "n_pos": 19,
+    "auc_comp": 0.7027349990979672,
+    "auc_both": 0.7325847583618814,
+    "cell_intrinsic_frac": 0.12833927499871078
+  },
+  "HeH": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 46,
+    "auc_comp": 0.8945479142985324,
+    "auc_both": 0.957955166849066,
+    "cell_intrinsic_frac": 0.1384573363082756
+  },
+  "ETV6::RUNX1": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 23,
+    "auc_comp": 0.9573213623734513,
+    "auc_both": 0.9869064828614009,
+    "cell_intrinsic_frac": 0.060761401889921185
+  },
+  "T-ALL": {
+    "lineage": "ALL",
+    "tier": "T-ALL subtype",
+    "n_pos": 19,
+    "auc_comp": 0.996875,
+    "auc_both": 0.996875,
+    "cell_intrinsic_frac": 0.0
+  },
+  "iAMP21": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 15,
+    "auc_comp": 0.6259358465608467,
+    "auc_both": 0.9635350529100529,
+    "cell_intrinsic_frac": 0.7283142973325817
+  },
+  "PAX5alt": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 14,
+    "auc_comp": 0.9128023129503827,
+    "auc_both": 0.95375672998095,
+    "cell_intrinsic_frac": 0.09025632971281028
+  },
+  "KMT2A-r": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 10,
+    "auc_comp": 0.9631486415130568,
+    "auc_both": 0.9859511008704558,
+    "cell_intrinsic_frac": 0.04692336187026691
+  },
+  "BCR::ABL1": {
+    "lineage": "ALL",
+    "tier": "B-ALL subtype",
+    "n_pos": 9,
+    "auc_comp": 0.7492456183862434,
+    "auc_both": 0.8226053134067247,
+    "cell_intrinsic_frac": 0.22739766510910842
+  }
+}

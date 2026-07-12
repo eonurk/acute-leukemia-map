@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import sys
+import json
 
 import matplotlib
 matplotlib.use("Agg")
@@ -113,10 +114,115 @@ def fingerprints(tables: dict[str, dict[str, pd.DataFrame]]) -> None:
     plt.close(fig)
 
 
+def _coarse(d: pd.DataFrame) -> pd.DataFrame:
+    groups = {g: [s for s, lin in MG.STATE_ORDER if lin == g] for g in ["primitive", "myeloid", "ery/mega", "B", "T/NK"]}
+    out = pd.DataFrame({g: d[v].sum(axis=1) for g, v in groups.items()})
+    return out.div(out.sum(axis=1), axis=0).fillna(0)
+
+
+def distill_matched_figures(tables: dict[str, dict[str, pd.DataFrame]]) -> None:
+    truth_f = pd.read_csv(HERE / "matched_sc_benchmark" / "sc_composition.csv", index_col=0)[NO_THYMIC]
+    truth_f = truth_f.div(truth_f.sum(axis=1), axis=0)
+    truth_c = _coarse(truth_f)
+    records = []
+    for method in ("NNLS", "InstaPrism"):
+        for ref in ("production", "integrated"):
+            p = tables[method][ref].reindex(truth_f.index)
+            for label, truth, pred in (("Five broad lineages", truth_c, _coarse(p)),
+                                       ("32 non-thymic states", truth_f, p[NO_THYMIC].div(p[NO_THYMIC].sum(axis=1), axis=0))):
+                rs = [np.corrcoef(truth.loc[s], pred.loc[s])[0, 1] for s in truth.index]
+                records.append((method, ref, label, float(np.nanmean(rs)), rs))
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.5), sharey=True)
+    for ax, resolution in zip(axes, ("Five broad lineages", "32 non-thymic states")):
+        part = [r for r in records if r[2] == resolution]
+        for i, (method, ref, _, mean, vals) in enumerate(part):
+            x = i // 2 + (-.16 if ref == "production" else .16)
+            ax.scatter(np.repeat(x, len(vals)) + np.linspace(-.055, .055, len(vals)), vals, s=9,
+                       color=NF.MUTED if ref == "production" else (NF.ORANGE if method == "NNLS" else NF.BLUE), alpha=.45)
+            ax.scatter([x], [mean], s=36, marker="D" if ref == "integrated" else "o",
+                       color=NF.ORANGE if method == "NNLS" else NF.BLUE, zorder=3)
+            ax.text(x, mean + .035, f"{mean:.2f}", ha="center", fontsize=7)
+        ax.set_xticks([0, 1]); ax.set_xticklabels(["NNLS", "InstaPrism"]); ax.set_title(resolution, fontsize=9, fontweight="bold")
+        ax.set_ylim(-.05, 1.05); ax.grid(axis="y", color=NF.GRID, lw=.5); NF.despine(ax)
+    axes[0].set_ylabel("per-specimen Pearson r")
+    handles = [plt.Line2D([], [], marker="o", ls="", color=NF.MUTED, label="production"),
+               plt.Line2D([], [], marker="D", ls="", color=NF.INK, label="donor-integrated")]
+    fig.legend(handles=handles, ncol=2, loc="upper center", frameon=False, fontsize=7)
+    fig.suptitle("Matched-sample benchmark: production versus donor-integrated reference", fontsize=11, fontweight="bold", y=1.02)
+    fig.tight_layout()
+    fig.savefig(OUT / "figure_distill_matched_benchmark_reference_ablation.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+    fig, axes = plt.subplots(4, 4, figsize=(8.4, 8.6), sharex=True, sharey=True)
+    series = [("NNLS", "production", NF.MUTED, "o"), ("NNLS", "integrated", NF.ORANGE, "o"),
+              ("InstaPrism", "production", NF.MUTED, "s"), ("InstaPrism", "integrated", NF.BLUE, "s")]
+    for ax, sample in zip(axes.ravel(), truth_f.index):
+        ax.plot([0, .6], [0, .6], color=NF.MUTED, lw=.5, ls=(0, (3, 3)))
+        for method, ref, color, marker in series:
+            p = tables[method][ref].loc[sample, NO_THYMIC].astype(float); p /= p.sum()
+            r = np.corrcoef(truth_f.loc[sample], p)[0, 1]
+            ax.scatter(truth_f.loc[sample], p, s=7, color=color, marker=marker, alpha=.55, edgecolors="none")
+        ax.set_title(sample, fontsize=6); ax.set_xlim(-.02,.62); ax.set_ylim(-.02,.62); ax.tick_params(labelsize=5)
+        NF.despine(ax)
+    fig.supxlabel("single-cell projected fraction", fontsize=8); fig.supylabel("bulk deconvolved fraction", fontsize=8)
+    fig.suptitle("Per-specimen matched validation — NNLS and InstaPrism reference ablation", fontsize=10.5, fontweight="bold", y=.995)
+    fig.tight_layout(rect=(.03,.03,1,.965))
+    fig.savefig(OUT / "figure_distill_matched_specimens_reference_ablation.png", dpi=220)
+    plt.close(fig)
+
+
+def distill_state_map(tables: dict[str, dict[str, pd.DataFrame]]) -> None:
+    rows = MG.rows()
+    common_samples = set(tables["InstaPrism"]["production"].index) & set(tables["InstaPrism"]["integrated"].index)
+    rows = rows[rows["samples"].apply(lambda ss: any(s in common_samples for s in ss))].reset_index(drop=True)
+    samples = [[s for s in r.samples if s in common_samples] for r in rows.itertuples()]
+    mats = []
+    for ref in ("production", "integrated"):
+        t = tables["InstaPrism"][ref][A.CELL_STATE_ORDER]
+        m = np.vstack([t.loc[[s for s in ss if s in t.index]].mean().to_numpy() for ss in samples])
+        mats.append(m / m.sum(axis=1, keepdims=True))
+    z = [(m - m.mean(0)) / np.maximum(m.std(0), 1e-8) for m in mats]
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharey=True)
+    labels = [f"{r.name} (n={r.n})" for r in rows.itertuples()]
+    for ax, mat, title, cmap in zip(axes.ravel(), [mats[0], mats[1], z[0], z[1]],
+                                    ["Production · absolute", "Integrated · absolute", "Production · state z-score", "Integrated · state z-score"],
+                                    [NF.SEQ, NF.SEQ, NF.DIVERGING, NF.DIVERGING]):
+        vmax = np.percentile(mat, 99) if "absolute" in title else np.percentile(np.abs(mat), 99)
+        ax.imshow(mat, aspect="auto", cmap=cmap, vmin=0 if "absolute" in title else -vmax, vmax=vmax)
+        ax.set_title(title, fontsize=9, fontweight="bold"); ax.set_xticks(range(35)); ax.set_xticklabels(A.CELL_STATE_ORDER, rotation=60, ha="right", fontsize=4.7)
+        ax.set_yticks(range(len(labels))); ax.set_yticklabels(labels, fontsize=5.4); ax.tick_params(length=0)
+    fig.suptitle("Differentiation-state map — InstaPrism reference ablation", fontsize=11, fontweight="bold")
+    fig.tight_layout(rect=(.13, .02, 1, .96))
+    fig.savefig(OUT / "figure_distill_state_map_reference_ablation.png", dpi=220)
+    plt.close(fig)
+
+
+def distill_intrinsic_figure() -> None:
+    with open(OUT / "instaprism_production_comp_vs_intrinsic.json") as f: prod = pd.DataFrame.from_dict(json.load(f), orient="index")
+    with open(OUT / "instaprism_donor_integrated_comp_vs_intrinsic.json") as f: integ = pd.DataFrame.from_dict(json.load(f), orient="index")
+    common = prod.index.intersection(integ.index)
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.7))
+    for ax, col, title in zip(axes, ["auc_comp", "cell_intrinsic_frac"], ["Composition-only held-out AUC", "Expression share beyond composition"]):
+        x, y = prod.loc[common, col], integ.loc[common, col]
+        ax.scatter(x, y, s=np.sqrt(prod.loc[common, "n_pos"]) * 5, color=NF.BLUE, alpha=.72, edgecolors="white", lw=.35)
+        lo, hi = min(x.min(), y.min()), max(x.max(), y.max()); pad=(hi-lo)*.08
+        ax.plot([lo-pad, hi+pad], [lo-pad, hi+pad], color=NF.MUTED, lw=.7, ls=(0,(3,3)))
+        ax.set(xlim=(lo-pad,hi+pad), ylim=(lo-pad,hi+pad), xlabel="production", ylabel="donor-integrated", title=title)
+        ax.tick_params(labelsize=7); ax.title.set_fontsize(8.5); NF.despine(ax)
+    fig.suptitle("Composition versus intrinsic signal — InstaPrism reference ablation", fontsize=10.5, fontweight="bold")
+    fig.text(.5,.01,"Each point is a lesion; point area is carrier count. Diagonal = unchanged conclusion.", ha="center", fontsize=7, color=NF.MUTED)
+    fig.tight_layout(rect=(0,.06,1,.93))
+    fig.savefig(OUT / "figure_distill_comp_vs_intrinsic_reference_ablation.png", dpi=220)
+    plt.close(fig)
+
+
 def main() -> None:
     tables = {method: {ref: composition(path) for ref, path in paths.items()} for method, paths in SOURCES.items()}
     matched_scatter(tables)
     fingerprints(tables)
+    distill_matched_figures(tables)
+    distill_state_map(tables)
+    distill_intrinsic_figure()
     print(f"wrote {OUT / 'figure_matched_reference_ablation.png'}")
     print(f"wrote {OUT / 'figure_fingerprint_reference_ablation.png'}")
 
