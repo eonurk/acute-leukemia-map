@@ -36,6 +36,13 @@
     /* the reference-state key: six coarse lineages, each holding its fine states */
     .states-figure figure { font-family:var(--figfont); color:var(--ink); }
     .states-figure figcaption { font-family:initial; }
+    .ref-key-details { border-top:1px solid var(--rule); margin-top:1em; padding-top:.65em; }
+    .ref-key-details summary { color:var(--accent); cursor:pointer; font-size:.78rem; list-style:none; }
+    .ref-key-details summary::-webkit-details-marker { display:none; }
+    .ref-key-details summary::before { color:var(--muted); content:"+"; display:inline-block; font-family:var(--figfont);
+                                      margin-right:.42em; width:.65em; }
+    .ref-key-details[open] summary { margin-bottom:1em; }
+    .ref-key-details[open] summary::before { content:"−"; }
     #refStates { display:grid; grid-template-columns:repeat(6,1fr); column-gap:14px; }
     /* row 1: which atlas contributed the columns beneath it */
     .ref-src { grid-row:1; padding-bottom:6px; margin-bottom:10px; border-bottom:1px solid var(--rule);
@@ -74,6 +81,17 @@
                                 cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
     .fig-dl button:hover, .fig-dl a:hover { text-decoration:none; }
     .atlas-map img { display:block; height:auto; width:100%; }
+    .atlas-map-plot .atlas-interactive { display:none; }
+    .atlas-map-plot.ready picture { display:none; }
+    .atlas-map-plot.ready .atlas-interactive { display:block; }
+    .umap-controls { margin-bottom:.9em; }
+    .umap-controls { gap:8px; }
+    .umap-controls label { color:var(--muted); }
+    .umap-controls select { font-family:var(--figfont); font-size:.82rem; padding:4px 6px; border:1px solid #cfd6dc;
+                            border-radius:3px; background:#fff; color:var(--ink); }
+    .umap-plot canvas { cursor:grab; touch-action:none; }
+    .umap-plot canvas:active { cursor:grabbing; }
+    .umap-legend { min-height:1.4em; }
     .map-figure .ps-plot { overflow-x:auto; }
     .ps-controls { display:flex; align-items:center; gap:10px; margin-bottom:.9em; font-size:.82rem; }
     .ps-controls label { color:var(--muted); }
@@ -274,8 +292,8 @@
     .ref-list ol { padding-left:1.5em; } .ref-list li { margin:.45em 0; }
     /* Data-dense figures leave the text column, but stop short of a screen-wide poster. */
     d-figure.data-figure { grid-column:page; width:min(920px, calc(100vw - 48px)); margin:1.8rem auto; }
-    d-figure.data-figure.atlas-map { width:min(720px, calc(100vw - 48px)); }
-    .atlas-map-plot { width:min(1180px, calc(100vw - 48px)); margin:0 50% 1.3em; transform:translateX(-50%); }
+    d-figure.data-figure.atlas-map { width:min(920px, calc(100vw - 48px)); }
+    .atlas-map-plot { width:100%; margin:0 0 1.3em; }
     .atlas-map-plot img { display:block; height:auto; width:100%; }
     d-figure.states-figure { width:min(720px, calc(100vw - 48px)); }
     @media (max-width:850px) { .study-flow { grid-template-columns:repeat(2,1fr); } }
@@ -505,16 +523,35 @@
           <img src="figures/figure_joint_reference_atlas.png"
                alt="Two integrated UMAP views of the reference cells. Panel a colors the six broad state groups; panel b resolves the same cells into all 35 canonical states.">
         </picture>
+        <div class="atlas-interactive" aria-label="Interactive integrated reference UMAP">
+          <div class="ps-controls umap-controls">
+            <label for="umapColor">Colour cells by</label>
+            <select id="umapColor">
+              <option value="lineage">lineage family</option>
+              <option value="state">canonical state</option>
+              <option value="source">source atlas</option>
+            </select>
+            <span class="psmeta">Scroll to zoom · drag to pan · double-click to reset · hover for cell detail</span>
+          </div>
+          <div class="ps-plot umap-plot">
+            <canvas id="umapCanvas" aria-label="Interactive reference UMAP"></canvas>
+            <div class="ps-tip" id="umapTip"></div>
+          </div>
+          <div class="lgd umap-legend" id="umapLegend"></div>
+        </div>
       </div>
-      <div id="refStates"></div>
-      <figcaption><b>The integrated 35-state reference.</b> Panels a and b show the same bridge-cell-aligned
-      reference at two resolutions: six broad state groups, then all 35 canonical states. The key below is the
-      single colour guide for both panels: BoneMarrowMap contributes 32 marrow states, while the Park thymus
+      <details class="ref-key-details">
+        <summary>Reference-state guide: 35 canonical states and atlas provenance</summary>
+        <div id="refStates"></div>
+      </details>
+      <figcaption><b>The integrated 35-state reference.</b> The bridge-cell-aligned cells can be coloured by
+      broad lineage, canonical state, or source atlas.
+      Expand the reference-state guide for the canonical-state colours: BoneMarrowMap contributes 32 marrow states, while the Park thymus
       atlas contributes ETP-T, DN-T and DP-T <span class="src-thy">†</span>. The six BoneMarrowMap studies
       (45 donors) were first aligned within each canonical state; mature CD4, CD8 and regulatory T cells then
       served as temporary bridges to align the Park atlas, and the Park bridge cells were removed before
       plotting. Within-state BMM cross-donor mixing increased from 0.63 to 0.89, while ETP-T, DN-T and DP-T
-      retained distinct local structure. Panel b also marks the κ- and λ-light-chain plasma programs; both
+      retained distinct local structure. The canonical-state view also marks the κ- and λ-light-chain plasma programs; both
       remain one canonical <code>Plasma</code> reference state. This supports one visual coordinate system, but does not establish
       perfect separation of all 35 signatures in bulk mixtures; Part 2's AML negative control tests that
       harder question.</figcaption>
@@ -1235,6 +1272,146 @@
         + g.states.map(s=>"<li style='--cellc:"+stateColor[s]+"'>"+s+"</li>").join("") + "</ul>";
       host.appendChild(col);
     });
+  })();
+
+  // ---- Section 1: interactive reference UMAP --------------------------------
+  // The PNG above remains the no-JS / no-network fallback.  Once the exported
+  // point-level embedding loads, this explorable canvas replaces it.
+  (function(){
+    const root=document.querySelector(".atlas-map-plot"), D=window.PERSAMPLE;
+    const canvas=document.getElementById("umapCanvas"), tip=document.getElementById("umapTip"),
+          select=document.getElementById("umapColor"), legend=document.getElementById("umapLegend");
+    if(!root || !D || !canvas || !tip || !select || !legend || !window.fetch) return;
+
+    const STATE_ORDER=[
+      "HSC","MPP-MkEry","MPP-MyLy","LMPP","MLP","CLP","Cycling-Prog",
+      "GMP","GMP-Neut","GMP-Mono","ProMono","Mono","EoBasoMast","cDC","pDC",
+      "MEP","Early-Ery","Late-Ery","Mega","Pre-ProB","Pro-B","Pre-B","Immature-B",
+      "Mature-B","Plasma","ETP-T","DN-T","DP-T","CD4-Naive","CD4-Mem","Treg",
+      "CD8-Naive","CD8-Mem","NK","NK-CD56hi"
+    ];
+    const STATE_COLORS=[
+      "#1f77b4","#aec7e8","#ff7f0e","#ffbb78","#2ca02c","#98df8a","#d62728","#ff9896","#9467bd","#c5b0d5","#8c564b","#c49c94","#e377c2","#f7b6d2","#7f7f7f","#c7c7c7","#bcbd22","#dbdb8d","#17becf","#9edae5",
+      "#393b79","#5254a3","#6b6ecf","#9c9ede","#637939","#8ca252","#b5cf6b","#cedb9c","#8c6d31","#bd9e39","#e7ba52","#e7cb94","#843c39","#ad494a","#d6616b"
+    ];
+    const stateColor=Object.fromEntries(STATE_ORDER.map((s,i)=>[s,STATE_COLORS[i]]));
+    const stateLineage=Object.fromEntries(D.states.map((s,i)=>[s,D.lineages[i]]));
+    const lineageOrder=["primitive","myeloid","ery/mega","B","T/NK","thymic"];
+    const lineageColor=FIG.LINEAGE;
+    const sourceColor={BMM:"#5C6770",Thymus:"#B49FD8"};
+
+    function esc(s){ return String(s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]); }
+    fetch("data/reference_joint_embedding.csv")
+      .then(r=>{ if(!r.ok) throw new Error("embedding unavailable"); return r.text(); })
+      .then(text=>{
+        const rows=text.trim().split(/\r?\n/), points=[];
+        let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+        rows.slice(1).forEach(row=>{
+          const v=row.split(",");
+          if(v.length<8 || v[5]!=="True") return;
+          const x=Number(v[6]), y=Number(v[7]);
+          if(!Number.isFinite(x+y)) return;
+          points.push({source:v[0],state:v[1],donor:v[2],anchor:v[3],x,y,lineage:stateLineage[v[1]]||"other"});
+          minX=Math.min(minX,x); maxX=Math.max(maxX,x); minY=Math.min(minY,y); maxY=Math.max(maxY,y);
+        });
+        if(!points.length) throw new Error("empty embedding");
+        // Prevent the CSV's source/state ordering from deciding which cells sit on top.
+        // A fixed seed keeps the visual stable across reloads and exports.
+        let seed=0x5EED1234;
+        for(let i=points.length-1;i>0;i--){
+          seed=(seed*1664525+1013904223)>>>0;
+          const j=seed%(i+1); [points[i],points[j]]=[points[j],points[i]];
+        }
+        mount(points,{minX,maxX,minY,maxY});
+        root.classList.add("ready");
+      })
+      .catch(()=>{}); // Keep the archival PNG visible if opening the page from file://.
+
+    function mount(points, bounds){
+      const view={zoom:1, panX:0, panY:0}, pad={l:38,r:18,t:38,b:30};
+      let hover=-1, dragging=null, frame=0;
+      let geometry;
+      const queue=()=>{ if(!frame) frame=requestAnimationFrame(()=>{ frame=0; draw(); }); };
+      const reset=()=>{ view.zoom=1; view.panX=0; view.panY=0; queue(); };
+      const modeLabel={lineage:"lineage family",state:"canonical state",source:"source atlas"};
+      const color=p=>select.value==="state" ? stateColor[p.state]||"#999"
+        : select.value==="source" ? sourceColor[p.source]||"#999" : lineageColor[p.lineage]||"#999";
+      function swatch(c,label){ return "<i style='background:"+c+"'></i>"+label; }
+      function updateLegend(){
+        legend.innerHTML=select.value==="lineage"
+          ? lineageOrder.map(l=>swatch(lineageColor[l],l)).join("")
+          : select.value==="source"
+            ? swatch(sourceColor.BMM,"BoneMarrowMap")+swatch(sourceColor.Thymus,"Park thymus")
+            : "Each colour is one canonical state. Expand the reference-state guide to name all 35 colours.";
+      }
+      select.addEventListener("change",()=>{ updateLegend(); queue(); });
+      updateLegend();
+
+      function fit(){
+        const width=canvas.parentNode.clientWidth;
+        const height=Math.max(360,Math.min(520,width*.58));
+        const fitted=FIG.fit(canvas,height,0), xr=bounds.maxX-bounds.minX, yr=bounds.maxY-bounds.minY;
+        const base=Math.min((fitted.w-pad.l-pad.r)/xr,(fitted.h-pad.t-pad.b)/yr);
+        return {ctx:fitted.ctx,w:fitted.w,h:height,base,cx:(bounds.minX+bounds.maxX)/2,cy:(bounds.minY+bounds.maxY)/2};
+      }
+      function project(p,g){ return {x:g.w/2+(p.x-g.cx)*g.base*view.zoom+view.panX,
+                                     y:(g.h+pad.t-pad.b)/2-(p.y-g.cy)*g.base*view.zoom+view.panY}; }
+      function draw(){
+        const g=geometry=fit(), {ctx,w,h}=g;
+        ctx.fillStyle="#fff"; ctx.fillRect(0,0,w,h);
+        FIG.text(ctx,"INTEGRATED REFERENCE UMAP",pad.l,pad.t-18,{size:9.5,bold:true});
+        FIG.text(ctx,points.length.toLocaleString()+" cells · "+modeLabel[select.value],w-pad.r,pad.t-18,
+                 {size:8.5,color:FIG.MUTED,align:"right"});
+        ctx.save(); ctx.beginPath(); ctx.rect(pad.l,pad.t,w-pad.l-pad.r,h-pad.t-pad.b); ctx.clip();
+        ctx.globalAlpha=1;
+        points.forEach(p=>{ const q=project(p,g); ctx.fillStyle=color(p); ctx.fillRect(q.x-1.35,q.y-1.35,2.7,2.7); });
+        if(hover>=0){
+          const q=project(points[hover],g); ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(q.x,q.y,5,0,2*Math.PI);
+          ctx.strokeStyle="#111"; ctx.lineWidth=1.5; ctx.stroke(); ctx.beginPath(); ctx.arc(q.x,q.y,6.5,0,2*Math.PI);
+          ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.stroke();
+        }
+        ctx.restore();
+        FIG.text(ctx,"UMAP 1",w/2,h-9,{align:"center",size:8.5,color:FIG.MUTED});
+        FIG.text(ctx,"UMAP 2",12,(h+pad.t-pad.b)/2,{align:"center",size:8.5,color:FIG.MUTED,rot:-90});
+      }
+      function nearest(x,y){
+        const g=geometry; if(!g) return -1;
+        let found=-1, best=64;
+        points.forEach((p,i)=>{ const q=project(p,g), d=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y); if(d<best){best=d;found=i;} });
+        return found;
+      }
+      function showTip(x,y){
+        const i=nearest(x,y), changed=i!==hover; hover=i;
+        if(i<0){ tip.style.opacity=0; if(changed) queue(); return; }
+        const p=points[i];
+        tip.innerHTML="<b>"+esc(p.state)+"</b> · "+esc(p.lineage)+"<br>"+esc(p.source)+" atlas · donor "+esc(p.donor)+(p.anchor?" · bridge "+esc(p.anchor):"");
+        tip.style.opacity=1; tip.style.left=x+"px"; tip.style.top=y+"px";
+        if(changed) queue();
+      }
+      canvas.addEventListener("pointerdown",e=>{
+        dragging={id:e.pointerId,x:e.clientX,y:e.clientY,panX:view.panX,panY:view.panY};
+        canvas.setPointerCapture(e.pointerId); tip.style.opacity=0;
+      });
+      canvas.addEventListener("pointermove",e=>{
+        const r=canvas.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        if(dragging && dragging.id===e.pointerId){ view.panX=dragging.panX+e.clientX-dragging.x;
+          view.panY=dragging.panY+e.clientY-dragging.y; queue(); return; }
+        showTip(x,y);
+      });
+      const end=e=>{ if(dragging && dragging.id===e.pointerId){ dragging=null; canvas.releasePointerCapture(e.pointerId); } };
+      canvas.addEventListener("pointerup",end); canvas.addEventListener("pointercancel",end);
+      canvas.addEventListener("dblclick",reset);
+      canvas.addEventListener("pointerleave",()=>{ if(!dragging && hover>=0){hover=-1;tip.style.opacity=0;queue();} });
+      canvas.addEventListener("wheel",e=>{
+        e.preventDefault(); const r=canvas.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        const old=view.zoom, next=Math.max(.5,Math.min(20,old*(e.deltaY<0?1.14:.88)));
+        view.panX=x-canvas.clientWidth/2-(x-canvas.clientWidth/2-view.panX)*next/old;
+        view.panY=y-canvas.clientHeight/2-(y-canvas.clientHeight/2-view.panY)*next/old;
+        view.zoom=next; queue();
+      },{passive:false});
+      FIG.observe(canvas.parentNode,queue);
+      queue();
+    }
   })();
 
   // ---- Section 4: subtype prediction and its sources --------------------------

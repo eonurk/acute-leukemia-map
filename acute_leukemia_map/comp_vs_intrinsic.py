@@ -7,7 +7,8 @@ Per aberration (within lineage), held-out:
   AUC(composition + expr)   -> + a CMIM expression panel
   cell_intrinsic_frac = 1 - (AUC_comp-0.5)/(AUC_both-0.5)
 AML: leave-one-cohort-out (5 cohorts). ALL: stratified 5-fold (single cohort).
-Outputs acute_leukemia_map/comp_vs_intrinsic.json
+By default outputs acute_leukemia_map/comp_vs_intrinsic.json.  ``COMPOSITION``
+and ``OUT_COMP_VS_INTRINSIC`` make reference ablations non-destructive.
 """
 from __future__ import annotations
 import os, sys, json, warnings
@@ -33,7 +34,9 @@ def logit_auc(Xtr, ytr, Xte, yte):
 
 
 def main():
-    comp = pd.read_csv(os.path.join(HERE, "composition.csv"), index_col=0)
+    composition_path = os.environ.get("COMPOSITION", os.path.join(HERE, "composition.csv"))
+    output_path = os.environ.get("OUT_COMP_VS_INTRINSIC", os.path.join(HERE, "comp_vs_intrinsic.json"))
+    comp = pd.read_csv(composition_path, index_col=0)
     A.validate_composition(comp)
     df = pd.read_csv(os.path.join(ROOT, "RNA-seq", "combined_with_ALL_counts.csv"), index_col=0)
     samples = [s for s in comp.index if s in df.columns]
@@ -102,8 +105,9 @@ def main():
         results[name] = dict(lineage=lg, tier=tier, n_pos=int(y.sum()), auc_comp=mc,
                              auc_both=mb, cell_intrinsic_frac=ci)
         print(f"  {name:20s} [{lg}] n={int(y.sum()):3d} comp={mc:.2f} both={mb:.2f} intrinsic={ci:.0%}")
-    json.dump(results, open(os.path.join(HERE, "comp_vs_intrinsic.json"), "w"), indent=2)
-    print("\nsaved comp_vs_intrinsic.json")
+    with open(output_path, "w") as f:
+        json.dump(results, f, indent=2)
+    print(f"\nsaved {output_path}")
 
 
 if __name__ == "__main__":

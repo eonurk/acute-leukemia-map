@@ -14,6 +14,7 @@ Outputs acute_leukemia_map/composition.csv
 """
 from __future__ import annotations
 import os, sys, numpy as np, pandas as pd
+from pathlib import Path
 from scipy.optimize import nnls
 import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "src"))
@@ -103,8 +104,10 @@ def main():
     comp.index.name = "sample"
     if canonical_ref:
         A.validate_composition(comp)
-    comp.to_csv(os.path.join(HERE, "composition.csv"))
-    print("saved composition.csv")
+    out = Path(os.environ.get("OUT_COMPOSITION", str(Path(HERE) / "composition.csv")))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    comp.to_csv(out)
+    print(f"saved {out}")
 
     # sanity check: a few aberrations' dominant cell types
     print("\nsanity — mean composition, dominant 3 cell types per aberration:")
